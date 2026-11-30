@@ -4,6 +4,9 @@ import {
   INSTITUTION_TYPES,
   PROVIDER_TYPES,
   TUITION_BANDS,
+  LAUNCH_COUNTRIES,
+  REGION_OPTIONS,
+  regionSlug,
 } from '@/constants/catalog'
 import type { DegreeLevelCode, FundingType, InstitutionType, ProviderType } from '@/types/catalog'
 
@@ -21,6 +24,7 @@ const TYPE_VALUES = INSTITUTION_TYPES.map((t) => t.value)
 const FUNDING_VALUES = FUNDING_TYPES.map((t) => t.value)
 const PROVIDER_VALUES = PROVIDER_TYPES.map((t) => t.value)
 const TUITION_BAND_IDS = TUITION_BANDS.map((b) => b.id)
+const REGION_SLUGS = REGION_OPTIONS.map((r) => r.slug)
 
 // Primitive readers ------------------------------------------------------------
 
@@ -114,6 +118,8 @@ export type UniversitySort = (typeof UNIVERSITY_SORTS)[number]
 export interface UniversityFilters extends ProgrammeLevelFilters {
   q: string
   countries: string[]
+  /** Region slugs ("middle-east"). Narrow the countries searched. */
+  regions: string[]
   cities: string[]
   types: InstitutionType[]
   international: boolean
@@ -125,6 +131,7 @@ export function parseUniversityFilters(sp: URLSearchParams): UniversityFilters {
   return {
     q: query(sp),
     countries: slugs(sp, 'country'),
+    regions: listOf(sp, 'region', REGION_SLUGS),
     cities: slugs(sp, 'city'),
     types: listOf(sp, 'type', TYPE_VALUES),
     international: flag(sp, 'intl'),
@@ -148,6 +155,8 @@ export type ProgrammeSort = (typeof PROGRAMME_SORTS)[number]
 export interface ProgrammeFilters extends ProgrammeLevelFilters {
   q: string
   countries: string[]
+  /** Region slugs ("middle-east"). Narrow the countries searched. */
+  regions: string[]
   types: InstitutionType[]
   sort: ProgrammeSort
   page: number
@@ -157,6 +166,7 @@ export function parseProgrammeFilters(sp: URLSearchParams): ProgrammeFilters {
   return {
     q: query(sp),
     countries: slugs(sp, 'country'),
+    regions: listOf(sp, 'region', REGION_SLUGS),
     types: listOf(sp, 'type', TYPE_VALUES),
     ...readProgrammeLevel(sp),
     sort: oneOf(sp.get('sort'), PROGRAMME_SORTS) ?? 'relevance',
@@ -172,6 +182,8 @@ export type ScholarshipSort = (typeof SCHOLARSHIP_SORTS)[number]
 export interface ScholarshipFilters {
   q: string
   countries: string[]
+  /** Region slugs ("middle-east"). Narrow the countries searched. */
+  regions: string[]
   universities: string[]
   levels: DegreeLevelCode[]
   subjects: string[]
@@ -188,6 +200,7 @@ export function parseScholarshipFilters(sp: URLSearchParams): ScholarshipFilters
   return {
     q: query(sp),
     countries: slugs(sp, 'country'),
+    regions: listOf(sp, 'region', REGION_SLUGS),
     universities: slugs(sp, 'university'),
     levels: listOf(sp, 'level', LEVEL_CODES),
     subjects: slugs(sp, 'subject'),
@@ -198,6 +211,27 @@ export function parseScholarshipFilters(sp: URLSearchParams): ScholarshipFilters
     sort: oneOf(sp.get('sort'), SCHOLARSHIP_SORTS) ?? 'deadline',
     page: page(sp),
   }
+}
+
+// Regions ------------------------------------------------------------------------
+
+/**
+ * Countries to search, combining explicit countries with selected regions.
+ * No regions: the countries as chosen. Regions only: every country in them.
+ * Both: only chosen countries inside those regions (none if they don't overlap).
+ */
+export function resolveCountries(
+  countries: readonly string[],
+  regions: readonly string[],
+): string[] {
+  if (!regions.length) return [...countries]
+  const inRegions = LAUNCH_COUNTRIES.filter((c) => regions.includes(regionSlug(c.region))).map(
+    (c) => c.slug,
+  )
+  if (!countries.length) return inRegions
+  const both = countries.filter((c) => inRegions.includes(c))
+  // A slug that matches nothing, so the search honestly returns no results.
+  return both.length ? both : ['no-matching-country']
 }
 
 // Updating the URL ---------------------------------------------------------------

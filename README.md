@@ -4,7 +4,8 @@
 
 Students discover universities and programmes that match their qualifications, budget, preferred
 destinations and ambitions, then compare options, find scholarships, estimate costs and track
-applications. The launch focus is 15 European countries, and the architecture supports worldwide expansion.
+applications. It launches with 31 countries across Africa, Asia, Europe, the Middle East, North America and Oceania,
+with every region treated equally, and new destinations can be added as data.
 
 > Build status and the phase-by-phase record live in [docs/PROGRESS.md](docs/PROGRESS.md).
 

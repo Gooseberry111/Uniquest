@@ -64,7 +64,7 @@ complete only when it is implemented **and** verified.
     reads "Verification due".
   - Fees appear in their original currency, with their billing period and academic year.
   - Living costs are clearly labelled as estimates.
-- **Database (public, read-only):** three migrations in `supabase/migrations`.
+- **Database (public, read-only):** four migrations in `supabase/migrations`.
   - The schema covers geography, currencies, exchange rates, academic reference data, universities,
     programmes, intakes, tuition, application fees, requirements, documents, living costs,
     scholarships with their link tables, and data sources.
@@ -72,8 +72,8 @@ complete only when it is implemented **and** verified.
   - **Search functions** (`search_universities`, `search_programmes`, `search_scholarships`) run
     with the caller's permissions, so security rules always apply. Tuition is compared only after
     honest annualisation and conversion with a dated exchange rate.
-  - **Seed data:** factual reference data only (15 countries, currencies, degree levels and
-    subjects). No universities, fees or statistics are invented.
+  - **Seed data:** factual reference data only (31 countries across 6 regions, currencies, degree
+    levels and subjects). No universities, fees or statistics are invented.
 - **Images:** `npm run images` turns `assets-src/` into AVIF, WebP and JPEG or PNG at several widths,
   and writes a manifest. The hero photo went from 2.2 MB to 90 KB, and the head cut-out is 14 KB.
 - **Performance:** each page loads as its own chunk. The Supabase SDK loads on demand after first
@@ -110,13 +110,22 @@ the verified dataset.
 
 | Item                                                                           | Owner | Needed by |
 | ------------------------------------------------------------------------------ | ----- | --------- |
-| Apply the 3 migrations to your Supabase project                                | You   | Now       |
+| Apply all 4 migrations to your Supabase project (the 4th adds 16 countries)    | You   | Now       |
 | Commit everything (`git add .`, since the first push only contained README)    | You   | Now       |
-| Destination photos for the 15 countries (`assets-src/destinations/<slug>.jpg`) | You   | Any time  |
+| Destination photos for the 31 countries (`assets-src/destinations/<slug>.jpg`) | You   | Any time  |
 | Connect the repo to Vercel and set the `VITE_*` variables there                | You   | Phase 9   |
 | Privacy policy and terms content (GDPR) before collecting accounts             | You   | Phase 4   |
 
 ### Known issues and decisions
+
+- **Global scope (changed 2026-11-30):** Uniquest is worldwide, with every region treated
+  equally, not Europe-first as the original spec said. There are 31 countries: Africa (4), Asia
+  (6), Europe (15), the Middle East (2), North America (2) and Oceania (2). Discovery pages have a
+  Region filter, the countries page is grouped by region, and countries are listed
+  alphabetically. Adding a country means one database row plus one entry in
+  `src/constants/catalog.ts`.
+- **Languages, not "official languages":** some countries have no legally official language
+  (for example Australia and Japan), so the UI labels the field "Languages".
 
 - **Phase order:** the spec puts the database in Phase 3, but discovery pages need real tables, so
   the read-only public schema shipped in Phase 2. Phase 3 still owns editor and admin writes, roles,

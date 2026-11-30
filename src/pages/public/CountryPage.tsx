@@ -339,7 +339,7 @@ export default function CountryPage() {
               className="mt-6 lg:grid-cols-2"
               facts={[
                 {
-                  label: 'Official languages',
+                  label: 'Languages',
                   icon: Languages,
                   value: c.officialLanguages.join(', '),
                 },

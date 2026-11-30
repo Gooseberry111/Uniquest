@@ -2,7 +2,7 @@ import { Globe, GraduationCap, Search } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { DEGREE_LEVELS, LAUNCH_COUNTRIES } from '@/constants/catalog'
+import { COUNTRIES_BY_REGION, DEGREE_LEVELS } from '@/constants/catalog'
 import { withParams } from '@/features/discovery/filters'
 import { cn } from '@/lib/utils'
 import { paths } from '@/routes/paths'
@@ -65,7 +65,7 @@ export function HeroSearch({ className }: { className?: string }) {
       <span className="mx-1 hidden h-7 w-px shrink-0 bg-line md:block" aria-hidden="true" />
 
       <div className="grid grid-cols-2 gap-2 md:flex md:w-auto md:gap-0">
-        <div className="relative flex items-center md:w-[8.75rem]">
+        <div className="relative flex items-center md:w-35">
           <GraduationCap
             className="pointer-events-none absolute left-3 size-[1.1rem] text-primary md:left-3.5"
             aria-hidden="true"
@@ -93,7 +93,7 @@ export function HeroSearch({ className }: { className?: string }) {
           aria-hidden="true"
         />
 
-        <div className="relative flex items-center md:w-[11rem]">
+        <div className="relative flex items-center md:w-44">
           <Globe
             className="pointer-events-none absolute left-3 size-[1.1rem] text-primary md:left-3.5"
             aria-hidden="true"
@@ -108,10 +108,14 @@ export function HeroSearch({ className }: { className?: string }) {
             className={segmentSelect}
           >
             <option value="">Preferred country</option>
-            {LAUNCH_COUNTRIES.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {c.name}
-              </option>
+            {COUNTRIES_BY_REGION.map(({ region, countries }) => (
+              <optgroup key={region} label={region}>
+                {countries.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>

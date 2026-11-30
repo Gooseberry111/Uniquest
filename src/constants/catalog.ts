@@ -13,47 +13,241 @@ import type {
 
 /**
  * Product configuration for the launch. These lists mirror the reference data
- * seeded in supabase/migrations/20261130120200_reference_data.sql. The
+ * seeded in supabase/migrations (20261130120200 and 20261130120300). The
  * database stays the source of truth for counts and records.
  */
+
+/** Regions in alphabetical order: Uniquest treats every region equally. */
+export const REGIONS = [
+  'Africa',
+  'Asia',
+  'Europe',
+  'Middle East',
+  'North America',
+  'Oceania',
+] as const
+export type Region = (typeof REGIONS)[number]
+
+/** URL-safe identifier for a region ("Middle East" → "middle-east"). */
+export function regionSlug(region: Region): string {
+  return region.toLowerCase().replace(/\s+/g, '-')
+}
+
+export const REGION_OPTIONS: readonly { slug: string; name: Region }[] = REGIONS.map((name) => ({
+  slug: regionSlug(name),
+  name,
+}))
 
 export interface LaunchCountry {
   slug: string
   iso2: string
   name: string
+  region: Region
   /** Flag colours, used for artwork when no photograph is available. */
   colors: readonly [string, string, string?]
 }
 
-export const LAUNCH_COUNTRIES: readonly LaunchCountry[] = [
-  { slug: 'united-kingdom', iso2: 'GB', name: 'United Kingdom', colors: ['#012169', '#C8102E'] },
-  { slug: 'germany', iso2: 'DE', name: 'Germany', colors: ['#1f1f1f', '#DD0000', '#FFCE00'] },
-  { slug: 'france', iso2: 'FR', name: 'France', colors: ['#002395', '#ED2939'] },
-  { slug: 'netherlands', iso2: 'NL', name: 'Netherlands', colors: ['#AE1C28', '#21468B'] },
-  { slug: 'ireland', iso2: 'IE', name: 'Ireland', colors: ['#169B62', '#FF883E'] },
-  { slug: 'italy', iso2: 'IT', name: 'Italy', colors: ['#009246', '#CE2B37'] },
-  { slug: 'spain', iso2: 'ES', name: 'Spain', colors: ['#AA151B', '#F1BF00'] },
-  { slug: 'sweden', iso2: 'SE', name: 'Sweden', colors: ['#006AA7', '#FECC00'] },
-  { slug: 'finland', iso2: 'FI', name: 'Finland', colors: ['#002F6C', '#5B8FD1'] },
-  { slug: 'denmark', iso2: 'DK', name: 'Denmark', colors: ['#C8102E', '#E8707F'] },
-  { slug: 'norway', iso2: 'NO', name: 'Norway', colors: ['#BA0C2F', '#00205B'] },
-  { slug: 'poland', iso2: 'PL', name: 'Poland', colors: ['#DC143C', '#E9A3B1'] },
-  { slug: 'portugal', iso2: 'PT', name: 'Portugal', colors: ['#006600', '#FF0000'] },
-  { slug: 'belgium', iso2: 'BE', name: 'Belgium', colors: ['#1f1f1f', '#FDDA24', '#EF3340'] },
-  { slug: 'austria', iso2: 'AT', name: 'Austria', colors: ['#ED2939', '#F7A3AB'] },
+const COUNTRIES: readonly LaunchCountry[] = [
+  // Africa
+  {
+    slug: 'ghana',
+    iso2: 'GH',
+    name: 'Ghana',
+    region: 'Africa',
+    colors: ['#CE1126', '#FCD116', '#006B3F'],
+  },
+  {
+    slug: 'kenya',
+    iso2: 'KE',
+    name: 'Kenya',
+    region: 'Africa',
+    colors: ['#1f1f1f', '#BB0000', '#006600'],
+  },
+  {
+    slug: 'nigeria',
+    iso2: 'NG',
+    name: 'Nigeria',
+    region: 'Africa',
+    colors: ['#008751', '#7FC3A0'],
+  },
+  {
+    slug: 'south-africa',
+    iso2: 'ZA',
+    name: 'South Africa',
+    region: 'Africa',
+    colors: ['#007749', '#DE3831', '#FFB81C'],
+  },
+  // Asia
+  { slug: 'china', iso2: 'CN', name: 'China', region: 'Asia', colors: ['#EE1C25', '#FFDE00'] },
+  {
+    slug: 'hong-kong',
+    iso2: 'HK',
+    name: 'Hong Kong',
+    region: 'Asia',
+    colors: ['#DE2910', '#F19A8F'],
+  },
+  { slug: 'japan', iso2: 'JP', name: 'Japan', region: 'Asia', colors: ['#BC002D', '#F3B6C3'] },
+  {
+    slug: 'malaysia',
+    iso2: 'MY',
+    name: 'Malaysia',
+    region: 'Asia',
+    colors: ['#010066', '#CC0001', '#FFCC00'],
+  },
+  {
+    slug: 'singapore',
+    iso2: 'SG',
+    name: 'Singapore',
+    region: 'Asia',
+    colors: ['#EF3340', '#F6A4AB'],
+  },
+  {
+    slug: 'south-korea',
+    iso2: 'KR',
+    name: 'South Korea',
+    region: 'Asia',
+    colors: ['#003478', '#C60C30'],
+  },
+  // Europe
+  {
+    slug: 'austria',
+    iso2: 'AT',
+    name: 'Austria',
+    region: 'Europe',
+    colors: ['#ED2939', '#F7A3AB'],
+  },
+  {
+    slug: 'belgium',
+    iso2: 'BE',
+    name: 'Belgium',
+    region: 'Europe',
+    colors: ['#1f1f1f', '#FDDA24', '#EF3340'],
+  },
+  {
+    slug: 'denmark',
+    iso2: 'DK',
+    name: 'Denmark',
+    region: 'Europe',
+    colors: ['#C8102E', '#E8707F'],
+  },
+  {
+    slug: 'finland',
+    iso2: 'FI',
+    name: 'Finland',
+    region: 'Europe',
+    colors: ['#002F6C', '#5B8FD1'],
+  },
+  { slug: 'france', iso2: 'FR', name: 'France', region: 'Europe', colors: ['#002395', '#ED2939'] },
+  {
+    slug: 'germany',
+    iso2: 'DE',
+    name: 'Germany',
+    region: 'Europe',
+    colors: ['#1f1f1f', '#DD0000', '#FFCE00'],
+  },
+  {
+    slug: 'ireland',
+    iso2: 'IE',
+    name: 'Ireland',
+    region: 'Europe',
+    colors: ['#169B62', '#FF883E'],
+  },
+  { slug: 'italy', iso2: 'IT', name: 'Italy', region: 'Europe', colors: ['#009246', '#CE2B37'] },
+  {
+    slug: 'netherlands',
+    iso2: 'NL',
+    name: 'Netherlands',
+    region: 'Europe',
+    colors: ['#AE1C28', '#21468B'],
+  },
+  { slug: 'norway', iso2: 'NO', name: 'Norway', region: 'Europe', colors: ['#BA0C2F', '#00205B'] },
+  { slug: 'poland', iso2: 'PL', name: 'Poland', region: 'Europe', colors: ['#DC143C', '#E9A3B1'] },
+  {
+    slug: 'portugal',
+    iso2: 'PT',
+    name: 'Portugal',
+    region: 'Europe',
+    colors: ['#006600', '#FF0000'],
+  },
+  { slug: 'spain', iso2: 'ES', name: 'Spain', region: 'Europe', colors: ['#AA151B', '#F1BF00'] },
+  { slug: 'sweden', iso2: 'SE', name: 'Sweden', region: 'Europe', colors: ['#006AA7', '#FECC00'] },
+  {
+    slug: 'united-kingdom',
+    iso2: 'GB',
+    name: 'United Kingdom',
+    region: 'Europe',
+    colors: ['#012169', '#C8102E'],
+  },
+  // Middle East
+  {
+    slug: 'qatar',
+    iso2: 'QA',
+    name: 'Qatar',
+    region: 'Middle East',
+    colors: ['#8A1538', '#D4A5B5'],
+  },
+  {
+    slug: 'united-arab-emirates',
+    iso2: 'AE',
+    name: 'United Arab Emirates',
+    region: 'Middle East',
+    colors: ['#00732F', '#FF0000', '#1f1f1f'],
+  },
+  // North America
+  {
+    slug: 'canada',
+    iso2: 'CA',
+    name: 'Canada',
+    region: 'North America',
+    colors: ['#D80621', '#F4A3AC'],
+  },
+  {
+    slug: 'united-states',
+    iso2: 'US',
+    name: 'United States',
+    region: 'North America',
+    colors: ['#3C3B6E', '#B22234'],
+  },
+  // Oceania
+  {
+    slug: 'australia',
+    iso2: 'AU',
+    name: 'Australia',
+    region: 'Oceania',
+    colors: ['#012169', '#E4002B'],
+  },
+  {
+    slug: 'new-zealand',
+    iso2: 'NZ',
+    name: 'New Zealand',
+    region: 'Oceania',
+    colors: ['#012169', '#C8102E'],
+  },
 ]
+
+/** Every launch destination, alphabetical by name. */
+export const LAUNCH_COUNTRIES: readonly LaunchCountry[] = [...COUNTRIES].sort((a, b) =>
+  a.name.localeCompare(b.name),
+)
 
 export const LAUNCH_COUNTRY_BY_SLUG: ReadonlyMap<string, LaunchCountry> = new Map(
   LAUNCH_COUNTRIES.map((c) => [c.slug, c]),
 )
 
-/** Shown in the homepage "Popular Destinations" row. */
+/** Launch destinations grouped by region (regions and countries alphabetical). */
+export const COUNTRIES_BY_REGION: readonly { region: Region; countries: LaunchCountry[] }[] =
+  REGIONS.map((region) => ({
+    region,
+    countries: LAUNCH_COUNTRIES.filter((c) => c.region === region),
+  }))
+
+/** Shown in the homepage "Popular Destinations" row: one spread across regions. */
 export const FEATURED_DESTINATION_SLUGS = [
+  'united-states',
   'united-kingdom',
+  'canada',
+  'australia',
   'germany',
-  'france',
-  'netherlands',
-  'ireland',
 ] as const
 
 export const DEGREE_LEVELS: readonly { code: DegreeLevelCode; name: string }[] = [

@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { Container } from '@/components/layout/Container'
 import { SectionHeading } from '@/components/layout/SectionHeading'
 import { Accordion } from '@/components/ui/accordion'
-import { LAUNCH_COUNTRIES } from '@/constants/catalog'
+import { LAUNCH_COUNTRIES, REGIONS } from '@/constants/catalog'
 import { paths } from '@/routes/paths'
 
 const FAQ_ITEMS = [
@@ -29,8 +29,9 @@ const FAQ_ITEMS = [
     title: 'Which countries does Uniquest cover?',
     content: (
       <>
-        We are launching with {LAUNCH_COUNTRIES.length} European countries:{' '}
-        {LAUNCH_COUNTRIES.map((c) => c.name).join(', ')}. More regions will follow.{' '}
+        We are launching with {LAUNCH_COUNTRIES.length} countries across {REGIONS.length} regions:{' '}
+        Africa, Asia, Europe, the Middle East, North America and Oceania. Every region is treated
+        equally, and more destinations will follow.{' '}
         <Link
           to={paths.countries}
           className="font-semibold text-primary underline-offset-4 hover:underline"

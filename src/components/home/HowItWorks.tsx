@@ -8,7 +8,7 @@ const STEPS: readonly { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Search,
     title: 'Search & Explore',
-    text: 'Discover universities and programmes across Europe.',
+    text: 'Discover universities and programmes around the world.',
   },
   { icon: Star, title: 'Get Matched', text: 'Find the best options for your goals and budget.' },
   { icon: Rocket, title: 'Plan & Apply', text: 'Create your plan and start your application.' },

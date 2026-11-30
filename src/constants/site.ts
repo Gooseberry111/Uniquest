@@ -1,4 +1,5 @@
 import { BookOpen, Building2, Globe2, HandCoins, Target, type LucideIcon } from 'lucide-react'
+import { LAUNCH_COUNTRIES } from '@/constants/catalog'
 import { paths } from '@/routes/paths'
 
 export const SITE = {
@@ -77,11 +78,11 @@ export const FOOTER_NAV: readonly FooterGroup[] = [
   {
     title: 'Destinations',
     links: [
+      { label: 'United States', to: paths.country('united-states') },
       { label: 'United Kingdom', to: paths.country('united-kingdom') },
-      { label: 'Germany', to: paths.country('germany') },
-      { label: 'France', to: paths.country('france') },
-      { label: 'Netherlands', to: paths.country('netherlands') },
-      { label: 'All 15 countries', to: paths.countries },
+      { label: 'Canada', to: paths.country('canada') },
+      { label: 'Australia', to: paths.country('australia') },
+      { label: `All ${LAUNCH_COUNTRIES.length} countries`, to: paths.countries },
     ],
   },
   {

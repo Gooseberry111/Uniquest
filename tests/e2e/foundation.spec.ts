@@ -47,7 +47,7 @@ test.describe('Public site', () => {
   test('discovery filters update the URL', async ({ page, isMobile }) => {
     await page.goto('/universities')
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Universities in Europe' }),
+      page.getByRole('heading', { level: 1, name: 'Universities worldwide' }),
     ).toBeVisible()
     if (isMobile) {
       await page.getByRole('button', { name: /^Filters/ }).click()

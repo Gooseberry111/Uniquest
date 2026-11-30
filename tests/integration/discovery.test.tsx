@@ -41,7 +41,11 @@ describe('universities discovery', () => {
   it('applies a filter to the URL and the query', async () => {
     const router = renderRoute('/universities')
     const filters = await screen.findByRole('complementary', { name: 'Filters' })
-    await userEvent.click(within(filters).getByRole('checkbox', { name: /Germany/ }))
+    const countries = within(filters).getByRole('region', { name: 'Country' })
+    // 31 countries: the list is collapsed and Germany sits behind "Show more".
+    expect(within(countries).queryByRole('checkbox', { name: /Germany/ })).not.toBeInTheDocument()
+    await userEvent.click(within(countries).getByRole('button', { name: /Show \d+ more/ }))
+    await userEvent.click(within(countries).getByRole('checkbox', { name: /Germany/ }))
     expect(router.state.location.search).toBe('?country=germany')
     await waitFor(() =>
       expect(catalog.searchUniversities).toHaveBeenLastCalledWith(
@@ -52,6 +56,25 @@ describe('universities discovery', () => {
     // The active filter appears as a removable chip.
     await userEvent.click(screen.getByRole('button', { name: 'Remove filter Germany' }))
     expect(router.state.location.search).toBe('')
+  })
+
+  it('filters by region and narrows the country list to that region', async () => {
+    const router = renderRoute('/universities')
+    const filters = await screen.findByRole('complementary', { name: 'Filters' })
+    await userEvent.click(within(filters).getByRole('button', { name: 'Asia' }))
+    expect(router.state.location.search).toBe('?region=asia')
+    await waitFor(() =>
+      expect(catalog.searchUniversities).toHaveBeenLastCalledWith(
+        expect.objectContaining({ regions: ['asia'] }),
+        undefined,
+      ),
+    )
+    const countries = within(filters).getByRole('region', { name: 'Country' })
+    expect(within(countries).getByRole('checkbox', { name: /Japan/ })).toBeInTheDocument()
+    expect(within(countries).queryByRole('checkbox', { name: /Germany/ })).not.toBeInTheDocument()
+    expect(
+      within(countries).queryByRole('button', { name: /Show \d+ more/ }),
+    ).not.toBeInTheDocument()
   })
 
   it('explains empty results when filters are active and lets you clear them', async () => {

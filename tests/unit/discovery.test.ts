@@ -8,6 +8,7 @@ import {
   clearFilters,
   countActiveFilters,
   pageCount,
+  resolveCountries,
   parseProgrammeFilters,
   parseScholarshipFilters,
   parseUniversityFilters,
@@ -118,6 +119,24 @@ describe('URL helpers', () => {
   it('pageCount never returns zero', () => {
     expect(pageCount(0)).toBe(1)
     expect(pageCount(25, 12)).toBe(3)
+  })
+})
+
+describe('resolveCountries', () => {
+  it('passes countries through when no region is selected', () => {
+    expect(resolveCountries(['germany'], [])).toEqual(['germany'])
+  })
+  it('expands a region into its countries', () => {
+    expect(resolveCountries([], ['north-america']).sort()).toEqual(['canada', 'united-states'])
+  })
+  it('intersects countries with regions, returning nothing when they do not overlap', () => {
+    expect(resolveCountries(['japan', 'germany'], ['asia'])).toEqual(['japan'])
+    expect(resolveCountries(['germany'], ['asia'])).toEqual(['no-matching-country'])
+  })
+  it('only accepts known region slugs from the URL', () => {
+    expect(
+      parseUniversityFilters(sp('region=asia&region=atlantis&region=middle-east')).regions,
+    ).toEqual(['asia', 'middle-east'])
   })
 })
 

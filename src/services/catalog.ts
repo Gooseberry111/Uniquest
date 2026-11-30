@@ -3,6 +3,7 @@ import { getSupabase } from '@/lib/supabase'
 import {
   PAGE_SIZE,
   pageCount,
+  resolveCountries,
   tuitionRange,
   type ProgrammeFilters,
   type ScholarshipFilters,
@@ -194,7 +195,7 @@ export async function searchUniversities(
   const rows = await run<Row[]>((db) =>
     db.rpc('search_universities', {
       p_query: f.q || null,
-      p_countries: nullIfEmpty(f.countries),
+      p_countries: nullIfEmpty(resolveCountries(f.countries, f.regions)),
       p_cities: nullIfEmpty(f.cities),
       p_degree_levels: nullIfEmpty(f.levels),
       p_subjects: nullIfEmpty(f.subjects),
@@ -228,7 +229,7 @@ export async function searchProgrammes(
   const rows = await run<Row[]>((db) =>
     db.rpc('search_programmes', {
       p_query: f.q || null,
-      p_countries: nullIfEmpty(f.countries),
+      p_countries: nullIfEmpty(resolveCountries(f.countries, f.regions)),
       p_universities: nullIfEmpty(options.universities ?? []),
       p_degree_levels: nullIfEmpty(f.levels),
       p_subjects: nullIfEmpty(f.subjects),
@@ -254,7 +255,7 @@ export async function searchScholarships(
   const rows = await run<Row[]>((db) =>
     db.rpc('search_scholarships', {
       p_query: f.q || null,
-      p_countries: nullIfEmpty(f.countries),
+      p_countries: nullIfEmpty(resolveCountries(f.countries, f.regions)),
       p_universities: nullIfEmpty(f.universities),
       p_degree_levels: nullIfEmpty(f.levels),
       p_subjects: nullIfEmpty(f.subjects),

@@ -19,7 +19,7 @@ export function StatsBand() {
   const { data } = usePlatformStats()
 
   const stats: Stat[] = [
-    { icon: Globe, value: data?.countries || LAUNCH_COUNTRIES.length, label: 'European countries' },
+    { icon: Globe, value: data?.countries || LAUNCH_COUNTRIES.length, label: 'Countries' },
     { icon: Building2, value: data?.universities ?? 0, label: 'Universities' },
     { icon: GraduationCap, value: data?.programmes ?? 0, label: 'Programmes' },
     { icon: HandCoins, value: data?.scholarships ?? 0, label: 'Scholarships' },

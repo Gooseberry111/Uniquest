@@ -41,9 +41,20 @@ afterAll(async () => {
 })
 
 describe('reference data', () => {
-  it('seeds the 15 launch countries, degree levels and subjects', async () => {
+  it('seeds the 31 launch countries across 6 regions, degree levels and subjects', async () => {
     const [stats] = await rows<{ countries: number }>('select * from public.platform_stats()')
-    expect(Number(stats!.countries)).toBe(15)
+    expect(Number(stats!.countries)).toBe(31)
+    const regions = await rows<{ region: string }>(
+      'select distinct region from public.countries order by region',
+    )
+    expect(regions.map((r) => r.region)).toEqual([
+      'Africa',
+      'Asia',
+      'Europe',
+      'Middle East',
+      'North America',
+      'Oceania',
+    ])
     const levels = await rows<{ code: string }>(
       'select code from public.degree_levels order by sort_order',
     )

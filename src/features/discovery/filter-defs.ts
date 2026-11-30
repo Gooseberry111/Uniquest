@@ -4,6 +4,8 @@ import {
   FUNDING_TYPES,
   INSTITUTION_TYPES,
   LAUNCH_COUNTRIES,
+  REGION_OPTIONS,
+  regionSlug,
   MONTHS,
   PROVIDER_TYPES,
   TEACHING_LANGUAGES,
@@ -39,8 +41,14 @@ export type FilterDef =
   | { kind: 'flag'; key: string; title: string; label: string; description?: string }
   | { kind: 'select'; key: string; title: string; placeholder: string; options: FilterOption[] }
 
-export const countryOptions = (): FilterOption[] =>
-  LAUNCH_COUNTRIES.map((c) => ({ value: c.slug, label: c.name, flag: c.iso2 }))
+/** Countries, limited to the selected regions when any are chosen. */
+export function countryOptions(regions: readonly string[] = []): FilterOption[] {
+  return LAUNCH_COUNTRIES.filter(
+    (c) => !regions.length || regions.includes(regionSlug(c.region)),
+  ).map((c) => ({ value: c.slug, label: c.name, flag: c.iso2 }))
+}
+
+const regionOptions: FilterOption[] = REGION_OPTIONS.map((r) => ({ value: r.slug, label: r.name }))
 
 const levelOptions: FilterOption[] = DEGREE_LEVELS.map((l) => ({ value: l.code, label: l.name }))
 const typeOptions: FilterOption[] = INSTITUTION_TYPES.map((t) => ({
@@ -83,6 +91,23 @@ export function cityOptions(
 interface DynamicOptions {
   subjects: FilterOption[]
   cities?: FilterOption[]
+  /** Selected region slugs, used to narrow the country list. */
+  regions?: readonly string[]
+}
+
+/** Region chips followed by the (region-filtered) country list. */
+function locationDefs(dynamic: DynamicOptions, countryTitle = 'Country'): FilterDef[] {
+  return [
+    { kind: 'multi', key: 'region', title: 'Region', options: regionOptions, display: 'chips' },
+    {
+      kind: 'multi',
+      key: 'country',
+      title: countryTitle,
+      options: countryOptions(dynamic.regions),
+      display: 'checkbox',
+      collapseAfter: 8,
+    },
+  ]
 }
 
 function programmeLevelDefs(dynamic: DynamicOptions): FilterDef[] {
@@ -134,14 +159,7 @@ function programmeLevelDefs(dynamic: DynamicOptions): FilterDef[] {
 
 export function universityFilterDefs(dynamic: DynamicOptions): FilterDef[] {
   return [
-    {
-      kind: 'multi',
-      key: 'country',
-      title: 'Country',
-      options: countryOptions(),
-      display: 'checkbox',
-      collapseAfter: 6,
-    },
+    ...locationDefs(dynamic),
     ...(dynamic.cities?.length
       ? [
           {
@@ -173,14 +191,7 @@ export function universityFilterDefs(dynamic: DynamicOptions): FilterDef[] {
 
 export function programmeFilterDefs(dynamic: DynamicOptions): FilterDef[] {
   return [
-    {
-      kind: 'multi',
-      key: 'country',
-      title: 'Country',
-      options: countryOptions(),
-      display: 'checkbox',
-      collapseAfter: 6,
-    },
+    ...locationDefs(dynamic),
     {
       kind: 'multi',
       key: 'type',
@@ -218,14 +229,7 @@ export function scholarshipFilterDefs(
       display: 'chips',
     },
     { kind: 'multi', key: 'level', title: 'Degree level', options: levelOptions, display: 'chips' },
-    {
-      kind: 'multi',
-      key: 'country',
-      title: 'Study country',
-      options: countryOptions(),
-      display: 'checkbox',
-      collapseAfter: 6,
-    },
+    ...locationDefs(dynamic, 'Study country'),
     ...(dynamic.subjects.length
       ? [
           {

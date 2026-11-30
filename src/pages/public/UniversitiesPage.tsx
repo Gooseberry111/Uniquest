@@ -25,9 +25,10 @@ export default function UniversitiesPage() {
     () =>
       universityFilterDefs({
         subjects: subjectOptions(subjects),
+        regions: filters.regions,
         cities: cityOptions(cities, filters.countries),
       }),
-    [subjects, cities, filters.countries],
+    [subjects, cities, filters.countries, filters.regions],
   )
 
   return (
@@ -35,8 +36,8 @@ export default function UniversitiesPage() {
       <title>Explore universities | Uniquest</title>
       <DiscoveryLayout
         eyebrow="Explore"
-        title="Universities in Europe"
-        description="Search verified universities by country, city, subject and degree level. Tuition is compared only where fees can be fairly annualised."
+        title="Universities worldwide"
+        description="Search verified universities by region, country, city, subject and degree level. Tuition is compared only where fees can be fairly annualised."
         searchPlaceholder="University, city, country or programme"
         searchLabel="Search universities"
         defs={defs}

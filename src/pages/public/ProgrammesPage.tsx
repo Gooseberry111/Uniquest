@@ -21,8 +21,8 @@ export default function ProgrammesPage() {
   const { data, error, isPending, isPlaceholderData, refetch } = useProgrammeSearch(filters)
   const { data: subjects } = useSubjects()
   const defs = useMemo(
-    () => programmeFilterDefs({ subjects: subjectOptions(subjects) }),
-    [subjects],
+    () => programmeFilterDefs({ subjects: subjectOptions(subjects), regions: filters.regions }),
+    [subjects, filters.regions],
   )
 
   return (

@@ -24,8 +24,12 @@ export default function ScholarshipsPage() {
   const { data: subjects } = useSubjects()
   const defs = useMemo(
     () =>
-      scholarshipFilterDefs({ subjects: subjectOptions(subjects), nationalities: NATIONALITIES }),
-    [subjects],
+      scholarshipFilterDefs({
+        subjects: subjectOptions(subjects),
+        regions: filters.regions,
+        nationalities: NATIONALITIES,
+      }),
+    [subjects, filters.regions],
   )
 
   return (
