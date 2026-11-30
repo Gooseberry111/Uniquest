@@ -14,6 +14,7 @@ applications. The launch focus is 15 European countries, and the architecture su
 | -------- | -------------------------------------------------------------------- |
 | Frontend | React 19, TypeScript 7, Vite 8, Tailwind CSS v4 (Vite plugin)        |
 | Routing  | React Router (data router, lazy routes)                              |
+| Data     | TanStack Query over a typed Supabase service layer                   |
 | UI       | Radix primitives (shadcn-style components), Lucide icons, Inter      |
 | Forms    | React Hook Form + Zod                                                |
 | Backend  | Supabase: Postgres, Auth, Storage, Edge Functions                    |
@@ -30,6 +31,13 @@ npm install
 cp .env.example .env.local      # then fill in values (see below)
 npm run dev                     # http://localhost:5173
 ```
+
+### Database
+
+Apply the migrations in `supabase/migrations` to your Supabase project, either by running each file in
+order in the dashboard SQL Editor, or with `supabase link --project-ref <ref>` and then `supabase db push`. They create the
+public catalogue (read only for guests, protected by Row Level Security) and seed factual reference
+data. No universities or fees are seeded: those enter through the verification workflow (Phase 3).
 
 The public site runs without Supabase credentials. Features that need the database show a clear
 "not configured" error until `.env.local` is filled in.
@@ -51,15 +59,16 @@ supabase secrets set OPENAI_API_KEY=...   # example, Phase 5
 
 ## Scripts
 
-| Command            | What it does                                    |
-| ------------------ | ----------------------------------------------- |
-| `npm run dev`      | Start the dev server                            |
-| `npm run build`    | Type-check and build for production             |
-| `npm run preview`  | Serve the production build locally              |
-| `npm run check`    | Lint + type-check + unit/integration tests      |
-| `npm test`         | Unit and integration tests (Vitest)             |
-| `npm run test:e2e` | End-to-end tests (Playwright, desktop + mobile) |
-| `npm run format`   | Format with Prettier (sorts Tailwind classes)   |
+| Command            | What it does                                               |
+| ------------------ | ---------------------------------------------------------- |
+| `npm run dev`      | Start the dev server                                       |
+| `npm run build`    | Type-check and build for production                        |
+| `npm run preview`  | Serve the production build locally                         |
+| `npm run check`    | Lint + type-check + unit/integration tests                 |
+| `npm test`         | Unit and integration tests (Vitest)                        |
+| `npm run test:e2e` | End-to-end tests (Playwright, desktop + mobile)            |
+| `npm run format`   | Format with Prettier (sorts Tailwind classes)              |
+| `npm run images`   | Optimise `assets-src/` photos into AVIF, WebP and JPEG/PNG |
 
 In development, the design system reference is at **http://localhost:5173/_design**. It is not
 included in production builds.

@@ -1,0 +1,56 @@
+/**
+ * Single source of truth for every URL in the app.
+ * Never hard-code paths in components. Import from here.
+ */
+export const paths = {
+  home: '/',
+
+  // Public discovery
+  universities: '/universities',
+  university: (slug: string) => `/universities/${encodeURIComponent(slug)}`,
+  programmes: '/programmes',
+  programme: (slug: string) => `/programmes/${encodeURIComponent(slug)}`,
+  countries: '/countries',
+  country: (slug: string) => `/countries/${encodeURIComponent(slug)}`,
+  scholarships: '/scholarships',
+  scholarship: (slug: string) => `/scholarships/${encodeURIComponent(slug)}`,
+  compare: '/compare',
+  costCalculator: '/cost-calculator',
+  findMyUniversity: '/find-my-university',
+
+  // Authentication
+  login: '/login',
+  register: '/register',
+  forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password',
+
+  // Student workspace
+  dashboard: '/dashboard',
+  dashboardProfile: '/dashboard/profile',
+  dashboardMatches: '/dashboard/matches',
+  dashboardSaved: '/dashboard/saved',
+  dashboardApplications: '/dashboard/applications',
+  dashboardFinancialPlans: '/dashboard/financial-plans',
+  dashboardNotifications: '/dashboard/notifications',
+  dashboardSettings: '/dashboard/settings',
+
+  // Administration
+  admin: '/admin',
+  adminUniversities: '/admin/universities',
+  adminProgrammes: '/admin/programmes',
+  adminScholarships: '/admin/scholarships',
+  adminVerification: '/admin/verification',
+  adminUsers: '/admin/users',
+  adminEditors: '/admin/editors',
+  adminReports: '/admin/reports',
+  adminSettings: '/admin/settings',
+
+  // Development only
+  designSystem: '/_design',
+} as const
+
+/** Build a search URL for the universities discovery page. */
+export function universitiesSearchUrl(query: string): string {
+  const q = query.trim()
+  return q ? `${paths.universities}?${new URLSearchParams({ q }).toString()}` : paths.universities
+}

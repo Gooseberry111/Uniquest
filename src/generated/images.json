@@ -1,0 +1,22 @@
+{
+  "hero": {
+    "hero-head": {
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "aspect": 4.9176,
+      "alpha": true
+    },
+    "hero": {
+      "widths": [
+        640,
+        1024,
+        1600
+      ],
+      "aspect": 1.7768,
+      "alpha": false
+    }
+  }
+}
