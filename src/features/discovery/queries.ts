@@ -9,6 +9,8 @@ import {
   getUniversityFees,
   listCities,
   listCountries,
+  listCurrencies,
+  listDegreeLevels,
   listSubjects,
   searchProgrammes,
   searchScholarships,
@@ -60,6 +62,14 @@ export function useCountryTuitionOverview() {
 
 export function useSubjects() {
   return useQuery({ queryKey: ['subjects'], queryFn: listSubjects, ...REFERENCE })
+}
+
+export function useDegreeLevels() {
+  return useQuery({ queryKey: ['degree-levels'], queryFn: listDegreeLevels, ...REFERENCE })
+}
+
+export function useCurrencies() {
+  return useQuery({ queryKey: ['currencies'], queryFn: listCurrencies, ...REFERENCE })
 }
 
 export function useCities() {

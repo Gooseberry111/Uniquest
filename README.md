@@ -38,7 +38,8 @@ npm run dev                     # http://localhost:5173
 Apply the migrations in `supabase/migrations` to your Supabase project, either by running each file in
 order in the dashboard SQL Editor, or with `supabase link --project-ref <ref>` and then `supabase db push`. They create the
 public catalogue (read only for guests, protected by Row Level Security) and seed factual reference
-data. No universities or fees are seeded: those enter through the verification workflow (Phase 3).
+data, plus 92 universities (name, city, type and website) that stay hidden until a reviewer verifies
+them. Nothing else is seeded. Account setup steps are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 The public site runs without Supabase credentials. Features that need the database show a clear
 "not configured" error until `.env.local` is filled in.

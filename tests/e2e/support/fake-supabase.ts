@@ -7,6 +7,7 @@
  */
 import type { PGlite, Transaction } from '@electric-sql/pglite'
 import type { BrowserContext, Route } from '@playwright/test'
+import { createHash } from 'node:crypto'
 import { createTestDatabase } from '../../helpers/pglite'
 
 export interface TestUser {
@@ -65,13 +66,17 @@ const CORS = {
 
 export class FakeSupabase {
   readonly db: PGlite
-  private readonly users: readonly TestUser[]
+  private readonly users: (TestUser & { password: string; confirmed: boolean })[]
+  /** One-time codes from "emails", by code. */
+  private readonly codes = new Map<string, { email: string; challenge: string }>()
+  /** Links the app would have emailed, newest last. */
+  readonly emails: { to: string; subject: 'confirm' | 'reset'; link: string }[] = []
   private readonly keys: readonly ForeignKey[]
   private queue: Promise<unknown> = Promise.resolve()
 
   private constructor(db: PGlite, users: readonly TestUser[], keys: readonly ForeignKey[]) {
     this.db = db
-    this.users = users
+    this.users = users.map((u) => ({ ...u, password: PASSWORD, confirmed: true }))
     this.keys = keys
   }
 
@@ -108,6 +113,12 @@ export class FakeSupabase {
     await context.route(/\/(rest|auth)\/v1\//, (route) => this.handle(route))
   }
 
+  lastEmail(to: string) {
+    const mail = this.emails.filter((m) => m.to === to).at(-1)
+    if (!mail) throw new Error(`No email was sent to ${to}`)
+    return mail
+  }
+
   async stop(): Promise<void> {
     await this.queue.catch(() => {})
     await this.db.close()
@@ -124,21 +135,13 @@ export class FakeSupabase {
     if (request.method() === 'OPTIONS') return reply(200, undefined)
 
     const url = new URL(request.url())
-    if (url.pathname.includes('/auth/v1/')) return this.auth(route, url, reply)
+    const bearer = this.userFromToken(request.headers().authorization)
+    if (url.pathname.includes('/auth/v1/')) return this.auth(route, url, reply, bearer)
 
     const path = url.pathname.split('/rest/v1/')[1] ?? ''
     const headers = request.headers()
     const body = request.postData() ? (JSON.parse(request.postData()!) as unknown) : null
-    const token = headers.authorization?.replace('Bearer ', '') ?? ''
-    const user = this.users.find((u) => {
-      try {
-        return (
-          JSON.parse(Buffer.from(token.split('.')[1] ?? '', 'base64url').toString()).sub === u.id
-        )
-      } catch {
-        return false
-      }
-    })
+    const user = bearer
 
     // PGlite has one connection: run requests one at a time, each in a transaction.
     const job = this.queue.then(() =>
@@ -160,6 +163,7 @@ export class FakeSupabase {
 
     try {
       const { data, total } = await job
+      if (path === 'rpc/delete_my_account' && user) this.users.splice(this.users.indexOf(user), 1)
       const extra: Record<string, string> =
         total === null
           ? {}
@@ -190,40 +194,128 @@ export class FakeSupabase {
     }
   }
 
-  private auth(
+  private userFromToken(authorization = '') {
+    try {
+      const part = authorization.replace('Bearer ', '').split('.')[1] ?? ''
+      const { sub } = JSON.parse(Buffer.from(part, 'base64url').toString()) as { sub?: string }
+      return this.users.find((u) => u.id === sub)
+    } catch {
+      return undefined
+    }
+  }
+
+  private account(user: TestUser) {
+    return {
+      id: user.id,
+      aud: 'authenticated',
+      role: 'authenticated',
+      email: user.email,
+      app_metadata: {},
+      user_metadata: { full_name: user.name },
+      identities: [],
+      created_at: '2026-12-03T09:00:00Z',
+    }
+  }
+
+  private session(user: TestUser) {
+    return {
+      access_token: jwt(user),
+      token_type: 'bearer',
+      expires_in: 3600,
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+      refresh_token: 'refresh',
+      user: this.account(user),
+    }
+  }
+
+  private sendEmail(subject: 'confirm' | 'reset', to: string, redirect: string, challenge: string) {
+    const code = crypto.randomUUID()
+    this.codes.set(code, { email: to, challenge })
+    const link = new URL(redirect)
+    link.searchParams.set('code', code)
+    this.emails.push({ to, subject, link: link.toString() })
+  }
+
+  private async auth(
     route: Route,
     url: URL,
     reply: (s: number, b: unknown) => Promise<void>,
+    bearer: FakeSupabase['users'][number] | undefined,
   ): Promise<void> {
+    const request = route.request()
     const endpoint = url.pathname.split('/auth/v1/')[1]
-    if (endpoint === 'token') {
-      const { email, password } = route.request().postDataJSON() as {
-        email?: string
-        password?: string
+    const body = (request.postData() ? request.postDataJSON() : {}) as Record<string, string> & {
+      data?: { full_name?: string }
+    }
+    const fail = (code: string, msg: string) => reply(400, { code, error_code: code, msg })
+    const redirect = url.searchParams.get('redirect_to') ?? ''
+
+    if (endpoint === 'signup') {
+      let user = this.users.find((u) => u.email === body.email)
+      if (!user) {
+        const created = {
+          id: crypto.randomUUID(),
+          email: body.email!,
+          name: body.data?.full_name ?? '',
+          role: 'student' as const,
+          password: body.password!,
+          confirmed: false,
+        }
+        const job = this.queue.then(() =>
+          this.db.query(
+            `insert into auth.users (id, email, raw_user_meta_data) values ($1, $2, $3)`,
+            [created.id, created.email, JSON.stringify(body.data ?? {})],
+          ),
+        )
+        this.queue = job.catch(() => {})
+        await job
+        this.users.push(created)
+        user = created
+        this.sendEmail('confirm', user.email, redirect, body.code_challenge!)
       }
-      const user = this.users.find((u) => u.email === email)
-      if (!user || password !== PASSWORD)
-        return reply(400, {
-          code: 'invalid_credentials',
-          error_code: 'invalid_credentials',
-          msg: 'Invalid login credentials',
-        })
-      return reply(200, {
-        access_token: jwt(user),
-        token_type: 'bearer',
-        expires_in: 3600,
-        expires_at: Math.floor(Date.now() / 1000) + 3600,
-        refresh_token: 'refresh',
-        user: {
-          id: user.id,
-          aud: 'authenticated',
-          role: 'authenticated',
-          email: user.email,
-          app_metadata: {},
-          user_metadata: { full_name: user.name },
-          created_at: new Date().toISOString(),
-        },
-      })
+      // Same answer for new and existing addresses, as in Supabase.
+      return reply(
+        200,
+        this.account({ ...user, id: user.confirmed ? crypto.randomUUID() : user.id }),
+      )
+    }
+    if (endpoint === 'resend') {
+      const user = this.users.find((u) => u.email === body.email && !u.confirmed)
+      if (user) this.sendEmail('confirm', user.email, redirect, body.code_challenge!)
+      return reply(200, {})
+    }
+    if (endpoint === 'recover') {
+      const user = this.users.find((u) => u.email === body.email)
+      if (user) this.sendEmail('reset', user.email, redirect, body.code_challenge!)
+      return reply(200, {})
+    }
+    if (endpoint === 'token' && url.searchParams.get('grant_type') === 'pkce') {
+      const pending = this.codes.get(body.auth_code!)
+      const verifier = createHash('sha256')
+        .update(body.code_verifier ?? '')
+        .digest('base64url')
+      const user = this.users.find((u) => u.email === pending?.email)
+      if (!pending || !user || pending.challenge !== verifier)
+        return fail('flow_state_not_found', 'invalid flow state')
+      this.codes.delete(body.auth_code!)
+      user.confirmed = true
+      return reply(200, this.session(user))
+    }
+    if (endpoint === 'token') {
+      const user = this.users.find((u) => u.email === body.email)
+      if (!user || body.password !== user.password)
+        return fail('invalid_credentials', 'Invalid login credentials')
+      if (!user.confirmed) return fail('email_not_confirmed', 'Email not confirmed')
+      return reply(200, this.session(user))
+    }
+    if (endpoint === 'user' && bearer) {
+      if (request.method() === 'PUT') {
+        if (body.password && body.password === bearer.password)
+          return fail('same_password', 'New password should be different')
+        if (body.password) bearer.password = body.password
+        if (body.data?.full_name) bearer.name = body.data.full_name
+      }
+      return reply(200, this.account(bearer))
     }
     return reply(endpoint === 'logout' ? 204 : 404, endpoint === 'logout' ? undefined : {})
   }
@@ -248,9 +340,11 @@ export class FakeSupabase {
       params.push(
         value === null
           ? null
-          : Array.isArray(value)
-            ? `{${value.map((v) => JSON.stringify(String(v))).join(',')}}`
-            : String(value),
+          : type === 'jsonb' || type === 'json'
+            ? JSON.stringify(value)
+            : Array.isArray(value)
+              ? `{${value.map((v) => JSON.stringify(String(v))).join(',')}}`
+              : String(value),
       )
       return `${ident(key)} => $${params.length}::text::${type}`
     })
@@ -303,7 +397,7 @@ export class FakeSupabase {
     }
     const parts: string[] = []
     for (const [key, value] of params) {
-      if (['select', 'order', 'limit', 'offset', 'columns'].includes(key)) continue
+      if (['select', 'order', 'limit', 'offset', 'columns', 'on_conflict'].includes(key)) continue
       if (key === 'or') {
         const any = splitTop(value.slice(1, -1)).map((f) => {
           const i = f.indexOf('.')
@@ -385,9 +479,16 @@ export class FakeSupabase {
     const columns = Object.keys(records[0] ?? {}).map(ident)
     values.push(JSON.stringify(records))
     const source = `json_populate_recordset(null::${name}, $1::text::json)`
+    const conflict = params.get('on_conflict')
     if (method === 'POST')
       return finish(
-        `insert into ${name} (${columns.join(', ')}) select ${columns.join(', ')} from ${source}`,
+        `insert into ${name} (${columns.join(', ')}) select ${columns.join(', ')} from ${source}${
+          conflict && prefer.includes('merge-duplicates')
+            ? ` on conflict (${conflict.split(',').map(ident).join(', ')}) do update set ${columns
+                .map((c) => `${c} = excluded.${c}`)
+                .join(', ')}`
+            : ''
+        }`,
       )
     return finish(
       `update ${name} t set ${columns.map((c) => `${c} = s.${c}`).join(', ')} from ${source} s ${this.filters(params, values)}`,

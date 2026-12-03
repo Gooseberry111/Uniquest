@@ -10,7 +10,7 @@ import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import HomePage from '@/pages/public/HomePage'
 import { paths } from './paths'
-import { PLACEHOLDER_ROUTES } from './placeholders'
+import { DASHBOARD_LATER, PLACEHOLDER_ROUTES } from './placeholders'
 
 /** Lazy-load a page module's default export as the route component. */
 function lazyPage(load: () => Promise<{ default: ComponentType }>) {
@@ -73,12 +73,66 @@ export const routes: RouteObject[] = [
             path: '/scholarships/:slug',
             lazy: lazyPage(() => import('@/pages/public/ScholarshipPage')),
           },
+          { path: paths.privacy, lazy: lazyPage(() => import('@/pages/public/PrivacyPage')) },
+          // Accounts
           { path: paths.login, lazy: lazyPage(() => import('@/pages/auth/LoginPage')) },
+          { path: paths.register, lazy: lazyPage(() => import('@/pages/auth/RegisterPage')) },
+          {
+            path: paths.forgotPassword,
+            lazy: lazyPage(() => import('@/pages/auth/ForgotPasswordPage')),
+          },
+          {
+            path: paths.resetPassword,
+            lazy: lazyPage(() => import('@/pages/auth/ResetPasswordPage')),
+          },
+          {
+            path: paths.authCallback,
+            lazy: lazyPage(() => import('@/pages/auth/AuthCallbackPage')),
+          },
           ...PLACEHOLDER_ROUTES.map(({ path, ...page }): RouteObject => ({
             path,
             element: <ComingSoonPage {...page} />,
           })),
           ...devOnlyRoutes,
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
+    ],
+  },
+  {
+    path: paths.welcome,
+    lazy: lazyPage(() => import('@/pages/student/WelcomePage')),
+    ErrorBoundary: RootErrorBoundary,
+    HydrateFallback: RouteFallback,
+  },
+  {
+    // Student area: signed-in people only. Each student's data is protected by
+    // the database, which returns only the caller's own rows.
+    path: paths.dashboard,
+    lazy: lazyPage(() => import('@/pages/student/DashboardRoot')),
+    ErrorBoundary: RootErrorBoundary,
+    HydrateFallback: RouteFallback,
+    children: [
+      {
+        ErrorBoundary: RouteErrorBoundary,
+        children: [
+          { index: true, lazy: lazyPage(() => import('@/pages/student/DashboardPage')) },
+          {
+            path: paths.dashboardProfile,
+            lazy: lazyPage(() => import('@/pages/student/ProfilePage')),
+          },
+          {
+            path: paths.dashboardSettings,
+            lazy: lazyPage(() => import('@/pages/student/SettingsPage')),
+          },
+          ...DASHBOARD_LATER.map(({ path, ...page }): RouteObject => ({
+            path,
+            lazy: async () => {
+              const { DashboardComingSoonPage } =
+                await import('@/pages/student/DashboardComingSoonPage')
+              return { element: <DashboardComingSoonPage {...page} /> }
+            },
+          })),
           { path: '*', Component: NotFoundPage },
         ],
       },

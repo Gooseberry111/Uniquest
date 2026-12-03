@@ -3,7 +3,7 @@ import { ENTITIES, entityFields } from '@/features/admin/entities'
 import { slugify, toDbValues, toFormState, validateFormState } from '@/features/admin/form-values'
 import type { FieldDef } from '@/features/admin/types'
 import { workflowOptions, type WorkflowContext } from '@/features/admin/workflow'
-import { friendlyAuthError, hasRole, safeRedirect } from '@/features/authentication/auth-context'
+import { hasRole, safeRedirect, toAuthError } from '@/features/authentication/auth-context'
 import { explainAdminError } from '@/services/admin'
 
 const FIELDS: FieldDef[] = [
@@ -131,7 +131,7 @@ describe('authentication helpers', () => {
     expect(hasRole(['editor'], 'reviewer')).toBe(false)
   })
   it('does not reveal whether an email is registered', () => {
-    expect(friendlyAuthError('Invalid login credentials')).toBe(
+    expect(toAuthError({ message: 'Invalid login credentials' }).message).toBe(
       'That email and password don’t match an account.',
     )
   })

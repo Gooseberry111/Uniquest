@@ -41,7 +41,12 @@ export function SiteFooter() {
 
       <div className="border-t border-line">
         <Container className="flex flex-col gap-2 py-6 text-[0.8125rem] text-ink-secondary md:flex-row md:items-center md:justify-between md:gap-8">
-          <p className="shrink-0">© {CURRENT_YEAR} Uniquest. Free for students.</p>
+          <p className="shrink-0">
+            © {CURRENT_YEAR} Uniquest. Free for students.{' '}
+            <Link to={paths.privacy} className="font-medium hover:text-primary hover:underline">
+              How we use your data
+            </Link>
+          </p>
           <p className="max-w-xl md:text-right">
             Always confirm fees, requirements and deadlines with the official institution before
             applying.

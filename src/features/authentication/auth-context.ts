@@ -40,23 +40,48 @@ export function safeRedirect(next: string | null | undefined, fallback = '/'): s
 }
 
 export class AuthError extends Error {
-  constructor(message: string) {
+  /** Supabase's error code, when there is one. */
+  readonly code: string | undefined
+
+  constructor(message: string, code?: string) {
     super(message)
     this.name = 'AuthError'
+    this.code = code
   }
 }
 
-/** Translate Supabase auth errors into messages that are safe to show. */
-export function friendlyAuthError(message: string): string {
+const MESSAGES: Record<string, string> = {
+  invalid_credentials: 'That email and password don’t match an account.',
+  email_not_confirmed: 'Please confirm your email address first. Check your inbox.',
+  over_request_rate_limit: 'Too many attempts. Please wait a minute and try again.',
+  over_email_send_rate_limit:
+    'We’ve just sent an email to this address, or too many are going out right now. Please wait a few minutes and try again.',
+  weak_password: 'Choose a stronger password: longer, with a mix of letters and numbers.',
+  same_password: 'Choose a password you haven’t used on this account before.',
+  email_address_invalid: 'That email address can’t be used. Check it for typos.',
+  email_address_not_authorized: 'We can’t send email to this address yet. Please try again later.',
+  user_already_exists: 'We couldn’t create that account. If you already have one, log in instead.',
+  email_exists: 'We couldn’t create that account. If you already have one, log in instead.',
+  signup_disabled: 'New accounts are closed at the moment.',
+  session_expired: 'Your session has ended. Please log in again.',
+  session_not_found: 'Your session has ended. Please log in again.',
+}
+
+/** Turn a Supabase auth error into one that is safe and useful to show. */
+export function toAuthError(error: unknown, fallback = 'Sign in failed. Please try again.') {
+  if (error instanceof AuthError) return error
+  const { code, message = '' } = (error ?? {}) as { code?: string; message?: string }
+  if (code && MESSAGES[code]) return new AuthError(MESSAGES[code], code)
+  // Older servers send only a message.
   if (/invalid login credentials/i.test(message))
-    return 'That email and password don’t match an account.'
+    return new AuthError(MESSAGES.invalid_credentials!, 'invalid_credentials')
   if (/email not confirmed/i.test(message))
-    return 'Please confirm your email address first. Check your inbox.'
+    return new AuthError(MESSAGES.email_not_confirmed!, 'email_not_confirmed')
   if (/rate limit|too many/i.test(message))
-    return 'Too many attempts. Please wait a minute and try again.'
-  if (/fetch|network/i.test(message))
-    return 'We couldn’t reach Uniquest. Check your connection and try again.'
-  return 'Sign in failed. Please try again.'
+    return new AuthError(MESSAGES.over_request_rate_limit!, 'over_request_rate_limit')
+  if (error instanceof TypeError || /fetch|network/i.test(message))
+    return new AuthError('We couldn’t reach Uniquest. Check your connection and try again.')
+  return new AuthError(fallback, code)
 }
 
 /** Display name and email for the signed-in user. */

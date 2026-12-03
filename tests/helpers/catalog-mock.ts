@@ -26,6 +26,8 @@ export const catalogMock = {
   getCountryTuitionOverview: vi.fn(async () => []),
   listSubjects: vi.fn(async () => []),
   listCities: vi.fn(async () => []),
+  listDegreeLevels: vi.fn(async () => []),
+  listCurrencies: vi.fn(async () => []),
   getUniversity: vi.fn(async (slug: string) => (slug === 'example-slug' ? universityDetail : null)),
   getUniversityFees: vi.fn(async () => []),
   getProgramme: vi.fn(async (slug: string) => (slug === 'example-slug' ? programmeDetail : null)),

@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { MobileTabBar } from '@/components/navigation/MobileTabBar'
 import { SiteHeader } from '@/components/navigation/SiteHeader'
 import { RestoreScroll } from './RestoreScroll'
 import { RouteProgressBar } from './RouteProgressBar'
@@ -23,6 +24,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <MobileTabBar />
       <RestoreScroll />
     </div>
   )

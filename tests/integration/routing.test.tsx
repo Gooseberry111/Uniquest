@@ -25,6 +25,13 @@ const SPEC_ROUTES = [
   '/register',
   '/forgot-password',
   '/reset-password',
+  '/privacy',
+  '/auth/callback',
+]
+
+/** Student and staff routes: registered, and closed to anyone who is not signed in. */
+const PROTECTED_ROUTES = [
+  '/welcome',
   '/dashboard',
   '/dashboard/profile',
   '/dashboard/matches',
@@ -33,10 +40,6 @@ const SPEC_ROUTES = [
   '/dashboard/financial-plans',
   '/dashboard/notifications',
   '/dashboard/settings',
-]
-
-/** Staff routes: registered, and closed to anyone who is not signed in. */
-const ADMIN_ROUTES = [
   '/admin',
   '/admin/universities',
   '/admin/programmes',
@@ -93,7 +96,7 @@ describe('routing', () => {
     expect(screen.queryByText(/couldn’t find that page/i)).not.toBeInTheDocument()
   })
 
-  it.each(ADMIN_ROUTES)(
+  it.each(PROTECTED_ROUTES)(
     '%s sends guests to log in and remembers where they were going',
     async (url) => {
       const router = renderRoute(url)

@@ -17,12 +17,17 @@ export const paths = {
   compare: '/compare',
   costCalculator: '/cost-calculator',
   findMyUniversity: '/find-my-university',
+  privacy: '/privacy',
 
   // Authentication
   login: '/login',
   register: '/register',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
+  /** Where links in our emails land. */
+  authCallback: '/auth/callback',
+  /** First-time profile setup. */
+  welcome: '/welcome',
 
   // Student workspace
   dashboard: '/dashboard',

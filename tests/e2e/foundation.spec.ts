@@ -38,8 +38,8 @@ test.describe('Public site', () => {
   })
 
   test('deep links work (SPA fallback) and unknown URLs show 404', async ({ page }) => {
-    await page.goto('/dashboard/applications')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Applications')
+    await page.goto('/cost-calculator')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Study cost calculator')
     await page.goto('/this-does-not-exist')
     await expect(page.getByText(/couldn’t find that page/i)).toBeVisible()
   })

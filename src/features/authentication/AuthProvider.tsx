@@ -3,13 +3,9 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { env } from '@/lib/env'
 import { getSupabase } from '@/lib/supabase'
-import {
-  AuthContext,
-  AuthError,
-  friendlyAuthError,
-  type AppRole,
-  type AuthState,
-} from './auth-context'
+import { AuthContext, toAuthError, type AppRole, type AuthState } from './auth-context'
+// Importing this here also records how the visitor arrived, at app start.
+import { passwordRecovery } from './auth-link'
 
 async function fetchRoles(): Promise<AppRole[]> {
   try {
@@ -40,8 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (userId === currentUser.current) return
       currentUser.current = userId
       setRoles(null)
-      // Never show one person's staff data to the next.
+      // Never show one person's data to the next.
       queryClient.removeQueries({ queryKey: ['admin'] })
+      queryClient.removeQueries({ queryKey: ['me'] })
       if (userId) {
         void fetchRoles().then((r) => {
           if (currentUser.current === userId) setRoles(r)
@@ -79,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (email: string, password: string) => {
       const db = await getSupabase()
       const { data, error } = await db.auth.signInWithPassword({ email, password })
-      if (error) throw new AuthError(friendlyAuthError(error.message))
+      if (error) throw toAuthError(error)
       applySession(data.session)
     },
     [applySession],
@@ -88,6 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     const db = await getSupabase()
     await db.auth.signOut()
+    passwordRecovery.end()
     applySession(null)
   }, [applySession])
 

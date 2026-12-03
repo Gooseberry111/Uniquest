@@ -19,10 +19,13 @@ export default defineConfig({
   fullyParallel: true,
   // Each admin worker boots a Postgres, which is slow on a busy machine.
   timeout: 60_000,
+  // Pages load in pieces, and the first visit on a busy machine can take over 5 seconds.
+  expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  // Real Chrome instances rendering a rich page are heavy; keep parallelism modest.
-  workers: process.env.CI ? 1 : 2,
+  // Each worker runs its own Chrome and its own Postgres. Two at once can exhaust an 8 GB
+  // laptop and freeze it mid-test, so run one at a time. Use --workers=2 on a bigger machine.
+  workers: 1,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,

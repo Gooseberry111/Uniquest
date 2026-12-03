@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
+import { useAuth } from '@/features/authentication/auth-context'
 import { cn } from '@/lib/utils'
 import { paths } from '@/routes/paths'
 
@@ -11,13 +12,16 @@ export interface SaveButtonProps {
 }
 
 /**
- * Saving requires an account (Phase 4). Until a student is signed in, the
- * button takes them to log in and returns them to this page afterwards.
+ * Takes guests to log in and back. Saving itself arrives in Phase 7, so for
+ * signed-in students the button stays hidden rather than doing nothing.
  */
 export function SaveButton({ itemName, variant = 'icon', className }: SaveButtonProps) {
   const location = useLocation()
+  const { status } = useAuth()
   const next = `${location.pathname}${location.search}`
   const to = `${paths.login}?${new URLSearchParams({ next }).toString()}`
+
+  if (status === 'signed_in') return null
 
   if (variant === 'full') {
     return (

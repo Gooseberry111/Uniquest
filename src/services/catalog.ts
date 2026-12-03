@@ -328,6 +328,18 @@ export async function listSubjects(): Promise<SubjectCategory[]> {
   }))
 }
 
+export async function listDegreeLevels(): Promise<{ id: string; code: string; name: string }[]> {
+  const rows = await run<Row[]>((db) =>
+    db.from('degree_levels').select('id,code,name').order('sort_order'),
+  )
+  return rows.map((r) => ({ id: String(r.id), code: String(r.code), name: String(r.name) }))
+}
+
+export async function listCurrencies(): Promise<{ code: string; name: string }[]> {
+  const rows = await run<Row[]>((db) => db.from('currencies').select('code,name').order('code'))
+  return rows.map((r) => ({ code: String(r.code), name: String(r.name) }))
+}
+
 export async function listCities(): Promise<CityOption[]> {
   const rows = await run<Row[]>((db) =>
     db.from('cities').select('slug,name,country:countries(slug)').order('name'),

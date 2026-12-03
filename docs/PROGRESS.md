@@ -3,17 +3,69 @@
 This is the record of completed phases, remaining work and known issues. A phase is marked
 complete only when it is implemented **and** verified.
 
-| Phase | Name                              | Status                                                                  |
-| ----- | --------------------------------- | ----------------------------------------------------------------------- |
-| 1     | Project foundation                | ✅ Complete                                                             |
-| 2     | Public website                    | ✅ Complete                                                             |
-| 3     | Database & data management        | ✅ Built and verified (apply 3 migrations, then create the first admin) |
-| 4     | Authentication & student profiles | ⏳ Not started (login and sessions delivered in Phase 3)                |
-| 5     | Intelligent matching              | ⏳ Not started                                                          |
-| 6     | Financial tools & comparison      | ⏳ Not started                                                          |
-| 7     | Student workspace                 | ⏳ Not started                                                          |
-| 8     | Production administration         | ⏳ Not started                                                          |
-| 9     | Production readiness              | ⏳ Not started                                                          |
+| Phase | Name                              | Status                                                            |
+| ----- | --------------------------------- | ----------------------------------------------------------------- |
+| 1     | Project foundation                | ✅ Complete                                                       |
+| 2     | Public website                    | ✅ Complete                                                       |
+| 3     | Database & data management        | ✅ Complete                                                       |
+| 4     | Authentication & student profiles | ✅ Built and verified (apply 1 migration, then set the auth URLs) |
+| 5     | Intelligent matching              | ⏳ Not started                                                    |
+| 6     | Financial tools & comparison      | ⏳ Not started                                                    |
+| 7     | Student workspace                 | ⏳ Not started                                                    |
+| 8     | Production administration         | ⏳ Not started                                                    |
+| 9     | Production readiness              | ⏳ Not started                                                    |
+
+---
+
+## Phase 4: Authentication and student profiles (2026-12-03)
+
+### Delivered
+
+- **Accounts:** registration with email confirmation, login, resending the confirmation email,
+  password reset by email, and log out. The app gives the same answer whether or not an address has an
+  account, so nobody can use it to find out who is registered.
+- **Email links are safe to open:** a link works once, and only in the browser that asked for it. A
+  failed link says so and offers a new one. It never falls through to an account that happens to be
+  signed in. The password reset page opens only from a reset link.
+- **Setup in four steps** (`/welcome`): study goals, academic background, English, then budget and
+  funding. Any step can be skipped and finished later.
+- **Profile** (`/dashboard/profile`): the same four sections, each saved on its own.
+  - Grades are stored with their scale (GPA out of 4 or 5, CGPA out of 10, percentage, UK class,
+    German, French, IB or other) and are never converted.
+  - Test scores are checked against the range of that test.
+  - Budgets keep their currency. Amounts such as "12,500", "12.500" and "12 500" are all understood.
+- **Dashboard** (`/dashboard`): profile completion and ready-made searches built from the student's
+  goals. Matches, saved items, applications, financial plans and notifications are marked "Soon".
+- **Settings:** change name and password, download all personal data, and delete the account. Changing
+  the password or deleting the account asks for the current password.
+- **Protected routes:** `/welcome` and everything under `/dashboard` send guests to log in and back.
+- **Mobile tab bar** for signed-in students: Home, Explore, Saved and Profile.
+- **How we use your data** (`/privacy`): a plain-language page. It is not a legal privacy policy.
+- **Database:** five new tables, readable and writable only by the student they belong to. Editors,
+  reviewers and admins have no access, and the audit log never records this data. The database repeats
+  the form rules for grades, scores and budgets. The only administrator cannot delete their account.
+- **Tests:** 210 unit and integration tests, plus browser tests for registration, confirmation, setup,
+  password reset, settings and account deletion on desktop and mobile.
+
+### Going live
+
+1. Run `20261203090000_student_profiles.sql` in the Supabase SQL Editor.
+2. In Supabase, open Authentication, then URL Configuration. Set the Site URL to
+   `http://localhost:5173` and add `http://localhost:5173/**` to the redirect URLs. Without this, email
+   links open the wrong page. Add the production address when there is one.
+3. In the Email provider settings, set the minimum password length to 8 and require lowercase, uppercase
+   letters and digits, to match the app.
+
+### Known limits
+
+- **Supabase's built-in email is for testing only.** It sends a few emails per hour, and only to members
+  of your Supabase team. Connect a custom SMTP provider before opening to real students.
+- **An email link must be opened in the browser that asked for it.** Someone who registers on a laptop
+  and opens the link on a phone has their address confirmed, then logs in with their password. A reset
+  link must be requested again on the device where it will be opened.
+- The email address of an account can't be changed yet.
+- Browser tests use an API stand-in, so the real emails have to be tried once on the live project.
+- Legal privacy policy and terms of use are still needed before launch.
 
 ---
 
@@ -171,7 +223,8 @@ the verified dataset.
 | ------------------------------------------------------------------------------ | ----- | --------- |
 | Destination photos for the 31 countries (`assets-src/destinations/<slug>.jpg`) | You   | Any time  |
 | Connect the repo to Vercel and set the `VITE_*` variables there                | You   | Phase 9   |
-| Privacy policy and terms content (GDPR) before collecting accounts             | You   | Phase 4   |
+| Legal privacy policy and terms of use (GDPR), before opening to real students  | You   | Launch    |
+| A custom email provider (SMTP) in Supabase, before opening to real students    | You   | Launch    |
 
 ### Known issues and decisions
 
@@ -195,8 +248,8 @@ the verified dataset.
   zeros.
 - **Head overlay:** it fades out once you scroll so it never slides across the sticky header. It is
   desktop only, because on mobile the photo sits below the search.
-- **Save and Compare buttons** send guests to log in (Phase 4) or to the compare page (Phase 6).
-  They are real links, not dead buttons.
+- **Save and Compare buttons** send guests to log in or to the compare page (Phase 6). They are real
+  links, not dead buttons. Save is hidden for signed-in students until saving exists (Phase 7).
 - **Bundle:** the initial JS is about 189 kB gzipped (React, the router, TanStack Query, Radix and
   the app shell). Further splitting is planned for Phase 9.
 - **Muted text colour `#89859F`** stays restricted to placeholders, icons and decorative text,

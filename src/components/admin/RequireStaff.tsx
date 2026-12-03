@@ -1,6 +1,7 @@
 import { ShieldX } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { Link, Navigate, useLocation } from 'react-router'
+import { Link, useLocation } from 'react-router'
+import { Redirecting } from '@/components/auth/Redirecting'
 import { Button } from '@/components/ui/button'
 import { EmptyState, Spinner } from '@/components/ui/feedback'
 import { hasRole, useAuth, type AppRole } from '@/features/authentication/auth-context'
@@ -24,7 +25,7 @@ export function RequireRole({ role, children }: { role: AppRole; children: React
 
   if (status !== 'signed_in') {
     const next = `${location.pathname}${location.search}`
-    return <Navigate to={`${paths.login}?${new URLSearchParams({ next }).toString()}`} replace />
+    return <Redirecting to={`${paths.login}?${new URLSearchParams({ next }).toString()}`} />
   }
 
   if (!hasRole(roles, role)) {

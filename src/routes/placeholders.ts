@@ -4,12 +4,7 @@ import {
   ClipboardList,
   GitCompareArrows,
   Heart,
-  KeyRound,
-  LayoutDashboard,
-  Settings,
   Target,
-  User,
-  UserPlus,
   Wallet,
   type LucideIcon,
 } from 'lucide-react'
@@ -47,38 +42,10 @@ export const PLACEHOLDER_ROUTES: readonly PlaceholderRoute[] = [
     description: 'Answer a few questions and get transparent, explained university matches.',
     icon: Target,
   },
-  // Authentication (Phase 4)
-  {
-    path: paths.register,
-    title: 'Create your free account',
-    description: 'Save your favourites, get personalised matches and plan your applications.',
-    icon: UserPlus,
-  },
-  {
-    path: paths.forgotPassword,
-    title: 'Reset your password',
-    description: 'We’ll email you a secure link to choose a new password.',
-    icon: KeyRound,
-  },
-  {
-    path: paths.resetPassword,
-    title: 'Choose a new password',
-    description: 'Set a new password for your Uniquest account.',
-    icon: KeyRound,
-  },
-  // Student workspace (Phase 7)
-  {
-    path: paths.dashboard,
-    title: 'Your dashboard',
-    description: 'Your matches, saved items, applications and upcoming deadlines in one place.',
-    icon: LayoutDashboard,
-  },
-  {
-    path: paths.dashboardProfile,
-    title: 'Academic profile',
-    description: 'Your qualifications, preferences, budget and language scores.',
-    icon: User,
-  },
+]
+
+/** Student areas that arrive in later phases, shown inside the dashboard. */
+export const DASHBOARD_LATER: readonly PlaceholderRoute[] = [
   {
     path: paths.dashboardMatches,
     title: 'My matches',
@@ -108,11 +75,5 @@ export const PLACEHOLDER_ROUTES: readonly PlaceholderRoute[] = [
     title: 'Notifications',
     description: 'Deadline reminders and important updates.',
     icon: Bell,
-  },
-  {
-    path: paths.dashboardSettings,
-    title: 'Settings',
-    description: 'Account, privacy and notification preferences.',
-    icon: Settings,
   },
 ]
