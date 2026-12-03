@@ -9,6 +9,8 @@ import { EXPLORE_NAV, PRIMARY_NAV } from '@/constants/site'
 import { useScrolled } from '@/hooks/useScrolled'
 import { cn } from '@/lib/utils'
 import { paths } from '@/routes/paths'
+import { useAuth } from '@/features/authentication/auth-context'
+import { AccountMenu } from './AccountMenu'
 import { LanguageMenu } from './LanguageMenu'
 
 const linkBase =
@@ -69,6 +71,7 @@ function ExploreMenu() {
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const signedIn = useAuth().status === 'signed_in'
   const scrolled = useScrolled()
 
   return (
@@ -114,23 +117,30 @@ export function SiteHeader() {
         <div className="ml-auto hidden items-center gap-1.5 lg:flex">
           <LanguageMenu />
           <span className="mx-1.5 h-6 w-px bg-line" aria-hidden="true" />
-          <Button asChild variant="ghost">
-            <Link to={paths.login}>Log in</Link>
-          </Button>
-          <Button asChild className="group">
-            <Link to={paths.register}>
-              Get Started
-              <ArrowRight
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </Button>
+          {signedIn ? (
+            <AccountMenu />
+          ) : (
+            <>
+              <Button asChild variant="ghost">
+                <Link to={paths.login}>Log in</Link>
+              </Button>
+              <Button asChild className="group">
+                <Link to={paths.register}>
+                  Get Started
+                  <ArrowRight
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Mobile navigation */}
         <div className="ml-auto flex items-center gap-1 lg:hidden">
           <LanguageMenu compact />
+          {signedIn && <AccountMenu />}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" aria-label="Open menu">
@@ -191,21 +201,23 @@ export function SiteHeader() {
                   ))}
                 </ul>
               </nav>
-              <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
-                <SheetClose asChild>
-                  <Button asChild size="lg">
-                    <Link to={paths.register}>
-                      Get Started
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  </Button>
-                </SheetClose>
-                <SheetClose asChild>
-                  <Button asChild variant="outline" size="lg">
-                    <Link to={paths.login}>Log in</Link>
-                  </Button>
-                </SheetClose>
-              </div>
+              {!signedIn && (
+                <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
+                  <SheetClose asChild>
+                    <Button asChild size="lg">
+                      <Link to={paths.register}>
+                        Get Started
+                        <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  </SheetClose>
+                  <SheetClose asChild>
+                    <Button asChild variant="outline" size="lg">
+                      <Link to={paths.login}>Log in</Link>
+                    </Button>
+                  </SheetClose>
+                </div>
+              )}
             </SheetContent>
           </Sheet>
         </div>

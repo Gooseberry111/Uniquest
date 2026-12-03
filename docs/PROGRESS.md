@@ -3,17 +3,76 @@
 This is the record of completed phases, remaining work and known issues. A phase is marked
 complete only when it is implemented **and** verified.
 
-| Phase | Name                              | Status                                                   |
-| ----- | --------------------------------- | -------------------------------------------------------- |
-| 1     | Project foundation                | ✅ Complete                                              |
-| 2     | Public website                    | ✅ Built and verified (apply migrations to go live)      |
-| 3     | Database & data management        | ⏳ Not started (public read schema delivered in Phase 2) |
-| 4     | Authentication & student profiles | ⏳ Not started                                           |
-| 5     | Intelligent matching              | ⏳ Not started                                           |
-| 6     | Financial tools & comparison      | ⏳ Not started                                           |
-| 7     | Student workspace                 | ⏳ Not started                                           |
-| 8     | Production administration         | ⏳ Not started                                           |
-| 9     | Production readiness              | ⏳ Not started                                           |
+| Phase | Name                              | Status                                                                  |
+| ----- | --------------------------------- | ----------------------------------------------------------------------- |
+| 1     | Project foundation                | ✅ Complete                                                             |
+| 2     | Public website                    | ✅ Complete                                                             |
+| 3     | Database & data management        | ✅ Built and verified (apply 3 migrations, then create the first admin) |
+| 4     | Authentication & student profiles | ⏳ Not started (login and sessions delivered in Phase 3)                |
+| 5     | Intelligent matching              | ⏳ Not started                                                          |
+| 6     | Financial tools & comparison      | ⏳ Not started                                                          |
+| 7     | Student workspace                 | ⏳ Not started                                                          |
+| 8     | Production administration         | ⏳ Not started                                                          |
+| 9     | Production readiness              | ⏳ Not started                                                          |
+
+---
+
+## Phase 3: Database and data management (2026-12-03)
+
+### Delivered
+
+- **Roles and permissions:** student, editor, reviewer and admin, enforced in the database. Every new
+  account gets a profile and the student role. The last administrator can never be removed.
+- **Verification workflow:** draft, submitted, under review, verified, rejected, needs updating and
+  archived. The database refuses invalid moves. Rules:
+  - Nobody can review a record they submitted or last edited. Editing a fee, deadline or any other
+    sub-record counts as editing the record.
+  - A record needs an official source before it can be verified, and rejections need a note.
+  - Content is editable only as a draft or after rejection. Revising a verified record takes it
+    offline until it is verified again.
+  - A programme's fees are verified together with the programme.
+- **Audit trail:** every change to catalogue, reference, settings and role data is logged with before
+  and after values. Nobody, including admins, can edit or erase the log through the API.
+- **Privacy:** staff identities and review notes live in a staff-only table, never on public ones.
+- **Staff see the public site as visitors do.** Unpublished records are readable only by staff, and
+  only from the admin area (requests carry the header `x-uniquest-context: admin`).
+- **Admin area** (`/admin`): overview, searchable lists, editors for universities (campuses,
+  faculties), programmes (fees, intakes, requirements, documents, application fees) and scholarships
+  (levels, subjects, nationalities, programmes), a source picker, the review queue and a history of
+  who did what.
+- **Starting dataset:** 92 real universities across the 31 countries: name, city, type and official
+  website only. They load as _submitted_ and stay hidden until a reviewer verifies each one. The
+  websites were checked to respond on 2026-12-03; the other details were not verified.
+- **Login, sessions and log out,** brought forward from Phase 4 because the admin area needs them.
+- **Tests:** 166 unit and integration tests and 22 browser tests. The admin browser tests run the
+  real app against the real migrations through a test-only API stand-in
+  (`tests/e2e/support/fake-supabase.ts`). Browser tests no longer contact the live project.
+
+### Going live
+
+1. Run these in the Supabase SQL Editor, in this order: `20261201090000_identity_access.sql`,
+   `20261201090100_data_governance.sql`, `20261201090200_curated_universities.sql`.
+2. In Supabase, open Authentication, then Users, then Add user, and create your account (tick "Auto
+   Confirm User").
+3. Make it the first administrator in the SQL Editor:
+
+   ```sql
+   insert into public.user_roles (user_id, role)
+   select id, 'admin' from auth.users where email = 'you@example.com';
+   ```
+
+4. Log in at `/login`, then open `/admin`.
+
+### Known limits
+
+- **Two people are needed** to publish anything one of them wrote or edited. A single admin can verify
+  the 92 imported universities, because no person submitted them.
+- A verified programme appears publicly only while its university is also verified.
+- Departments exist in the database but have no editing screen yet.
+- User and editor management screens, CSV import and export, duplicate detection, reports and settings
+  screens arrive in Phase 8. Until then, roles are granted with SQL as above.
+- The API stand-in covers the HTTP features the app uses. It is not the real Supabase API, so do a
+  quick pass through the admin area on the live project after applying the migrations.
 
 ---
 
@@ -110,8 +169,6 @@ the verified dataset.
 
 | Item                                                                           | Owner | Needed by |
 | ------------------------------------------------------------------------------ | ----- | --------- |
-| Apply all 4 migrations to your Supabase project (the 4th adds 16 countries)    | You   | Now       |
-| Commit everything (`git add .`, since the first push only contained README)    | You   | Now       |
 | Destination photos for the 31 countries (`assets-src/destinations/<slug>.jpg`) | You   | Any time  |
 | Connect the repo to Vercel and set the `VITE_*` variables there                | You   | Phase 9   |
 | Privacy policy and terms content (GDPR) before collecting accounts             | You   | Phase 4   |

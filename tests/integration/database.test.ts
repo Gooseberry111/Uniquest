@@ -3,14 +3,10 @@
  * Runs the real Supabase migrations in PGlite (Postgres compiled to WASM) and
  * checks Row Level Security plus every discovery function as a guest (anon).
  */
-import { PGlite } from '@electric-sql/pglite'
-import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm'
-import { readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import type { PGlite } from '@electric-sql/pglite'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { asAnon, createTestDatabase, loadSqlFixture } from '../helpers/pglite'
 
-const ROOT = process.cwd()
-const MIGRATIONS = join(ROOT, 'supabase', 'migrations')
 let db: PGlite
 
 type Row = Record<string, unknown>
@@ -19,21 +15,9 @@ async function rows<T = Row>(sql: string): Promise<T[]> {
 }
 
 beforeAll(async () => {
-  db = new PGlite({ extensions: { pg_trgm } })
-  // Roles and schema that Supabase provides out of the box.
-  await db.exec(`
-    create role anon nologin;
-    create role authenticated nologin;
-    create schema extensions;
-    grant usage on schema extensions to anon, authenticated;
-  `)
-  for (const file of readdirSync(MIGRATIONS)
-    .filter((f) => f.endsWith('.sql'))
-    .sort()) {
-    await db.exec(readFileSync(join(MIGRATIONS, file), 'utf8'))
-  }
-  await db.exec(readFileSync(join(ROOT, 'tests', 'fixtures', 'catalogue-sample.sql'), 'utf8'))
-  await db.exec('set role anon')
+  db = await createTestDatabase()
+  await loadSqlFixture(db, 'catalogue-sample.sql')
+  await asAnon(db)
 }, 60_000)
 
 afterAll(async () => {

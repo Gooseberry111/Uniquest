@@ -2,12 +2,12 @@
 -- Never loaded into a real database.
 insert into public.data_sources (name,url,source_type) values ('Test source','https://example.org','other');
 insert into public.exchange_rates (base_currency,quote_currency,rate,rate_date,source) values ('EUR','GBP',0.85,'2026-11-01','test'),('EUR','GBP',0.86,'2026-11-20','test');
-insert into public.cities (country_id,slug,name) select id,'munich','Munich' from public.countries where slug='germany';
-insert into public.cities (country_id,slug,name) select id,'london','London' from public.countries where slug='united-kingdom';
+insert into public.cities (country_id,slug,name) select id,'munich','Munich' from public.countries where slug='germany' on conflict do nothing;
+insert into public.cities (country_id,slug,name) select id,'london','London' from public.countries where slug='united-kingdom' on conflict do nothing;
 insert into public.universities (slug,name,country_id,city_id,institution_type,verification_status,accepts_international,last_verified_at)
- select 'test-uni-a','Test University A',c.id,ci.id,'public','verified',true,now() from public.countries c join public.cities ci on ci.country_id=c.id where c.slug='germany';
+ select 'test-uni-a','Test University A',c.id,ci.id,'public','verified',true,now() from public.countries c join public.cities ci on ci.country_id=c.id where c.slug='germany' and ci.slug='munich';
 insert into public.universities (slug,name,country_id,city_id,institution_type,verification_status,accepts_international)
- select 'test-uni-b','Test College B',c.id,ci.id,'private','verified',true from public.countries c join public.cities ci on ci.country_id=c.id where c.slug='united-kingdom';
+ select 'test-uni-b','Test College B',c.id,ci.id,'private','verified',true from public.countries c join public.cities ci on ci.country_id=c.id where c.slug='united-kingdom' and ci.slug='london';
 insert into public.universities (slug,name,country_id,institution_type,verification_status)
  select 'draft-uni','Draft University',id,'public','draft' from public.countries where slug='germany';
 insert into public.programmes (slug,university_id,title,degree_level_id,subject_category_id,duration_months,teaching_languages,verification_status)

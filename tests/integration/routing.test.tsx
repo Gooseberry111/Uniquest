@@ -33,6 +33,10 @@ const SPEC_ROUTES = [
   '/dashboard/financial-plans',
   '/dashboard/notifications',
   '/dashboard/settings',
+]
+
+/** Staff routes: registered, and closed to anyone who is not signed in. */
+const ADMIN_ROUTES = [
   '/admin',
   '/admin/universities',
   '/admin/programmes',
@@ -88,6 +92,17 @@ describe('routing', () => {
     expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
     expect(screen.queryByText(/couldn’t find that page/i)).not.toBeInTheDocument()
   })
+
+  it.each(ADMIN_ROUTES)(
+    '%s sends guests to log in and remembers where they were going',
+    async (url) => {
+      const router = renderRoute(url)
+      expect(
+        await screen.findByRole('heading', { level: 1, name: 'Log in to Uniquest' }),
+      ).toBeInTheDocument()
+      expect(new URLSearchParams(router.state.location.search).get('next')).toBe(url)
+    },
+  )
 
   it('every placeholder route is part of the spec', () => {
     const specPatterns = SPEC_ROUTES.map((r) => r.replace('example-slug', ':slug'))

@@ -1,23 +1,15 @@
 import {
   Bell,
-  BookOpen,
-  Building2,
   Calculator,
   ClipboardList,
-  FileCheck2,
   GitCompareArrows,
-  HandCoins,
   Heart,
   KeyRound,
   LayoutDashboard,
-  LineChart,
-  LogIn,
   Settings,
-  ShieldCheck,
   Target,
   User,
   UserPlus,
-  Users,
   Wallet,
   type LucideIcon,
 } from 'lucide-react'
@@ -56,12 +48,6 @@ export const PLACEHOLDER_ROUTES: readonly PlaceholderRoute[] = [
     icon: Target,
   },
   // Authentication (Phase 4)
-  {
-    path: paths.login,
-    title: 'Log in',
-    description: 'Sign in to save universities, track applications and get personalised matches.',
-    icon: LogIn,
-  },
   {
     path: paths.register,
     title: 'Create your free account',
@@ -127,61 +113,6 @@ export const PLACEHOLDER_ROUTES: readonly PlaceholderRoute[] = [
     path: paths.dashboardSettings,
     title: 'Settings',
     description: 'Account, privacy and notification preferences.',
-    icon: Settings,
-  },
-  // Administration (Phases 3 & 8)
-  {
-    path: paths.admin,
-    title: 'Administration',
-    description: 'Platform data, verification and operations.',
-    icon: ShieldCheck,
-  },
-  {
-    path: paths.adminUniversities,
-    title: 'Manage universities',
-    description: 'Create, edit and archive university records.',
-    icon: Building2,
-  },
-  {
-    path: paths.adminProgrammes,
-    title: 'Manage programmes',
-    description: 'Create, edit and archive programme records.',
-    icon: BookOpen,
-  },
-  {
-    path: paths.adminScholarships,
-    title: 'Manage scholarships',
-    description: 'Create, edit and archive scholarship records.',
-    icon: HandCoins,
-  },
-  {
-    path: paths.adminVerification,
-    title: 'Verification queue',
-    description: 'Review and verify submitted data.',
-    icon: FileCheck2,
-  },
-  {
-    path: paths.adminUsers,
-    title: 'Users',
-    description: 'Manage user accounts and roles.',
-    icon: Users,
-  },
-  {
-    path: paths.adminEditors,
-    title: 'Editors',
-    description: 'Manage data editors and reviewers.',
-    icon: Users,
-  },
-  {
-    path: paths.adminReports,
-    title: 'Data quality reports',
-    description: 'Outdated records, missing fields and verification coverage.',
-    icon: LineChart,
-  },
-  {
-    path: paths.adminSettings,
-    title: 'Platform settings',
-    description: 'Matching weights and platform configuration.',
     icon: Settings,
   },
 ]

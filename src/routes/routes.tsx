@@ -17,6 +17,22 @@ function lazyPage(load: () => Promise<{ default: ComponentType }>) {
   return async () => ({ Component: (await load()).default })
 }
 
+/** Admin areas that arrive in Phase 8. */
+const ADMIN_LATER = [
+  { path: 'users', title: 'Users', description: 'Manage user accounts and roles.' },
+  { path: 'editors', title: 'Editors', description: 'Manage editors and reviewers.' },
+  {
+    path: 'reports',
+    title: 'Data quality reports',
+    description: 'Outdated records, missing fields and verification coverage.',
+  },
+  {
+    path: 'settings',
+    title: 'Platform settings',
+    description: 'Matching weights and platform configuration.',
+  },
+]
+
 const devOnlyRoutes: RouteObject[] = import.meta.env.DEV
   ? [{ path: paths.designSystem, lazy: lazyPage(() => import('@/pages/dev/DesignSystemPage')) }]
   : []
@@ -57,11 +73,60 @@ export const routes: RouteObject[] = [
             path: '/scholarships/:slug',
             lazy: lazyPage(() => import('@/pages/public/ScholarshipPage')),
           },
+          { path: paths.login, lazy: lazyPage(() => import('@/pages/auth/LoginPage')) },
           ...PLACEHOLDER_ROUTES.map(({ path, ...page }): RouteObject => ({
             path,
             element: <ComingSoonPage {...page} />,
           })),
           ...devOnlyRoutes,
+          { path: '*', Component: NotFoundPage },
+        ],
+      },
+    ],
+  },
+  {
+    // Staff area: its own layout, loaded only when visited. Access is checked in
+    // the interface by RequireRole and enforced by the database on every request.
+    path: paths.admin,
+    lazy: async () => ({ Component: (await import('@/pages/admin/AdminRoot')).default }),
+    ErrorBoundary: RootErrorBoundary,
+    HydrateFallback: RouteFallback,
+    children: [
+      {
+        ErrorBoundary: RouteErrorBoundary,
+        children: [
+          { index: true, lazy: lazyPage(() => import('@/pages/admin/AdminOverviewPage')) },
+          ...(['universities', 'programmes', 'scholarships'] as const).flatMap(
+            (entity): RouteObject[] => [
+              {
+                path: entity,
+                lazy: async () => {
+                  const { RecordListPage } = await import('@/pages/admin/RecordListPage')
+                  return { element: <RecordListPage key={entity} entity={entity} /> }
+                },
+              },
+              {
+                path: `${entity}/:id`,
+                lazy: async () => {
+                  const { RecordEditorPage } = await import('@/pages/admin/RecordEditorPage')
+                  return { element: <RecordEditorPage key={entity} entity={entity} /> }
+                },
+              },
+            ],
+          ),
+          {
+            path: 'verification',
+            lazy: lazyPage(() => import('@/pages/admin/VerificationQueuePage')),
+          },
+          ...ADMIN_LATER.map((page): RouteObject => ({
+            path: page.path,
+            lazy: async () => {
+              const { AdminComingSoonPage } = await import('@/pages/admin/AdminComingSoonPage')
+              return {
+                element: <AdminComingSoonPage title={page.title} description={page.description} />,
+              }
+            },
+          })),
           { path: '*', Component: NotFoundPage },
         ],
       },

@@ -1,5 +1,6 @@
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet } from 'react-router'
 import { SiteHeader } from '@/components/navigation/SiteHeader'
+import { RestoreScroll } from './RestoreScroll'
 import { RouteProgressBar } from './RouteProgressBar'
 import { SiteFooter } from './SiteFooter'
 
@@ -22,7 +23,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <SiteFooter />
-      <ScrollRestoration />
+      <RestoreScroll />
     </div>
   )
 }
