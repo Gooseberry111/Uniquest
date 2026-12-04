@@ -79,7 +79,7 @@ export function UniversityCard({
       />
       <div className="absolute top-3 right-3 z-10 flex gap-2">
         <CompareButton kind="universities" slug={u.slug} name={u.name} />
-        <SaveButton itemName={u.name} />
+        <SaveButton kind="universities" id={u.id} itemName={u.name} />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">

@@ -49,10 +49,12 @@ function useOptions(kind: ComparisonKind, text: string) {
 export function AddToComparison({
   kind,
   picked,
+  title,
   onAdd,
 }: {
   kind: ComparisonKind
   picked: readonly string[]
+  title?: string
   onAdd: (item: Pick) => void
 }) {
   const id = useId()
@@ -66,7 +68,7 @@ export function AddToComparison({
       className="rounded-[1.5rem] border border-line bg-white p-5 shadow-soft sm:p-7"
     >
       <h2 id={`${id}-title`} className="text-lg font-bold tracking-tight text-ink">
-        {picked.length ? `Add another ${noun}` : `Choose a ${noun} to start`}
+        {title ?? (picked.length ? `Add another ${noun}` : `Choose a ${noun} to start`)}
       </h2>
       <div className="relative mt-4 max-w-xl">
         <Search
@@ -96,7 +98,7 @@ export function AddToComparison({
               <li key={o.slug}>
                 <button
                   type="button"
-                  aria-label={`Add ${o.name}`}
+                  aria-label={`${title ? 'Choose' : 'Add'} ${o.name}`}
                   onClick={() => {
                     onAdd({ slug: o.slug, name: o.name })
                     setText('')

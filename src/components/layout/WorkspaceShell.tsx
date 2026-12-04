@@ -6,6 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet'
 import { accountLabel, useAuth } from '@/features/authentication/auth-context'
 import { cn } from '@/lib/utils'
 import { paths } from '@/routes/paths'
+import { NoticeBar } from './NoticeBar'
 import { RestoreScroll } from './RestoreScroll'
 import { RouteProgressBar } from './RouteProgressBar'
 
@@ -28,6 +29,8 @@ export interface WorkspaceShellProps {
   groups: readonly { title: string; items: readonly WorkspaceNavItem[] }[]
   /** Small line under the person's name. */
   accountDetail?: string
+  /** Next to the menu button on small screens. */
+  headerAction?: ReactNode
   /** Extra chrome pinned to the screen, e.g. the mobile tab bar. */
   extra?: ReactNode
   mainClassName?: string
@@ -120,6 +123,7 @@ export function WorkspaceShell({
   home,
   groups,
   accountDetail,
+  headerAction,
   extra,
   mainClassName,
   children,
@@ -150,34 +154,37 @@ export function WorkspaceShell({
           <Link to={home.to} aria-label={home.label}>
             <Logo tone="inverse" size={28} />
           </Link>
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <button
-                type="button"
-                className="inline-flex size-10 items-center justify-center rounded-xl text-white hover:bg-white/10"
-                aria-label={`Open ${menuLabel.toLowerCase()}`}
+          <div className="flex items-center gap-1">
+            {headerAction}
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <button
+                  type="button"
+                  className="inline-flex size-10 items-center justify-center rounded-xl text-white hover:bg-white/10"
+                  aria-label={`Open ${menuLabel.toLowerCase()}`}
+                >
+                  <Menu className="size-5" aria-hidden="true" />
+                </button>
+              </SheetTrigger>
+              <SheetContent
+                side="right"
+                title={menuLabel}
+                hideTitle
+                className="bg-primary-deep text-white [&_button[aria-label=Close]]:text-white"
               >
-                <Menu className="size-5" aria-hidden="true" />
-              </button>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              title={menuLabel}
-              hideTitle
-              className="bg-primary-deep text-white [&_button[aria-label=Close]]:text-white"
-            >
-              <div className="flex h-full flex-col gap-6 pt-4">
-                <div className="flex-1">
-                  <NavGroups
-                    navLabel={navLabel}
-                    groups={groups}
-                    onNavigate={() => setOpen(false)}
-                  />
+                <div className="flex h-full flex-col gap-6 pt-4">
+                  <div className="flex-1">
+                    <NavGroups
+                      navLabel={navLabel}
+                      groups={groups}
+                      onNavigate={() => setOpen(false)}
+                    />
+                  </div>
+                  <AccountFooter detail={accountDetail} />
                 </div>
-                <AccountFooter detail={accountDetail} />
-              </div>
-            </SheetContent>
-          </Sheet>
+              </SheetContent>
+            </Sheet>
+          </div>
         </header>
 
         <main
@@ -192,6 +199,7 @@ export function WorkspaceShell({
         </main>
       </div>
       {extra}
+      <NoticeBar />
       <RestoreScroll />
     </div>
   )

@@ -13,7 +13,9 @@ import { Link } from 'react-router'
 import { CompareButton } from '@/components/comparison/CompareButton'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
 import { Flag } from '@/components/media/Flag'
+import { SaveButton } from '@/components/data/SaveButton'
 import { CompletionRing } from '@/components/student/CompletionRing'
+import { TrackButton } from '@/components/workspace/TrackButton'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { EligibilityCheck, MatchResult, ScorePart } from '@/features/matching/types'
@@ -143,14 +145,17 @@ export function MatchCard({
               <Flag iso2={c.country.iso2} className="h-3" />
             </p>
           </div>
-          {score !== null && (
-            <div className="flex shrink-0 flex-col items-center gap-1">
-              <CompletionRing percent={score} size={62} label={`${score}% preference match`} />
-              <span className="text-xs font-medium text-ink-secondary" aria-hidden="true">
-                Match
-              </span>
-            </div>
-          )}
+          <div className="flex shrink-0 items-end gap-3 max-sm:flex-col-reverse sm:items-start">
+            <SaveButton kind="programmes" id={c.id} itemName={c.title} className="size-9" />
+            {score !== null && (
+              <div className="flex flex-col items-center gap-1">
+                <CompletionRing percent={score} size={62} label={`${score}% preference match`} />
+                <span className="text-xs font-medium text-ink-secondary" aria-hidden="true">
+                  Match
+                </span>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -275,6 +280,7 @@ export function MatchCard({
               variant="full"
               className="h-9 px-3.5"
             />
+            <TrackButton programmeId={c.id} slug={c.slug} className="h-9 px-3.5" />
             <VerificationBadge verification={c.verification} />
           </div>
         </div>

@@ -236,7 +236,7 @@ export default function UniversityPage() {
                 {u.websiteUrl && (
                   <ExternalButton href={u.websiteUrl}>Official website</ExternalButton>
                 )}
-                <SaveButton itemName={u.name} variant="full" />
+                <SaveButton kind="universities" id={u.id} itemName={u.name} variant="full" />
                 <CompareButton kind="universities" slug={u.slug} name={u.name} variant="full" />
                 <Link
                   to={calculatorUrl({ university: u.slug })}

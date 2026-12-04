@@ -1,56 +1,76 @@
 import { Heart } from 'lucide-react'
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useAuth } from '@/features/authentication/auth-context'
+import { pendingSave } from '@/features/workspace/pending-save'
+import { useSaved, useToggleSaved } from '@/features/workspace/queries'
+import type { SavedKind } from '@/features/workspace/types'
 import { cn } from '@/lib/utils'
-import { paths } from '@/routes/paths'
+import { loginThen } from '@/routes/paths'
 
 export interface SaveButtonProps {
+  kind: SavedKind
+  id: string
   /** What is being saved, for the accessible label ("Save Test University"). */
   itemName: string
   variant?: 'icon' | 'full'
   className?: string
 }
 
-/**
- * Takes guests to log in and back. Saving itself arrives in Phase 7, so for
- * signed-in students the button stays hidden rather than doing nothing.
- */
-export function SaveButton({ itemName, variant = 'icon', className }: SaveButtonProps) {
-  const location = useLocation()
+const look = (variant: 'icon' | 'full', on: boolean) =>
+  cn(
+    'inline-flex items-center justify-center border transition-colors',
+    variant === 'icon'
+      ? 'size-10 rounded-full backdrop-blur'
+      : 'h-11 gap-2 rounded-xl px-4 text-sm font-semibold',
+    on
+      ? 'border-primary/30 bg-lavender text-primary hover:bg-[#ddd2ff]'
+      : variant === 'icon'
+        ? 'border-line bg-white/90 text-ink-secondary hover:border-primary/40 hover:text-primary'
+        : 'border-line bg-white text-ink hover:border-primary/40 hover:bg-lavender-soft hover:text-primary',
+  )
+
+/** Saves something to the dashboard, or removes it. Guests log in first, and it is saved then. */
+export function SaveButton({ kind, id, itemName, variant = 'icon', className }: SaveButtonProps) {
   const { status } = useAuth()
-  const next = `${location.pathname}${location.search}`
-  const to = `${paths.login}?${new URLSearchParams({ next }).toString()}`
+  const { pathname, search } = useLocation()
+  const { data: saved } = useSaved()
+  const { mutate } = useToggleSaved()
+  const on = saved?.[kind].some((i) => i.id === id) ?? false
+  const iconSize = variant === 'icon' ? 'size-[1.1rem]' : 'size-4'
 
-  if (status === 'signed_in') return null
+  // What was clicked before logging in.
+  useEffect(() => {
+    if (saved && pendingSave.take(kind, id) && !on) mutate({ kind, id, name: itemName, on: true })
+  }, [saved, on, kind, id, itemName, mutate])
 
-  if (variant === 'full') {
+  if (status !== 'signed_in')
     return (
       <Link
-        to={to}
-        className={cn(
-          'inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/40 hover:bg-lavender-soft hover:text-primary',
-          className,
-        )}
+        to={loginThen(`${pathname}${search}`)}
+        onClick={() => pendingSave.remember(kind, id)}
+        className={cn(look(variant, false), className)}
         aria-label={`Save ${itemName} (log in required)`}
         title="Log in to save"
       >
-        <Heart className="size-4" aria-hidden="true" />
-        Save
+        <Heart className={iconSize} aria-hidden="true" />
+        {variant === 'full' && 'Save'}
       </Link>
     )
-  }
 
   return (
-    <Link
-      to={to}
-      className={cn(
-        'inline-flex size-10 items-center justify-center rounded-full border border-line bg-white/90 text-ink-secondary backdrop-blur transition-colors hover:border-primary/40 hover:text-primary',
-        className,
-      )}
-      aria-label={`Save ${itemName} (log in required)`}
-      title="Log in to save"
+    <button
+      type="button"
+      // With text, the changing label already says it.
+      aria-pressed={variant === 'icon' ? on : undefined}
+      aria-label={variant === 'icon' ? `Save ${itemName}` : undefined}
+      title={on ? 'Remove from saved' : 'Save'}
+      disabled={!saved}
+      onClick={() => mutate({ kind, id, name: itemName, on: !on })}
+      className={cn(look(variant, on), 'disabled:opacity-60', className)}
     >
-      <Heart className="size-[1.1rem]" aria-hidden="true" />
-    </Link>
+      <Heart className={cn(iconSize, on && 'fill-current')} aria-hidden="true" />
+      {variant === 'full' && (on ? 'Saved' : 'Save')}
+    </button>
   )
 }

@@ -177,7 +177,15 @@ export async function getProgrammeFacts(
 
 export async function getUniversityFacts(slugs: readonly string[]): Promise<UniversityFacts[]> {
   if (!slugs.length) return []
-  const data = await run<Row[]>((db) => db.rpc('university_facts', { p_slugs: [...slugs] }))
+  const [data, images] = await Promise.all([
+    run<Row[]>((db) => db.rpc('university_facts', { p_slugs: [...slugs] })),
+    run<Row[]>((db) =>
+      db
+        .from('universities')
+        .select('id,logo_url,cover_image_url')
+        .in('slug', [...slugs]),
+    ),
+  ])
   return inOrder(
     data.map((r): UniversityFacts => {
       const min = num(r.min_annual_tuition_eur)
@@ -188,6 +196,8 @@ export async function getUniversityFacts(slugs: readonly string[]): Promise<Univ
         name: String(r.name),
         institutionType: r.institution_type as InstitutionType,
         websiteUrl: str(r.website_url),
+        logoUrl: str(images.find((i) => i.id === r.id)?.logo_url),
+        coverImageUrl: str(images.find((i) => i.id === r.id)?.cover_image_url),
         foundedYear: num(r.founded_year),
         acceptsInternational: (r.accepts_international as boolean | null) ?? null,
         cityName: str(r.city_name),

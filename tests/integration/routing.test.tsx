@@ -25,6 +25,7 @@ const SPEC_ROUTES = [
   '/forgot-password',
   '/reset-password',
   '/privacy',
+  '/unsubscribe',
   '/auth/callback',
 ]
 
@@ -36,6 +37,7 @@ const PROTECTED_ROUTES = [
   '/dashboard/matches',
   '/dashboard/saved',
   '/dashboard/applications',
+  '/dashboard/applications/new',
   '/dashboard/financial-plans',
   '/dashboard/notifications',
   '/dashboard/settings',

@@ -37,6 +37,8 @@ export interface UniversityFacts {
   name: string
   institutionType: InstitutionType
   websiteUrl: string | null
+  logoUrl: string | null
+  coverImageUrl: string | null
   foundedYear: number | null
   acceptsInternational: boolean | null
   cityName: string | null

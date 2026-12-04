@@ -55,7 +55,7 @@ export function ProgrammeCard({
         </div>
         <div className="relative z-10 -mt-1 -mr-1 flex shrink-0 gap-1.5">
           <CompareButton kind="programmes" slug={p.slug} name={p.title} className="size-9" />
-          <SaveButton itemName={p.title} className="size-9" />
+          <SaveButton kind="programmes" id={p.id} itemName={p.title} className="size-9" />
         </div>
       </div>
 

@@ -18,6 +18,8 @@ export const paths = {
   costCalculator: '/cost-calculator',
   findMyUniversity: '/find-my-university',
   privacy: '/privacy',
+  /** Where the link in reminder emails lands. */
+  unsubscribe: '/unsubscribe',
 
   // Authentication
   login: '/login',
@@ -35,6 +37,8 @@ export const paths = {
   dashboardMatches: '/dashboard/matches',
   dashboardSaved: '/dashboard/saved',
   dashboardApplications: '/dashboard/applications',
+  dashboardDates: '/dashboard/applications?view=dates',
+  dashboardApplication: (id: string) => `/dashboard/applications/${encodeURIComponent(id)}`,
   dashboardFinancialPlans: '/dashboard/financial-plans',
   dashboardNotifications: '/dashboard/notifications',
   dashboardSettings: '/dashboard/settings',
@@ -61,6 +65,10 @@ export const finderUrl = (view: FinderView) => `${paths.findMyUniversity}?view=$
 export const loginThen = (next: string) =>
   `${paths.login}?${new URLSearchParams({ next }).toString()}`
 export const finderLogin = (view: FinderView) => loginThen(finderUrl(view))
+
+/** Start tracking an application, for one programme or still to be chosen. */
+export const newApplicationUrl = (programme?: string) =>
+  `${paths.dashboardApplication('new')}${programme ? `?${new URLSearchParams({ programme }).toString()}` : ''}`
 
 /** The cost calculator, filled in for one place or opening a saved plan. */
 export function calculatorUrl(

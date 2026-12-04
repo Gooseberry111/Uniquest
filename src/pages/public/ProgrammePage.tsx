@@ -19,6 +19,7 @@ import { Link, useParams } from 'react-router'
 import { CompareButton } from '@/components/comparison/CompareButton'
 import { TuitionTable } from '@/components/data/FeeTables'
 import { SaveButton } from '@/components/data/SaveButton'
+import { TrackButton } from '@/components/workspace/TrackButton'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
 import {
   Breadcrumbs,
@@ -173,7 +174,8 @@ export default function ProgrammePage() {
           {applyUrl && (
             <ExternalButton href={applyUrl}>Official application information</ExternalButton>
           )}
-          <SaveButton itemName={p.title} variant="full" />
+          <SaveButton kind="programmes" id={p.id} itemName={p.title} variant="full" />
+          <TrackButton programmeId={p.id} slug={p.slug} />
           <CompareButton kind="programmes" slug={p.slug} name={p.title} variant="full" />
           <Link
             to={calculatorUrl({ programme: p.slug })}

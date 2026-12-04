@@ -89,7 +89,11 @@ export function useUniversityFees(universityId: string | undefined) {
 }
 
 export function useProgramme(slug: string) {
-  return useQuery({ queryKey: ['programme', slug], queryFn: () => getProgramme(slug) })
+  return useQuery({
+    queryKey: ['programme', slug],
+    queryFn: () => getProgramme(slug),
+    enabled: Boolean(slug),
+  })
 }
 
 export function useScholarship(slug: string) {

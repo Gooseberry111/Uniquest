@@ -43,7 +43,12 @@ export function ScholarshipCard({
           </Badge>
           <Badge variant="neutral">{PROVIDER_TYPE_LABEL[s.providerType]}</Badge>
         </div>
-        <SaveButton itemName={s.name} className="relative z-10 -mt-1 -mr-1 size-9 shrink-0" />
+        <SaveButton
+          kind="scholarships"
+          id={s.id}
+          itemName={s.name}
+          className="relative z-10 -mt-1 -mr-1 size-9 shrink-0"
+        />
       </div>
 
       <div>

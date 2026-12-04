@@ -34,10 +34,15 @@ export default function PrivacyPage() {
         </p>
         <p>Every profile question is optional. Your account works without them.</p>
         <p>
-          When you save a search, financial plan or comparison, we keep it until you delete it. If
-          you use Find my university without an account, your answers stay in your browser tab.
-          While results are worked out, your degree, subjects, countries and nationality are sent to
-          our database, which doesn’t store them.
+          When you save something, track an application or add a date, we keep it until you delete
+          it. We store the names of the documents you need, never the documents themselves. We also
+          keep your notifications, for up to a year.
+        </p>
+        <p>
+          Searches, financial plans and comparisons you save stay until you delete them too. If you
+          use Find my university without an account, your answers stay in your browser tab. While
+          results are worked out, your degree, subjects, countries and nationality are sent to our
+          database, which doesn’t store them.
         </p>
       </Part>
       <Part title="What we use it for">
@@ -48,13 +53,23 @@ export default function PrivacyPage() {
       </Part>
       <Part title="Who can see it">
         <p>
-          Only you can see your profile in Uniquest. Our editors, reviewers and administrators have
-          no screen or permission that opens it.
+          Only you can see your profile, saved items and applications in Uniquest. Our editors,
+          reviewers and administrators have no screen or permission that opens them.
         </p>
         <p>
           Uniquest’s accounts and database run on Supabase, which stores the data for us and sends
           account emails. As with any online service, whoever maintains the database can technically
           reach what is in it.
+        </p>
+      </Part>
+      <Part title="Reminder emails">
+        <p>
+          You only get them if you switch them on under{' '}
+          <Link to={paths.dashboardNotifications} className={link}>
+            notifications
+          </Link>
+          . Your email address and the reminder then go to Resend, the service that delivers the
+          email. Every email has a link that stops them without logging in.
         </p>
       </Part>
       <Part title="The assistant">

@@ -587,6 +587,33 @@ export async function getScholarship(slug: string): Promise<ScholarshipDetail | 
   }
 }
 
+/** Chosen scholarships as cards. Ones that are no longer published are left out. */
+export async function listScholarshipsByIds(ids: readonly string[]): Promise<ScholarshipSummary[]> {
+  const rows = await run<Row[]>((db) =>
+    db
+      .from('scholarships')
+      .select(
+        '*, university:universities(slug,name,country:countries(slug,name,iso2)), country:countries(slug,name,iso2), scholarship_degree_levels(degree_level:degree_levels(code))',
+      )
+      .in('id', [...ids]),
+  )
+  return rows.map((r) => {
+    const uni = one(r.university)
+    const country = one(r.country) ?? one(uni?.country)
+    return mapScholarshipSummary({
+      ...r,
+      university_slug: uni?.slug,
+      university_name: uni?.name,
+      country_slug: country?.slug,
+      country_name: country?.name,
+      country_iso2: country?.iso2,
+      degree_levels: arr<Row>(r.scholarship_degree_levels).flatMap(
+        (x) => one(x.degree_level)?.code ?? [],
+      ),
+    })
+  })
+}
+
 export async function getCountry(slug: string): Promise<CountryDetail | null> {
   const r = await run<Row | null>((db) =>
     db

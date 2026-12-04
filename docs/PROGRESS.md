@@ -11,9 +11,77 @@ complete only when it is implemented **and** verified.
 | 4     | Authentication & student profiles | ✅ Complete                                                     |
 | 5     | Intelligent matching              | ✅ Complete (the assistant is optional and needs an OpenAI key) |
 | 6     | Financial tools & comparison      | ✅ Complete                                                     |
-| 7     | Student workspace                 | ⏳ Not started                                                  |
+| 7     | Student workspace                 | ✅ Built and verified (apply 1 migration; emails are optional)  |
 | 8     | Production administration         | ⏳ Not started                                                  |
 | 9     | Production readiness              | ⏳ Not started                                                  |
+
+---
+
+## Phase 7: Student workspace (2026-12-04)
+
+### Delivered
+
+- **Saving** universities, programmes and scholarships, from every card, detail page and match. A guest who
+  clicks the heart logs in, and the item is saved then. `/dashboard/saved` has search, filters and sorting.
+- **Application tracker** (`/dashboard/applications`) with the ten statuses in the specification, grouped
+  into to do, sent and decided.
+  - Start from a published programme, where the intake and deadline on record are filled in, or type in a
+    programme that isn't on Uniquest.
+  - Each application has a document checklist with dates, important dates, notes, and links to the official
+    page and the cost calculator.
+  - Documents on record for a programme start the checklist. Common documents are only suggestions, and are
+    labelled that way.
+- **Dates in one list:** application deadlines, documents to prepare, English tests, interviews, follow-ups,
+  and the closing dates of saved programmes and scholarships. Deadlines follow the student's nationality
+  where a programme has different ones.
+- **Reminders** 30, 14, 7, 3 or 1 days before, or on the day. Students set their usual ones, and can choose
+  differently for each application deadline and each date of their own.
+- **Notifications** (`/dashboard/notifications`) with an unread count in the menus. Besides reminders, they
+  say when a deadline on record changes. The student's date moves along, unless they had set their own. New
+  students with an incomplete profile get one nudge.
+- **Preferences** for each kind of notification.
+- **Optional reminder emails** through Resend: off until the platform has an account there, and off for each
+  student until they ask. At most one a day, with a link that stops them without logging in.
+- **Dashboard overview:** profile completion, quick actions, applications, coming dates, recommendations,
+  recently saved items and saved scholarships, all from the student's own data.
+- **Privacy:** everything is visible only to its owner. Administrators have no access in the app either. The
+  data download, account deletion and privacy page cover it.
+- **Tests:** 344 unit and integration tests, and 58 browser tests.
+
+### Going live
+
+1. Run `20261205090000_student_workspace.sql` in the Supabase SQL Editor.
+2. Check the schedule: `select jobname, schedule, active from cron.job;` should also list
+   `daily-notifications`. Reminders work without it too: they are made whenever a student opens the site.
+
+**Emails (optional, any time later).** They need a domain you own.
+
+1. Create an account at resend.com, verify your domain, and create an API key with sending access only.
+2. Run this in the SQL Editor, with your own values. The key is stored encrypted and never reaches the
+   browser.
+
+   ```sql
+   select vault.create_secret('YOUR_RESEND_KEY', 'resend_api_key');
+   update public.platform_settings
+   set value = '{"enabled": true, "from": "Uniquest <reminders@YOUR_DOMAIN>", "site_url": "https://YOUR_SITE"}'
+   where key = 'notification_emails';
+   ```
+
+3. Switch on emails for yourself under Notifications, and add a date for tomorrow with the reminder
+   "1 day before". Because the date is new, also run this to pretend it was added earlier:
+   `update public.deadlines set created_at = created_at - interval '3 days' where title = 'YOUR DATE';`
+   Then run `select public.daily_notifications();` and check your inbox.
+
+### Known limits
+
+- **The catalogue has no scholarships yet,** so there is nothing to save or be reminded of there. The
+  feature is tested with a made-up one.
+- The daily job runs at 05:30 UTC, so a reminder can arrive some hours into the day in distant time zones.
+- Emails were tested against a stand-in for Resend, not the real service.
+- Documents are names on a checklist. Files can't be uploaded, so Uniquest never stores passports or
+  certificates.
+- The specification lists a `reminders` table. Reminder days are stored with each date instead, so they
+  follow when a date changes.
 
 ---
 

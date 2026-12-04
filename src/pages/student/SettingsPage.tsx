@@ -192,8 +192,8 @@ function DeleteAccount() {
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
       <p className="text-sm text-ink">
-        This removes your login, profile, grades, test scores and budget for good. It can’t be
-        undone.
+        This removes your login, profile, saved items, applications, dates and plans for good. It
+        can’t be undone.
       </p>
       <Field label="Your password" error={formState.errors.password?.message}>
         <PasswordInput autoComplete="current-password" {...register('password')} />

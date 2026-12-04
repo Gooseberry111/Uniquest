@@ -3,19 +3,43 @@ import { listCountries, listDegreeLevels, listSubjects } from '@/services/catalo
 import { listComparisons, listPlans } from '@/services/finances'
 import { listSavedSearches } from '@/services/matching'
 import { getStudentProfile } from '@/services/student'
+import {
+  getPreferences,
+  listApplications,
+  listNotifications,
+  listOwnDates,
+  listSaved,
+} from '@/services/workspace'
 
 /** Download everything stored about the signed-in person, with names instead of ids. */
 export async function exportMyData(user: User | null): Promise<void> {
-  const [profile, countries, subjects, levels, savedSearches, plans, comparisons] =
-    await Promise.all([
-      getStudentProfile(),
-      listCountries(),
-      listSubjects(),
-      listDegreeLevels(),
-      listSavedSearches(),
-      listPlans(),
-      listComparisons(),
-    ])
+  const [
+    profile,
+    countries,
+    subjects,
+    levels,
+    savedSearches,
+    plans,
+    comparisons,
+    saved,
+    applications,
+    dates,
+    notifications,
+    notificationPreferences,
+  ] = await Promise.all([
+    getStudentProfile(),
+    listCountries(),
+    listSubjects(),
+    listDegreeLevels(),
+    listSavedSearches(),
+    listPlans(),
+    listComparisons(),
+    listSaved(),
+    listApplications(),
+    listOwnDates(),
+    listNotifications(),
+    getPreferences(),
+  ])
   const names = (ids: string[], list: { id: string; name: string }[]) =>
     ids.map((id) => list.find((x) => x.id === id)?.name ?? id)
   const { degreeLevelId, countryIds, subjectIds, ...goals } = profile.goals
@@ -39,6 +63,11 @@ export async function exportMyData(user: User | null): Promise<void> {
     savedSearches,
     financialPlans: plans,
     comparisons,
+    saved,
+    applications,
+    dates,
+    notifications,
+    notificationPreferences,
   }
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),

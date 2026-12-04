@@ -439,6 +439,7 @@ export class FakeSupabase {
       const col = `t.${ident(column)}::text`
       const bind = (v: unknown) => `$${values.push(v)}`
       if (op === 'eq') return `${col} = ${bind(raw)}`
+      if (op === 'is' && raw === 'null') return `t.${ident(column)} is null`
       if (op === 'ilike') return `${col} ilike ${bind(raw)}`
       if (op === 'in')
         return `${col} = any (${bind(splitTop(raw.slice(1, -1)).map((v) => v.replace(/^"|"$/g, '')))}::text[])`

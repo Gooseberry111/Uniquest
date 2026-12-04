@@ -84,7 +84,7 @@ export default function ScholarshipPage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <ExternalButton href={s.officialUrl}>Apply on the official site</ExternalButton>
-          <SaveButton itemName={s.name} variant="full" />
+          <SaveButton kind="scholarships" id={s.id} itemName={s.name} variant="full" />
         </div>
         <FactGrid
           className="mt-8"

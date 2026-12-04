@@ -2,6 +2,12 @@ import { ArrowRight, CheckCircle2, Circle, CircleDashed, ShieldCheck } from 'luc
 import { Link } from 'react-router'
 import { MatchCard } from '@/components/matching/MatchCard'
 import { CompletionRing } from '@/components/student/CompletionRing'
+import {
+  ApplicationProgress,
+  QuickActions,
+  RecentlySaved,
+  UpcomingDates,
+} from '@/components/workspace/Overview'
 import { Button } from '@/components/ui/button'
 import { accountLabel, hasRole, useAuth } from '@/features/authentication/auth-context'
 import { useCountries, useDegreeLevels, useSubjects } from '@/features/discovery/queries'
@@ -179,6 +185,8 @@ function TopMatches({ profile }: { profile: StudentProfile }) {
   )
 }
 
+const complete = (profile: StudentProfile) => profileCompletion(profile).next === null
+
 export default function DashboardPage() {
   const { user, roles } = useAuth()
   const { name } = accountLabel(user)
@@ -192,9 +200,17 @@ export default function DashboardPage() {
       <ProfileState>
         {(profile) => (
           <>
-            <Completion profile={profile} />
+            {!complete(profile) && <Completion profile={profile} />}
+            <QuickActions />
+            <div className="grid gap-8 lg:grid-cols-2">
+              <ApplicationProgress />
+              <UpcomingDates />
+            </div>
             <TopMatches profile={profile} />
+            <RecentlySaved />
             <GoalSearches profile={profile} />
+            {/* Nothing left to do there, so it makes room. */}
+            {complete(profile) && <Completion profile={profile} />}
           </>
         )}
       </ProfileState>

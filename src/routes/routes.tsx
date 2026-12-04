@@ -9,7 +9,6 @@ import {
 import NotFoundPage from '@/pages/NotFoundPage'
 import HomePage from '@/pages/public/HomePage'
 import { paths } from './paths'
-import { DASHBOARD_LATER } from './placeholders'
 
 /** Lazy-load a page module's default export as the route component. */
 function lazyPage(load: () => Promise<{ default: ComponentType }>) {
@@ -76,6 +75,10 @@ export const routes: RouteObject[] = [
             path: paths.findMyUniversity,
             lazy: lazyPage(() => import('@/pages/public/FindMyUniversityPage')),
           },
+          {
+            path: paths.unsubscribe,
+            lazy: lazyPage(() => import('@/pages/public/UnsubscribePage')),
+          },
           { path: paths.privacy, lazy: lazyPage(() => import('@/pages/public/PrivacyPage')) },
           // Accounts
           { path: paths.login, lazy: lazyPage(() => import('@/pages/auth/LoginPage')) },
@@ -137,14 +140,23 @@ export const routes: RouteObject[] = [
             path: paths.dashboardSettings,
             lazy: lazyPage(() => import('@/pages/student/SettingsPage')),
           },
-          ...DASHBOARD_LATER.map(({ path, ...page }): RouteObject => ({
-            path,
-            lazy: async () => {
-              const { DashboardComingSoonPage } =
-                await import('@/pages/student/DashboardComingSoonPage')
-              return { element: <DashboardComingSoonPage {...page} /> }
-            },
-          })),
+          { path: paths.dashboardSaved, lazy: lazyPage(() => import('@/pages/student/SavedPage')) },
+          {
+            path: paths.dashboardApplications,
+            lazy: lazyPage(() => import('@/pages/student/ApplicationsPage')),
+          },
+          {
+            path: paths.dashboardApplication('new'),
+            lazy: lazyPage(() => import('@/pages/student/NewApplicationPage')),
+          },
+          {
+            path: `${paths.dashboardApplications}/:id`,
+            lazy: lazyPage(() => import('@/pages/student/ApplicationPage')),
+          },
+          {
+            path: paths.dashboardNotifications,
+            lazy: lazyPage(() => import('@/pages/student/NotificationsPage')),
+          },
           { path: '*', Component: NotFoundPage },
         ],
       },

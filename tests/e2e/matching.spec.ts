@@ -60,7 +60,9 @@ async function answerGoals(page: Page) {
 test('a guest answers the questions and gets explained matches', async ({ page }) => {
   test.slow()
   await page.goto('/find-my-university')
-  await expect(page.getByRole('link', { name: 'Log in to use the assistant' })).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'Log in to use the assistant', exact: true }),
+  ).toBeVisible()
   await page.getByRole('link', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'Continue' }).click()
   await expect(page.getByText('Choose the degree you want to study')).toBeVisible()
@@ -103,7 +105,7 @@ test('a guest answers the questions and gets explained matches', async ({ page }
     card.getByText('The minimum is 3.5 (GPA or CGPA out of 5.0). Yours is 4.2'),
   ).toBeVisible()
   await expect(card.getByText('Germany is on your list.')).toBeVisible()
-  await expect(card.getByRole('link', { name: 'Test Excellence Award' })).toBeVisible()
+  await expect(card.getByRole('link', { name: 'Test Excellence Award', exact: true })).toBeVisible()
   await noSidewaysScroll(page)
 
   // Little is on record for the other one, and the page says so.
@@ -115,8 +117,8 @@ test('a guest answers the questions and gets explained matches', async ({ page }
   // Answers survive a reload, and the results lead to the programme.
   await page.reload()
   await expect(card.getByText('Meets requirements', { exact: true })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'create a free account' })).toBeVisible()
-  await card.getByRole('link', { name: 'MSc Data Science' }).click()
+  await expect(page.getByRole('link', { name: 'create a free account', exact: true })).toBeVisible()
+  await card.getByRole('link', { name: 'MSc Data Science', exact: true }).click()
   await expect(page).toHaveURL(/\/programmes\/msc-ds-a$/)
   await expect(page.getByText('Minimum 3.5 (GPA or CGPA out of 5.0)')).toBeVisible()
 })
@@ -143,7 +145,7 @@ test('a student keeps searches and answers', async ({ page, isMobile }) => {
   await expect(page.getByText('Compared 2 programmes.')).toBeVisible()
 
   // Guest answers come along through the login.
-  await page.getByRole('main').getByRole('link', { name: 'Log in' }).click()
+  await page.getByRole('main').getByRole('link', { name: 'Log in', exact: true }).click()
   const user = isMobile ? SAVER.mobile : SAVER.desktop
   await page.getByLabel('Email').fill(user.email)
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
@@ -152,7 +154,7 @@ test('a student keeps searches and answers', async ({ page, isMobile }) => {
   await page.getByRole('button', { name: 'Save answers to my profile' }).click()
   await expect(page.getByRole('button', { name: 'Save answers to my profile' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Save this search' }).click()
-  await page.getByRole('link', { name: 'Open My matches' }).click()
+  await page.getByRole('link', { name: 'Open My matches', exact: true }).click()
 
   await expect(page.getByRole('heading', { level: 1, name: 'My matches' })).toBeVisible()
   await expect(page.getByRole('article', { name: 'MSc Data Science' })).toBeVisible()
@@ -191,7 +193,7 @@ test('the assistant turns sentences into searches', async ({ page, isMobile }) =
         : base
 
   await logIn(page, isMobile ? CHATTER.mobile : CHATTER.desktop, '/find-my-university')
-  await page.getByRole('link', { name: 'Open the assistant' }).click()
+  await page.getByRole('link', { name: 'Open the assistant', exact: true }).click()
   const box = page.getByLabel('Your message')
   await box.fill('I have a 4.2 GPA and want a master’s in data science')
   await box.press('Enter')
