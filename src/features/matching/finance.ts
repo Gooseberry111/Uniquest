@@ -1,6 +1,7 @@
 import type { StudentBudget } from '@/features/student/types'
 import type { StudentCategory } from '@/types/catalog'
 import { formatMoney } from '@/utils/format'
+import { coversLiving } from '@/utils/living'
 import { convert, type Rates } from '@/features/finances/currency'
 import type { Candidate, CandidateFee, FinancialFit } from './types'
 
@@ -73,8 +74,7 @@ export function checkFinances(c: Candidate, budget: StudentBudget, rates: Rates)
 
   // Living costs: only a figure that at least covers a room and food is useful.
   let living: FinancialFit['living'] = null
-  const has = (k: string) => c.living.some((l) => l.category === k)
-  if (has('accommodation') && has('food')) {
+  if (coversLiving(c.living)) {
     const to = currency ?? c.living[0]!.currency
     const sum = (key: 'min' | 'max') =>
       c.living.reduce<number | null>((total, l) => {

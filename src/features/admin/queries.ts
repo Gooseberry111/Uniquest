@@ -9,6 +9,7 @@ import {
   listRecords,
   loadOptions,
   transitionRecord,
+  type QueueItem,
 } from '@/services/admin'
 import type { VerificationStatus } from '@/types/catalog'
 import type { EntityKey, OptionSource } from './types'
@@ -101,5 +102,39 @@ export function useTransition(entity: EntityKey, id: string) {
         // Publishing or unpublishing changes the public pages too.
         client.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'admin' }),
       ]),
+  })
+}
+
+export interface BulkResult {
+  published: number
+  failed: { label: string; reason: string }[]
+}
+
+/** Verify records one after another. One that is refused doesn't stop the rest. */
+export function useBulkVerify() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: async ({
+      items,
+      onProgress,
+    }: {
+      items: readonly QueueItem[]
+      onProgress: (done: number) => void
+    }): Promise<BulkResult> => {
+      const result: BulkResult = { published: 0, failed: [] }
+      for (const [i, item] of items.entries()) {
+        try {
+          await transitionRecord(item.entity, item.id, 'verified')
+          result.published++
+        } catch (e) {
+          const reason = e instanceof Error ? e.message : 'Something went wrong.'
+          result.failed.push({ label: item.label, reason })
+        }
+        onProgress(i + 1)
+      }
+      return result
+    },
+    // Publishing changes the public pages too.
+    onSuccess: () => client.invalidateQueries(),
   })
 }

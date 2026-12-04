@@ -63,10 +63,13 @@ function Figure({ calc, category }: { calc: Calculator; category: CostCategory }
   const set = (changes: Partial<{ amount: string; currency: string; period: CostPeriod }>) =>
     calc.setFigure(category, { amount, currency, period, ...changes })
 
-  const range = calc.living.find((l) => l.category === category)
-  const note = range
-    ? `On record: ${formatMoney(range.min, range.currency)} to ${formatMoney(range.max, range.currency)} a month (${range.city ? 'this city' : 'whole country'}, ${range.year}).`
-    : hint
+  const range = calc.living.find((l) => l.category === (category === 'living' ? 'total' : category))
+  const replaced = category === 'living' && !calc.items.living && record
+  const note = replaced
+    ? 'Not counted, because you entered separate costs below.'
+    : range
+      ? `On record: ${formatMoney(range.min, range.currency)}${range.max > range.min ? ` to ${formatMoney(range.max, range.currency)}` : ''} a month (${range.city ? 'this city' : 'whole country'}, ${range.year}).${range.notes ? ` ${range.notes}.` : ''}`
+      : hint
 
   return (
     <div className="py-4 first:pt-0 last:pb-0">
@@ -166,7 +169,15 @@ export function CostFields({ calc }: { calc: Calculator }) {
               : text}
           </p>
           <div className="divide-y divide-line">
-            {COST_CATEGORIES.filter((c) => COSTS[c].group === group).map((c) => (
+            {COST_CATEGORIES.filter(
+              (c) =>
+                COSTS[c].group === group &&
+                // Only where a source publishes one figure for everything.
+                (c !== 'living' ||
+                  calc.records.living ||
+                  calc.draft.saved.living ||
+                  calc.draft.own.living),
+            ).map((c) => (
               <Figure key={c} calc={calc} category={c} />
             ))}
           </div>

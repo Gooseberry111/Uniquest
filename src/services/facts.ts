@@ -66,6 +66,7 @@ const mapLiving = (v: unknown): LivingFact[] =>
     currency: String(l.currency),
     year: Number(l.year),
     city: Boolean(l.city),
+    notes: str(l.notes),
     verifiedAt: str(l.verifiedAt),
     source: str(l.sourceUrl) ? { name: String(l.source), url: String(l.sourceUrl) } : null,
   }))

@@ -39,7 +39,8 @@ Apply the migrations in `supabase/migrations` to your Supabase project, either b
 order in the dashboard SQL Editor, or with `supabase link --project-ref <ref>` and then `supabase db push`. They create the
 public catalogue (read only for guests, protected by Row Level Security) and seed factual reference
 data, plus 92 universities (name, city, type and website) that stay hidden until a reviewer verifies
-them. Nothing else is seeded. Account setup steps are in [docs/PROGRESS.md](docs/PROGRESS.md).
+them. The last data migration adds living costs and programmes collected from official pages. Programmes
+also stay hidden until they are verified. The sources are in [research/](research/README.md). Account setup steps are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
 The public site runs without Supabase credentials. Features that need the database show a clear
 "not configured" error until `.env.local` is filled in.
@@ -91,6 +92,7 @@ src/
   lib/             env validation, Supabase client, utilities
   constants/ hooks/ services/ types/ utils/
 supabase/          config.toml, migrations/, functions/, seed/
+research/          Collected data with its official sources, and the script that checks it
 tests/             unit/, integration/ (Vitest), e2e/ (Playwright)
 ```
 

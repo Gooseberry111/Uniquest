@@ -1,6 +1,6 @@
 import type { LivingFact } from '@/features/facts/types'
 import { convert, type Rates } from '@/features/finances/currency'
-import { coversLiving } from '@/features/finances/costs'
+import { coversLiving } from '@/utils/living'
 
 /** Numbers behind the comparison tables. */
 
@@ -14,7 +14,7 @@ export function lowest(values: readonly (number | null)[]): boolean[] {
   )
 }
 
-/** Monthly living costs in one currency, when at least a room and food are on record. */
+/** Monthly living costs in one currency, when enough is on record. */
 export function monthlyLiving(
   living: readonly LivingFact[],
   currency: string,

@@ -1,0 +1,786 @@
+[
+  {
+    "country": "sweden",
+    "source": "Study in Sweden, accommodation and budget",
+    "type": "government_portal",
+    "url": "https://studyinsweden.se/moving-to-sweden/accommodation-budget/",
+    "currency": "SEK",
+    "year": 2026,
+    "costs": {
+      "accommodation": [4900],
+      "food": [2716],
+      "transport": [650],
+      "personal": [1990],
+      "other": [400]
+    },
+    "notes": {
+      "other": "Phone and internet",
+      "accommodation": "Rents run from about SEK 3,000 to 7,000"
+    },
+    "proof": [
+      "Food: SEK 2,716",
+      "Accommodation: SEK 4,900",
+      "Local travel: SEK 650",
+      "Phone/internet: SEK 400",
+      "Miscellaneous: SEK 1,990"
+    ]
+  },
+  {
+    "country": "finland",
+    "source": "Study in Finland, fees and cost of living",
+    "type": "government_portal",
+    "url": "https://www.studyinfinland.fi/funding-your-studies/fees-and-cost-living",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [900, 1200]
+    },
+    "proof": [
+      "approximately €900-€1,200 per month",
+      "This includes food, accommodation , and travel"
+    ]
+  },
+  {
+    "country": "finland",
+    "city": "helsinki",
+    "source": "University of Helsinki, cost of living",
+    "type": "university_website",
+    "url": "https://www.helsinki.fi/en/admissions-and-education/international-students/student-life-helsinki/cost-living-and-financial-matters",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [1000, 1300]
+    },
+    "proof": ["monthly living costs for a student in Helsinki are 1000-1300€"]
+  },
+  {
+    "country": "norway",
+    "source": "Study in Norway, cost and requirements",
+    "type": "government_portal",
+    "url": "https://www.studyinnorway.no/cost-and-requirements",
+    "currency": "NOK",
+    "year": 2026,
+    "costs": {
+      "total": [15488]
+    },
+    "notes": {
+      "total": "The amount students must be able to show, 2026/27"
+    },
+    "proof": ["NOK 15 488 per month or NOK 170 368 per year (2026-2027)"]
+  },
+  {
+    "country": "norway",
+    "city": "trondheim",
+    "source": "NTNU, practical information for Trondheim",
+    "type": "university_website",
+    "url": "https://www.ntnu.edu/lifeandhousing/trondheim/practical-information",
+    "currency": "NOK",
+    "year": 2026,
+    "costs": {
+      "accommodation": [5000, 6500],
+      "food": [3600],
+      "transport": [265]
+    },
+    "notes": {
+      "food": "At least",
+      "accommodation": "Single room, shared bath and kitchen, utilities included"
+    },
+    "proof": [
+      "Housing: NOK 5000,- to 6500,- per month",
+      "estimate at least NOK 3600,- per month",
+      "Around 265 NOK/ month"
+    ]
+  },
+  {
+    "country": "denmark",
+    "city": "copenhagen",
+    "source": "University of Copenhagen, living costs",
+    "type": "university_website",
+    "url": "https://studies.ku.dk/masters/tuition-fees--scholarships/living-costs/",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [1280, 1800]
+    },
+    "proof": ["Living in Copenhagen is estimated at EUR 1,280-1,800 per month"]
+  },
+  {
+    "country": "france",
+    "source": "Campus France, cost of life in France",
+    "type": "government_portal",
+    "url": "https://www.campusfrance.org/en/faq/what-is-the-cost-of-life-in-france",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [600, 800]
+    },
+    "notes": {
+      "total": "Food, transport and housing. Paris costs more"
+    },
+    "proof": ["monthly budget of 600 to 800 Euros to cover food, transport and housing expenses"]
+  },
+  {
+    "country": "germany",
+    "source": "German Embassy Accra, student visa information",
+    "type": "government_portal",
+    "url": "https://accra.diplo.de/gh-en/service/-visainformation/2615324-2615324",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [992]
+    },
+    "notes": {
+      "total": "The minimum for a student visa. Many cities cost more"
+    },
+    "proof": ["11,904.00 Euro for the first year (992.00 Euro per month)"]
+  },
+  {
+    "country": "germany",
+    "city": "munich",
+    "source": "LMU Munich, living costs",
+    "type": "university_website",
+    "url": "https://www.lmu.de/en/workspace-for-students/international-student-guide/living-costs/index.html",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [1500]
+    },
+    "notes": {
+      "total": "Rooms run from €400 in student housing to €1,000 privately"
+    },
+    "proof": [
+      "you should calculate with about 1,500 euros per month",
+      "Rooms in private housing including utilities: 700 - 1,000 euros",
+      "Rooms in university housing including utilities: 400 - 600 euros"
+    ]
+  },
+  {
+    "country": "austria",
+    "city": "vienna",
+    "source": "University of Vienna, living and studying in Vienna",
+    "type": "university_website",
+    "url": "https://international.univie.ac.at/en/information-for-incoming-exchange-students/living-and-studying-in-vienna",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [450, 700],
+      "food": [350],
+      "personal": [400, 500]
+    },
+    "notes": {
+      "personal": "Books, spare time and other personal needs"
+    },
+    "proof": [
+      "Accommodation (incl. heating, electricity): € 450 - 700",
+      "Food: € 350",
+      "€ 400 - 500"
+    ]
+  },
+  {
+    "country": "united-kingdom",
+    "source": "GOV.UK, money for a student visa",
+    "type": "immigration_authority",
+    "url": "https://www.gov.uk/student-visa/money",
+    "currency": "GBP",
+    "year": 2026,
+    "costs": {
+      "total": [1203, 1570]
+    },
+    "notes": {
+      "total": "What a student visa asks for: the lower figure outside London, the higher one in London"
+    },
+    "proof": [
+      "£1,570 per month (for up to 9 months) for courses in London",
+      "£1,203 per month (for up to 9 months) for courses outside London"
+    ]
+  },
+  {
+    "country": "ireland",
+    "city": "dublin",
+    "source": "UCD Global, living costs",
+    "type": "university_website",
+    "url": "https://www.ucd.ie/global/study-at-ucd/scholarshipsfinances/livingcosts/",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [915, 2455],
+      "food": [350, 670],
+      "transport": [60, 120],
+      "personal": [180, 400],
+      "other": [230, 390]
+    },
+    "notes": {
+      "accommodation": "Rent with heating and electricity",
+      "personal": "Clothing, hygiene and social life",
+      "other": "Books, phone, internet and unforeseen costs"
+    },
+    "proof": [
+      "Accommodation €830 €1200 €2250",
+      "Utilities (heating and electricity)* €85 €135 €205",
+      "Food €350 €490 €670",
+      "Local Travel (Leap Card) €60 €75 €120",
+      "Books and Copying €100 €120 €190",
+      "Clothing and Hygiene €100 €150 €200",
+      "Internet and Mobile €30 €45 €50",
+      "Personal/Social €80 €120 €200",
+      "€100 €110 €150"
+    ]
+  },
+  {
+    "country": "ireland",
+    "city": "galway",
+    "source": "University of Galway, costs for non-EU postgraduates",
+    "type": "university_website",
+    "url": "https://www.universityofgalway.ie/global-galway/studyinireland/feesfinance/non-eupostgraduate/",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [480],
+      "food": [260],
+      "personal": [240],
+      "other": [220]
+    },
+    "notes": {
+      "accommodation": "Rent and utilities",
+      "personal": "Clothes, laundry and recreation",
+      "other": "Books, study materials and other costs"
+    },
+    "proof": [
+      "Accommodation €400 Food €260 Books & Study Materials €60 Clothes, laundry €60",
+      "€80 Recreation €180 Other €160 Total (per month) €1,200"
+    ]
+  },
+  {
+    "country": "netherlands",
+    "city": "amsterdam",
+    "source": "University of Amsterdam, living expenses",
+    "type": "university_website",
+    "url": "https://www.uva.nl/en/education/living-expenses-uva",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [975, 1500]
+    },
+    "notes": {
+      "total": "Rent included. Accommodation runs from €650 to €1,200"
+    },
+    "proof": [
+      "Expect to spend between €975 and €1,500 per month on living expenses. This includes rent but not tuition fees"
+    ]
+  },
+  {
+    "country": "belgium",
+    "city": "ghent",
+    "source": "Ghent University, Faculty of Economics information sheet 2026/27",
+    "type": "university_website",
+    "url": "https://www.ugent.be/eb/en/exchange/facultyeconandbusadmin_ghent-university_informationsheet_2026-2027.pdf",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [400, 1050],
+      "food": [250, 500],
+      "transport": [0, 60],
+      "health_insurance": [10, 30],
+      "personal": [100, 200],
+      "other": [120, 200]
+    },
+    "notes": {
+      "accommodation": "From a room in student housing to a small flat",
+      "other": "Utilities and internet"
+    },
+    "proof": [
+      "Rent (studio / small flat) €700 - €1050",
+      "Shared room / student housing €400 - €650",
+      "Utilities & internet €120 - €200",
+      "Groceries €250 - €500",
+      "Transport (bus/tram subscription or bike) €0 - €60",
+      "Health insurance contribution per month €10 - €30",
+      "Personal expenses (leisure, phone, clothing) €100 - €200"
+    ]
+  },
+  {
+    "country": "italy",
+    "city": "bologna",
+    "source": "University of Bologna, living costs in Bologna",
+    "type": "university_website",
+    "url": "https://www.unibo.it/en/study/life-at-university-and-in-the-city/living-in-the-city/living-costs-in-bologna",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [300, 400],
+      "food": [260]
+    },
+    "notes": {
+      "accommodation": "Shared or single room in a shared flat, utilities extra",
+      "food": "About €60 a week at the supermarket"
+    },
+    "proof": [
+      "average cost € 400,00 a month + utilities",
+      "average cost € 300,00 a month + utilities",
+      "Food at a supermarket for one week : € 60,00 approximately"
+    ]
+  },
+  {
+    "country": "italy",
+    "city": "milan",
+    "source": "Politecnico di Milano, student housing in Milan",
+    "type": "university_website",
+    "url": "https://www.studentslivinginmilan.polimi.it/about-milan-housing/",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [492, 700]
+    },
+    "notes": {
+      "accommodation": "From an average shared room to a single room for new arrivals"
+    },
+    "proof": [
+      "average rent for a single room is 637 Euros and 492 Euros for a shared room",
+      "around 700 Euros per month"
+    ]
+  },
+  {
+    "country": "spain",
+    "city": "madrid",
+    "source": "Complutense University of Madrid, cost of living",
+    "type": "university_website",
+    "url": "https://www.ucm.es/english/cost-of-living",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [900, 1300]
+    },
+    "proof": ["the average monthly expenses of a student are about €900-1,300"]
+  },
+  {
+    "country": "spain",
+    "city": "barcelona",
+    "source": "Pompeu Fabra University, practical information on Barcelona",
+    "type": "university_website",
+    "url": "https://www.upf.edu/en/web/barcelona/informacio-practica",
+    "currency": "EUR",
+    "year": 2026,
+    "costs": {
+      "total": [800, 1250]
+    },
+    "notes": {
+      "total": "The lower end in a shared flat, the higher end in a residence hall"
+    },
+    "proof": ["TOTAL 800-950€ 950-1.250€"]
+  },
+  {
+    "country": "portugal",
+    "city": "lisbon",
+    "source": "ISEG, University of Lisbon, living in Lisbon",
+    "type": "university_website",
+    "url": "https://www.iseg.ulisboa.pt/en/live-iseg/living-in-lisbon/",
+    "currency": "EUR",
+    "year": 2024,
+    "costs": {
+      "accommodation": [600, 700],
+      "food": [200, 250],
+      "transport": [35, 40],
+      "personal": [100, 120],
+      "other": [50]
+    },
+    "notes": {
+      "other": "Books and other study costs"
+    },
+    "proof": [
+      "Accommodation €600 to €700",
+      "Meals €200 to €250",
+      "Transport €35 to €40",
+      "Leisure €100 to €120",
+      "University (books, etc.) 50 €"
+    ]
+  },
+  {
+    "country": "poland",
+    "city": "warsaw",
+    "source": "University of Warsaw Welcome Point, living costs",
+    "type": "university_website",
+    "url": "https://welcome.uw.edu.pl/before-you-arrive/living-costs/",
+    "currency": "PLN",
+    "year": 2026,
+    "costs": {
+      "total": [1600, 2500]
+    },
+    "notes": {
+      "total": "In a shared flat or dormitory. The university suggests PLN 3,000 to 5,000 to live comfortably"
+    },
+    "proof": [
+      "Average costs of living for a student living in a shared apartment / dormitory range from PLN 1600 up to 2500"
+    ]
+  },
+  {
+    "country": "canada",
+    "source": "Government of Canada, proof of funds for a study permit",
+    "type": "immigration_authority",
+    "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+    "currency": "CAD",
+    "year": 2026,
+    "costs": {
+      "total": [1907.92]
+    },
+    "notes": {
+      "total": "CAN$22,895 a year, the amount one student must show, divided by 12"
+    },
+    "proof": ["1 $22,895", "(excluding tuition and transportation costs)"]
+  },
+  {
+    "country": "united-states",
+    "city": "cambridge",
+    "source": "MIT, cost of attendance 2026/27",
+    "type": "university_website",
+    "url": "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/coa/",
+    "currency": "USD",
+    "year": 2026,
+    "costs": {
+      "accommodation": [1565.56],
+      "food": [900.44]
+    },
+    "notes": {
+      "accommodation": "MIT’s US$14,090 for the academic year, spread over 9 months",
+      "food": "MIT’s US$8,104 for the academic year, spread over 9 months"
+    },
+    "proof": ["Housing $14,090", "Food $8,104"]
+  },
+  {
+    "country": "united-states",
+    "city": "stanford",
+    "source": "Stanford University, the student budget",
+    "type": "university_website",
+    "url": "https://financialaid.stanford.edu/undergrad/budget/index.html",
+    "currency": "USD",
+    "year": 2026,
+    "costs": {
+      "total": [2549.33]
+    },
+    "notes": {
+      "total": "Housing and food: US$22,944 for the academic year, spread over 9 months"
+    },
+    "proof": ["22,944"]
+  },
+  {
+    "country": "australia",
+    "city": "sydney",
+    "source": "University of Sydney, living costs",
+    "type": "university_website",
+    "url": "https://www.sydney.edu.au/study/fees-and-loans/other-costs/living-costs.html",
+    "currency": "AUD",
+    "year": 2026,
+    "costs": {
+      "accommodation": [980, 3500],
+      "food": [1000, 2500],
+      "transport": [130, 800]
+    },
+    "proof": ["$980-$3,500", "$1,000 - $2,500", "$130 - $800"]
+  },
+  {
+    "country": "new-zealand",
+    "city": "dunedin",
+    "source": "University of Otago, living costs",
+    "type": "university_website",
+    "url": "https://www.otago.ac.nz/future-students/accommodation/living-costs",
+    "currency": "NZD",
+    "year": 2026,
+    "costs": {
+      "total": [1950, 2422.75]
+    },
+    "notes": {
+      "total": "The university’s NZ$23,400 to NZ$29,073 a year, divided by 12"
+    },
+    "proof": ["Total $26,387-$29,073 $23,400 $25,040"]
+  },
+  {
+    "country": "japan",
+    "source": "Study in Japan, living costs (JASSO survey 2023)",
+    "type": "government_portal",
+    "url": "https://www.studyinjapan.go.jp/en/life/cost-of-living/",
+    "currency": "JPY",
+    "year": 2023,
+    "costs": {
+      "total": [105000]
+    },
+    "notes": {
+      "total": "National average without study costs. Housing averages 57,000 yen in Tokyo and 41,000 yen nationally"
+    },
+    "proof": [
+      "Total expenditure: 105,000 yen",
+      "while the national average is 41,000 yen, the level in Tokyo is 57,000 yen"
+    ]
+  },
+  {
+    "country": "south-korea",
+    "source": "Study in Korea, living expenses",
+    "type": "government_portal",
+    "url": "https://www.studyinkorea.go.kr/ko/life/livingExpense.do",
+    "currency": "KRW",
+    "year": 2026,
+    "costs": {
+      "accommodation": [500000, 700000],
+      "food": [200000, 300000],
+      "transport": [50000, 100000],
+      "other": [100000, 200000]
+    },
+    "notes": {
+      "other": "Phone, internet and health insurance"
+    },
+    "proof": [
+      "500,000-700,000 KRW",
+      "200,000-300,000 KRW",
+      "50,000~100,000 KRW",
+      "100,000~200,000 KRW"
+    ]
+  },
+  {
+    "country": "singapore",
+    "source": "Nanyang Technological University, estimated monthly expenses",
+    "type": "university_website",
+    "url": "https://www.ntu.edu.sg/eee/admissions/programmes/graduate-programmes/international-students",
+    "currency": "SGD",
+    "year": 2026,
+    "costs": {
+      "accommodation": [400, 600],
+      "food": [450, 630],
+      "transport": [150, 250],
+      "personal": [230, 330],
+      "other": [50]
+    },
+    "notes": {
+      "accommodation": "On-campus graduate housing. Private rooms cost more",
+      "other": "Phone"
+    },
+    "proof": [
+      "On-Campus Graduate Housing $400 - $600",
+      "Meals $450 - $630",
+      "Personal Expenses $230 - $330",
+      "Transport for travel within Singapore $150 - $250",
+      "$50 onwards"
+    ]
+  },
+  {
+    "country": "malaysia",
+    "city": "kuala-lumpur",
+    "source": "Universiti Malaya, international student life",
+    "type": "university_website",
+    "url": "https://spm.um.edu.my/student/international-student-life/",
+    "currency": "MYR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [400, 800],
+      "food": [600, 900],
+      "transport": [100, 200],
+      "personal": [200, 400],
+      "other": [100, 200]
+    },
+    "notes": {
+      "other": "Utilities and internet"
+    },
+    "proof": [
+      "Accommodation 400-800",
+      "Food 600-900",
+      "Transportation 100-200",
+      "Utilities/Internet 100-200",
+      "Personal Expenses 200-400"
+    ]
+  },
+  {
+    "country": "south-africa",
+    "city": "johannesburg",
+    "source": "University of the Witwatersrand, average living costs",
+    "type": "university_website",
+    "url": "https://www.wits.ac.za/internationalstudents/financial-information/average-living-costs/",
+    "currency": "ZAR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [3000, 9000],
+      "food": [2000, 3000],
+      "transport": [500, 1000],
+      "other": [200, 500]
+    },
+    "notes": {
+      "accommodation": "From a shared flat to a private one-bedroom flat",
+      "other": "Phone and mobile data"
+    },
+    "proof": [
+      "Shared apartment (off-campus): R3,000 - R6,500",
+      "Private 1-bedroom apartment: R6,000 - R9,000",
+      "Groceries (home cooking): R2,000 - R3,000",
+      "Public transport (bus, minibus taxis): R500 - R1,000",
+      "Mobile data + call time: R200 - R500"
+    ]
+  },
+  {
+    "country": "south-africa",
+    "city": "cape-town",
+    "source": "University of Cape Town, study abroad costs",
+    "type": "university_website",
+    "url": "https://uct.ac.za/studyabroad/apply-uct/tuition",
+    "currency": "ZAR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [9000],
+      "food": [5000],
+      "transport": [2500],
+      "health_insurance": [700],
+      "personal": [4000]
+    },
+    "notes": {
+      "accommodation": "Private room near campus",
+      "personal": "Spending money"
+    },
+    "proof": [
+      "Accommodation ZAR 9 000",
+      "Meals ZAR 5 000",
+      "Transportation ZAR 2 500",
+      "Spending money ZAR 4 000",
+      "Medical Aid Cover ZAR 700"
+    ]
+  },
+  {
+    "country": "ghana",
+    "city": "cape-coast",
+    "source": "University of Cape Coast, estimated living expenses",
+    "type": "university_website",
+    "url": "https://international.ucc.edu.gh/degree-seeking-students",
+    "currency": "USD",
+    "year": 2026,
+    "costs": {
+      "accommodation": [133.33],
+      "food": [222.22],
+      "transport": [22.22],
+      "other": [66.67]
+    },
+    "notes": {
+      "accommodation": "US$1,200 a year, spread over 9 months",
+      "food": "US$1,000 a semester, two semesters spread over 9 months",
+      "transport": "US$100 a semester, spread the same way",
+      "other": "Books at US$300 a semester, spread the same way"
+    },
+    "proof": [
+      "$1,200 per year",
+      "An average of $300 per semester",
+      "An average of $1,000 per semester",
+      "An average of $100 per semester"
+    ]
+  },
+  {
+    "country": "qatar",
+    "city": "doha",
+    "source": "Carnegie Mellon University in Qatar, cost of attendance",
+    "type": "university_website",
+    "url": "https://www.qatar.cmu.edu/admission/tuition-and-financial-aid/",
+    "currency": "QAR",
+    "year": 2026,
+    "costs": {
+      "accommodation": [2388],
+      "food": [1784.44],
+      "transport": [770.56],
+      "personal": [567.78]
+    },
+    "notes": {
+      "accommodation": "QAR 21,492 for the academic year, spread over 9 months",
+      "food": "QAR 16,060 for the academic year, spread over 9 months",
+      "transport": "QAR 6,935 for the academic year, spread over 9 months",
+      "personal": "QAR 5,110 for the academic year, spread over 9 months"
+    },
+    "proof": ["QAR 21,492", "Food USD 4,400 QAR 16,060", "QAR 5,110", "QAR 6,935"]
+  },
+  {
+    "country": "united-arab-emirates",
+    "source": "University of Birmingham Dubai, cost of living",
+    "type": "university_website",
+    "url": "https://www.birmingham.ac.uk/dubai/study/new-students/preparation/cost-of-living",
+    "currency": "AED",
+    "year": 2026,
+    "costs": {
+      "accommodation": [4600],
+      "food": [1000],
+      "transport": [500],
+      "personal": [600],
+      "other": [160]
+    },
+    "notes": {
+      "accommodation": "Single room in Dubai, based on a contract for the academic year",
+      "transport": "Taxis in Dubai",
+      "personal": "Recreation and entertainment",
+      "other": "Mobile phone"
+    },
+    "proof": [
+      "Rent (single room) AED 4,600",
+      "Grocery AED 1,000",
+      "Recreation and entertainment AED 600",
+      "Mobile (10 GB + calls) AED 160",
+      "Travel (taxi) AED 500"
+    ]
+  },
+  {
+    "country": "hong-kong",
+    "source": "HKUST, fees and scholarships",
+    "type": "university_website",
+    "url": "https://join.hkust.edu.hk/fees-and-scholarships",
+    "currency": "HKD",
+    "year": 2026,
+    "costs": {
+      "accommodation": [4500, 18000],
+      "personal": [7222.22]
+    },
+    "notes": {
+      "accommodation": "Off campus. University housing is cheaper",
+      "personal": "Personal expenses: HK$65,000 for the academic year, spread over 9 months"
+    },
+    "proof": [
+      "should expect to pay HKD4,500 - 18,000",
+      "per month to cover their accommodation costs",
+      "Personal Expenses ~HKD 65,000 (~USD 8,200) per academic year",
+      "~HKD 21,000 - HKD 51,000"
+    ]
+  },
+  {
+    "country": "china",
+    "city": "beijing",
+    "source": "Peking University, international student guide",
+    "type": "university_website",
+    "url": "https://isdplus.pku.edu.cn/2022liuxueshengzhinancezi-yingwen.pdf",
+    "currency": "CNY",
+    "year": 2022,
+    "costs": {
+      "accommodation": [4000],
+      "food": [1500],
+      "other": [416.67]
+    },
+    "notes": {
+      "other": "Transport and other costs: 5,000 yuan a year, divided by 12"
+    },
+    "proof": [
+      "Accommodation approximately 4000RMB/month",
+      "Board (meals) approximately 1500RMB/month",
+      "miscellaneous costs approximately 5000RMB/year"
+    ]
+  },
+  {
+    "country": "kenya",
+    "city": "nairobi",
+    "source": "Strathmore University Business School, International Student Office",
+    "type": "university_website",
+    "url": "https://sbs.strathmore.edu/international-student-office/",
+    "currency": "KES",
+    "year": 2021,
+    "costs": {
+      "accommodation": [30000],
+      "food": [29000],
+      "transport": [5000]
+    },
+    "notes": {
+      "accommodation": "A hostel off campus. Published in 2021, so check current prices",
+      "food": "Breakfast, lunch and dinner. Published in 2021"
+    },
+    "proof": [
+      "Renting a hostel - KSh 30,000 per month not including food",
+      "Total food expense per month totals to Ksh 29,000",
+      "Public transportation KSh 5,000 per month",
+      "2021-05-24"
+    ]
+  }
+]

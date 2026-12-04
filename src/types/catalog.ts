@@ -23,7 +23,7 @@ export type ResourceKind =
 export type LanguageTest =
   'ielts' | 'toefl_ibt' | 'pte_academic' | 'cambridge_c1_advanced' | 'duolingo' | 'other'
 export type LivingCostCategory =
-  'accommodation' | 'food' | 'transport' | 'health_insurance' | 'personal' | 'other'
+  'accommodation' | 'food' | 'transport' | 'health_insurance' | 'personal' | 'other' | 'total'
 
 export interface Verification {
   status: VerificationStatus

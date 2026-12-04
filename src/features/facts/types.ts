@@ -17,6 +17,7 @@ export interface FeeFact extends CandidateFee {
 }
 
 export interface LivingFact extends CandidateLivingCost {
+  notes: string | null
   verifiedAt: string | null
   source: { name: string; url: string } | null
 }

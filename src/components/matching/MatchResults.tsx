@@ -140,7 +140,7 @@ function UniversitiesInstead({ criteria }: { criteria: MatchCriteria }) {
         icon={Target}
         titleAs="h2"
         title="No programmes to compare yet"
-        description="We only publish programmes after a person has checked them, and none fit your degree and subjects so far. Try broader subjects, or come back later."
+        description="We only publish programmes checked against the university’s official page, and none fit your degree and subjects so far. Try broader subjects, or come back later."
         action={
           <Button asChild variant="outline">
             <Link to={paths.programmes}>Browse all programmes</Link>

@@ -50,6 +50,7 @@ import NotFoundPage from '@/pages/NotFoundPage'
 import { calculatorUrl, paths } from '@/routes/paths'
 import type { CountryDetail, ResourceKind } from '@/types/catalog'
 import { formatDate, formatMoney } from '@/utils/format'
+import { costsFor } from '@/utils/living'
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -157,8 +158,18 @@ function Programmes({ country }: { country: CountryDetail }) {
 function Costs({ country }: { country: CountryDetail }) {
   const { data: overview } = useCountryTuitionOverview()
   const tuition = overview?.find((o) => o.country.slug === country.slug)
-  const nationalCosts = country.livingCosts.filter((c) => !c.cityName)
-  const costs = nationalCosts.length ? nationalCosts : country.livingCosts
+  const national = costsFor(country.livingCosts, null)
+  const cities = [...new Set(country.livingCosts.flatMap((c) => c.cityName ?? []))].sort()
+  const places = [
+    ...(national.length ? [{ name: country.name, costs: national }] : []),
+    ...cities.map((name) => ({
+      name,
+      costs: costsFor(
+        country.livingCosts.filter((c) => c.cityName === name),
+        name,
+      ),
+    })),
+  ]
   return (
     <DetailSection id="costs" title="Tuition and living costs" icon={Coins}>
       <h3 className="mb-3 font-semibold text-ink">Tuition for international students</h3>
@@ -192,11 +203,18 @@ function Costs({ country }: { country: CountryDetail }) {
         <Home className="size-4 text-primary" aria-hidden="true" />
         Estimated living costs
       </h3>
-      {costs.length ? (
-        <LivingCostTable
-          costs={costs}
-          caption={`Estimated monthly living costs in ${country.name}`}
-        />
+      {places.length ? (
+        <div className="flex flex-col gap-8">
+          {places.map((p) => (
+            <div key={p.name}>
+              <h4 className="mb-3 text-sm font-semibold text-ink-secondary">{p.name}</h4>
+              <LivingCostTable
+                costs={p.costs}
+                caption={`Estimated monthly living costs in ${p.name}`}
+              />
+            </div>
+          ))}
+        </div>
       ) : (
         <NotOnRecord>
           Sourced living cost estimates for {country.name} are not on record yet.

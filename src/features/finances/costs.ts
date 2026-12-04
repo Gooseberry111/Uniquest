@@ -1,6 +1,7 @@
 import { feeCategory, pickFee } from '@/features/matching/finance'
 import type { ProgrammeFacts, LivingFact } from '@/features/facts/types'
 import type { BillingPeriod, StudentCategory } from '@/types/catalog'
+import { coversLiving } from '@/utils/living'
 import { convert, rateBetween, type Rates, type RateUsed } from './currency'
 
 /**
@@ -11,6 +12,7 @@ import { convert, rateBetween, type Rates, type RateUsed } from './currency'
 export type CostCategory =
   | 'tuition'
   | 'university_fees'
+  | 'living'
   | 'accommodation'
   | 'food'
   | 'transport'
@@ -35,6 +37,7 @@ interface CategoryInfo {
 
 export const COSTS: Record<CostCategory, CategoryInfo> = {
   tuition: { label: 'Tuition', group: 'tuition', periods: ['year', 'semester', 'programme'] },
+  living: { label: 'Everything together', group: 'living', periods: ['month', 'year'] },
   accommodation: { label: 'Accommodation', group: 'living', periods: ['month', 'year'] },
   food: { label: 'Food', group: 'living', periods: ['month', 'year'] },
   transport: { label: 'Transport', group: 'living', periods: ['month', 'year'] },
@@ -197,7 +200,8 @@ export function tuitionItem(p: ProgrammeFacts, category: StudentCategory): CostI
 export function livingItems(living: readonly LivingFact[]): CostItems {
   const items: CostItems = {}
   for (const l of living) {
-    const category = l.category === 'other' ? 'personal' : l.category
+    const category =
+      l.category === 'other' ? 'personal' : l.category === 'total' ? 'living' : l.category
     const amount = Math.round((l.min + l.max) / 2)
     const before = items[category]
     items[category] = {
@@ -222,10 +226,6 @@ export function programmeItems(p: ProgrammeFacts, category: StudentCategory): Co
     }),
   }
 }
-
-/** Room and food are the least a useful living cost estimate must cover. */
-export const coversLiving = (living: readonly LivingFact[]) =>
-  ['accommodation', 'food'].every((c) => living.some((l) => l.category === c))
 
 /**
  * Yearly and total cost of a programme from records alone, for comparing. Null

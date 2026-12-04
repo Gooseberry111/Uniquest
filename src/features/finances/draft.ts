@@ -81,6 +81,9 @@ export function effectiveItems(draft: CostDraft, records: CostItems): CostItems 
       items[c] = { amount: parseMoney(own.amount.trim()), currency, period, origin: 'own' }
     }
   }
+  // Separate costs typed in replace one figure for everything.
+  const parts = COST_CATEGORIES.filter((c) => c !== 'living' && COSTS[c].group === 'living')
+  if (!draft.own.living && parts.some((c) => items[c]?.origin === 'own')) delete items.living
   return items
 }
 

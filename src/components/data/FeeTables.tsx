@@ -65,6 +65,11 @@ export function TuitionTable({ fees, caption }: { fees: readonly TuitionFee[]; c
   )
 }
 
+const range = (min: number, max: number, currency: string) =>
+  max > min
+    ? `${formatMoney(min, currency)} to ${formatMoney(max, currency)}`
+    : formatMoney(min, currency)
+
 /** Monthly living cost ranges with their source and verification date. */
 export function LivingCostTable({
   costs,
@@ -110,7 +115,7 @@ export function LivingCostTable({
                 {LIVING_COST_LABEL[c.category]}
               </th>
               <td className={tableCell}>
-                {formatMoney(c.monthlyMin, c.currency)} to {formatMoney(c.monthlyMax, c.currency)}
+                {range(c.monthlyMin, c.monthlyMax, c.currency)}
                 {c.notes && <p className="mt-1 text-xs text-ink-secondary">{c.notes}</p>}
               </td>
               <td className={tableCell}>{c.cityName ?? 'Country average'}</td>
@@ -125,8 +130,7 @@ export function LivingCostTable({
                 Estimated total
               </th>
               <td colSpan={3} className="px-4 py-3.5 font-bold text-ink">
-                {formatMoney(monthlyTotal.min, monthlyTotal.currency)} to{' '}
-                {formatMoney(monthlyTotal.max, monthlyTotal.currency)} per month
+                {range(monthlyTotal.min, monthlyTotal.max, monthlyTotal.currency)} per month
               </td>
             </tr>
           </tfoot>

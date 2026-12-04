@@ -10,10 +10,54 @@ complete only when it is implemented **and** verified.
 | 3     | Database & data management        | ✅ Complete                                                     |
 | 4     | Authentication & student profiles | ✅ Complete                                                     |
 | 5     | Intelligent matching              | ✅ Complete (the assistant is optional and needs an OpenAI key) |
-| 6     | Financial tools & comparison      | ✅ Built and verified (apply 1 migration)                       |
+| 6     | Financial tools & comparison      | ✅ Complete                                                     |
 | 7     | Student workspace                 | ⏳ Not started                                                  |
 | 8     | Production administration         | ⏳ Not started                                                  |
 | 9     | Production readiness              | ⏳ Not started                                                  |
+
+---
+
+## Official data: programmes and living costs (2026-12-04)
+
+### Delivered
+
+- **59 programmes at 45 universities, with at least one in each of the 31 countries.** They come with fees,
+  start dates, deadlines, entry requirements, English scores and application fees, as far as the official
+  pages state them. 52 are master's programmes and 7 are bachelor's.
+- **Living costs for 38 places in 30 countries,** from universities, government portals and immigration
+  authorities.
+- **Proof for every entry.** `research/` holds the data, the official pages and the exact words on them.
+  `research/check.py` reads those pages again and reports what changed. On 2026-12-04 it confirmed all 425
+  statements.
+- **Publishing many records at once:** the verification queue has filters, checkboxes and "Publish
+  selected". Each record still goes through the full workflow and is logged under the reviewer's name.
+- **Living costs published as one total** work in matching, the calculator and comparison, and are never
+  added to their own parts. Figures for different cities are never added together.
+- **Tests:** 313 unit and integration tests, and 50 browser tests, some of them with the real data.
+
+### Going live
+
+1. Run `20261204180000_living_cost_totals.sql` in the Supabase SQL Editor.
+2. Then, as a separate run, `20261204180100_official_data.sql`. Living costs appear at once. Programmes
+   wait in the verification queue.
+3. Open `/admin/verification`, spot-check some records against their official page, then use "Select all
+   shown" and "Publish selected".
+
+### Known limits
+
+- 47 of the 92 universities have no programme yet, and most others have one. This is a first selection.
+- 12 programmes have no fee, because the official page gives none, or none that can be stated as one
+  amount.
+- Nigeria has no living costs: no official, dated figures were found.
+- Some living costs are older, and are shown with their year: Nairobi 2021, Beijing 2022, Japan 2023 and
+  Lisbon 2024. The figures for the United Arab Emirates are for Dubai.
+- Many fees are for 2026/27, because the next ones aren't published yet. Run `check.py` again when they are.
+- TOEFL changed to a 1 to 6 scale in January 2026. The app still uses the 0 to 120 scale, so only
+  minimums on that scale were entered.
+- The University of Ghana charges African nationals less than other foreign students. The app has one
+  international fee, so the lower amounts are in the programme's description.
+- The name, city, type and website of the universities come from the starting list and were not checked
+  again.
 
 ---
 
@@ -65,8 +109,7 @@ complete only when it is implemented **and** verified.
 
 ### Known limits
 
-- **Living costs and most fees are still empty,** because the live catalogue has no programmes or living
-  cost figures yet. The calculator then works with the student's own figures.
+- Where no fee or living cost is on record, the calculator works with the student's own figures.
 - Living costs have no editing screen until Phase 8.
 - Rates come through frankfurter.dev, a free public service. If it ever stops, the last rates stay in use
   and the pages warn once they are more than two weeks old.

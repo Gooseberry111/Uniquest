@@ -49,6 +49,7 @@ import {
 import NotFoundPage from '@/pages/NotFoundPage'
 import { calculatorUrl, paths } from '@/routes/paths'
 import type { UniversityDetail } from '@/types/catalog'
+import { costsFor } from '@/utils/living'
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -166,11 +167,7 @@ function Scholarships({ university }: { university: UniversityDetail }) {
 
 function LivingCosts({ university }: { university: UniversityDetail }) {
   const { data, isPending } = useCountry(university.country.slug)
-  const costs = (data?.livingCosts ?? []).filter(
-    (c) => !c.cityName || c.cityName === university.city?.name,
-  )
-  const cityCosts = costs.filter((c) => c.cityName)
-  const shown = cityCosts.length ? cityCosts : costs
+  const shown = costsFor(data?.livingCosts ?? [], university.city?.name ?? null)
   return (
     <DetailSection id="living-costs" title="Living costs" icon={Home}>
       {isPending ? (

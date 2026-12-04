@@ -8,6 +8,8 @@ union all
 select id, 'The same, for degrees graded out of 5', 'bachelor', 'gpa_5', 3.5 from public.programmes where slug = 'msc-ds-a';
 insert into public.language_requirements (programme_id, test, min_overall, min_component)
 select id, 'ielts'::public.language_test, 6.5, 6.0 from public.programmes where slug = 'msc-ds-a';
+-- The real figures from the migrations would change the expected amounts.
+delete from public.living_costs;
 insert into public.living_costs (country_id, city_id, category, monthly_min, monthly_max, currency_code, reference_year, last_verified_at, source_id)
 select c.id, v.city, v.category::public.living_cost_category, v.lo, v.hi, 'EUR', 2026, now(), (select id from public.data_sources where url = 'https://example.org')
 from public.countries c

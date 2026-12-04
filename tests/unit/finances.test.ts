@@ -57,7 +57,7 @@ const programme = (changes: Partial<ProgrammeFacts> = {}): ProgrammeFacts => ({
       verification,
     },
   ],
-  living: candidate().living.map((l) => ({ ...l, verifiedAt: null, source: null })),
+  living: candidate().living.map((l) => ({ ...l, notes: null, verifiedAt: null, source: null })),
   ...changes,
 })
 
@@ -165,7 +165,14 @@ describe('figures from records', () => {
   })
 
   it('counts “other” living costs with personal expenses', () => {
-    const l = { currency: 'EUR', year: 2026, city: false, verifiedAt: null, source: null }
+    const l = {
+      currency: 'EUR',
+      year: 2026,
+      city: false,
+      notes: null,
+      verifiedAt: null,
+      source: null,
+    }
     expect(
       livingItems([
         { ...l, category: 'personal', min: 50, max: 150 },

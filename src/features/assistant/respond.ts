@@ -21,6 +21,7 @@ import type {
   UniversitySummary,
 } from '@/types/catalog'
 import { formatMoney, pluralize } from '@/utils/format'
+import { costsFor } from '@/utils/living'
 import { applySettings, countriesOf, type AssistantSettings } from './settings'
 
 /**
@@ -53,7 +54,7 @@ export interface AssistantReply {
 
 const SHOWN = 3
 const GROWING =
-  'Our catalogue only holds records a person has checked, so this doesn’t mean nothing exists.'
+  'Our catalogue only holds records checked against official pages, so this doesn’t mean nothing exists.'
 
 export const EXAMPLES = [
   'I have a 3.4 out of 4.0 GPA in economics and want a master’s in finance in Canada',
@@ -212,13 +213,17 @@ async function compare(s: AssistantSettings): Promise<AssistantReply> {
 
 /** "€900 to €1,200 a month", from the country-wide figures on record. */
 function livingText(c: CountryDetail): string | null {
-  const rows = c.livingCosts.filter((l) => l.cityName === null)
+  const rows = costsFor(c.livingCosts, null)
   if (!rows.length) return null
   const currency = rows[0]!.currency
   if (rows.some((r) => r.currency !== currency)) return null
   const sum = (key: 'monthlyMin' | 'monthlyMax') => rows.reduce((n, r) => n + r[key], 0)
-  const covers = and(rows.map((r) => LIVING_COST_LABEL[r.category].toLowerCase()))
-  return `${formatMoney(sum('monthlyMin'), currency)} to ${formatMoney(sum('monthlyMax'), currency)} a month, covering ${covers}. An estimate for ${Math.min(...rows.map((r) => r.referenceYear))}.`
+  const [min, max] = [sum('monthlyMin'), sum('monthlyMax')]
+  const covers =
+    rows[0]!.category === 'total'
+      ? ''
+      : `, covering ${and(rows.map((r) => LIVING_COST_LABEL[r.category].toLowerCase()))}`
+  return `${formatMoney(min, currency)}${max > min ? ` to ${formatMoney(max, currency)}` : ''} a month${covers}. An estimate for ${Math.min(...rows.map((r) => r.referenceYear))}.`
 }
 
 async function countryCosts(s: AssistantSettings, refs: References): Promise<AssistantReply> {

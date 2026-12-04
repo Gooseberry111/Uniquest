@@ -1,0 +1,2730 @@
+[
+  {
+    "university": "kth-royal-institute-of-technology",
+    "slug": "kth-msc-computer-science",
+    "title": "MSc Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English"],
+    "url": "https://www.kth.se/en/studies/master/computer-science/msc-computer-science-1.419974",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 385000,
+        "currency": "SEK",
+        "period": "total_programme",
+        "year": "2027/28"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 8,
+        "year": "2027/28",
+        "opens": "2026-10-16",
+        "deadline": "2027-01-15"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree of 180 ECTS credits or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "At least 28.5 ECTS credits in mathematics and further courses named on the official page."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 900,
+        "currency": "SEK",
+        "for": "international"
+      }
+    ],
+    "proof": {
+      "https://www.kth.se/en/studies/master/computer-science/msc-computer-science-1.419974": [
+        "120 ECTS",
+        "studies starting August 2027",
+        "15 January: Last day to apply",
+        "16 October (2026): Application opens"
+      ],
+      "https://www.kth.se/en/studies/master/computer-science/fees-communication-systems-1.909945": [
+        "citizens studying this programme is SEK 385,000",
+        "SEK 900"
+      ],
+      "https://www.kth.se/en/studies/master/computer-science/entry-requirements-computer-science-1.419975": [
+        "overall IELTS score of 6.5",
+        "bachelor’s degree corresponding to 180 ECTS credits",
+        "28.5 ECTS credits"
+      ]
+    }
+  },
+  {
+    "university": "lund-university",
+    "slug": "lund-msc-mathematical-statistics",
+    "title": "Master’s Programme in Mathematical Statistics",
+    "level": "master",
+    "subject": "mathematics",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://www.lunduniversity.lu.se/lubas/i-uoh-lu-NAMAS",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 370000,
+        "currency": "SEK",
+        "period": "total_programme",
+        "year": "2027/28"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 8,
+        "year": "2027/28",
+        "deadline": "2027-01-15"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree of at least 180 credits or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "At least 90 credits in mathematics, mathematical statistics, numerical analysis or computer science."
+      }
+    ],
+    "proof": {
+      "https://www.lunduniversity.lu.se/lubas/i-uoh-lu-NAMAS": [
+        "Full programme/course tuition fee: SEK 370,000",
+        "Apply by 15 January",
+        "30 August 2027",
+        "including at least 90 credits in mathematics",
+        "English course 6/English level 2"
+      ]
+    }
+  },
+  {
+    "university": "lund-university",
+    "slug": "lund-msc-international-marketing-brand-management",
+    "title": "Master’s Programme in International Marketing and Brand Management",
+    "level": "master",
+    "subject": "marketing",
+    "months": 12,
+    "languages": ["English"],
+    "url": "https://www.lunduniversity.lu.se/lubas/i-uoh-lu-EAGIB",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 150000,
+        "currency": "SEK",
+        "period": "total_programme",
+        "year": "2027/28"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 8,
+        "year": "2027/28",
+        "deadline": "2027-01-15"
+      }
+    ],
+    "proof": {
+      "https://www.lunduniversity.lu.se/lubas/i-uoh-lu-EAGIB": [
+        "Full programme/course tuition fee: SEK 150,000",
+        "Apply by 15 January",
+        "30 August 2027",
+        "One Year"
+      ]
+    }
+  },
+  {
+    "university": "university-of-helsinki",
+    "slug": "helsinki-msc-data-science",
+    "title": "Master’s Programme in Data Science",
+    "level": "master",
+    "subject": "data-science",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English", "Finnish", "Swedish"],
+    "url": "https://www.helsinki.fi/en/degree-programmes/data-science-masters-programme",
+    "about": "Applications for studies starting in 2027 are open from 5 to 19 January 2027. Citizens of the EU, the EEA and Switzerland pay no tuition.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 15000,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 100,
+        "currency": "EUR",
+        "for": "international"
+      }
+    ],
+    "proof": {
+      "https://www.helsinki.fi/en/degree-programmes/data-science-masters-programme": [
+        "120 ECTS credits, 2 years",
+        "Finnish, English, Swedish",
+        "15 000 EUR",
+        "Begins: 05 Jan 2027",
+        "Ends: 19 Jan 2027"
+      ]
+    }
+  },
+  {
+    "university": "university-of-helsinki",
+    "slug": "helsinki-msc-economics",
+    "title": "Master’s Programme in Economics",
+    "level": "master",
+    "subject": "economics",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English", "Finnish", "Swedish"],
+    "url": "https://www.helsinki.fi/en/degree-programmes/economics-masters-programme",
+    "about": "Applications for studies starting in 2027 are open from 5 to 19 January 2027. Citizens of the EU, the EEA and Switzerland pay no tuition.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 18000,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 100,
+        "currency": "EUR",
+        "for": "international"
+      }
+    ],
+    "proof": {
+      "https://www.helsinki.fi/en/degree-programmes/economics-masters-programme": [
+        "120 ECTS credits, 2 years",
+        "Finnish, English, Swedish",
+        "18 000 EUR",
+        "Begins: 05 Jan 2027",
+        "Ends: 19 Jan 2027"
+      ]
+    }
+  },
+  {
+    "university": "ntnu",
+    "slug": "ntnu-msc-global-relations-sustainable-development",
+    "title": "Master in Global Relations and Sustainable Development",
+    "level": "master",
+    "subject": "social-sciences",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English"],
+    "url": "https://www.ntnu.edu/studies/msglopol",
+    "about": "Citizens of countries outside the EU and EEA apply by 1 December, everyone else by 1 March.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 27375,
+        "currency": "NOK",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "proof": {
+      "https://www.ntnu.edu/studies/msglopol": [
+        "two years of full-time studies in Trondheim",
+        "Language English",
+        "1 December: For Applicants who are citizens of non-EU/non-EEA countries",
+        "1 March: Applicants who are citizens of Norway or EU/EEA countries"
+      ],
+      "https://www.ntnu.edu/studies/tuition-fees": [
+        "Global Relations and Sustainable Development (Master's programme) - NOK 27 375 per academic year",
+        "academic year 2027-2028"
+      ]
+    }
+  },
+  {
+    "university": "university-of-copenhagen",
+    "slug": "ucph-msc-social-data-science",
+    "title": "MSc in Social Data Science",
+    "level": "master",
+    "subject": "data-science",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://studies.ku.dk/masters/social-data-science/",
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28",
+        "opens": "2026-11-15",
+        "deadline": "2027-01-15",
+        "for": "international"
+      },
+      {
+        "month": 9,
+        "year": "2027/28",
+        "opens": "2027-01-16",
+        "deadline": "2027-03-01",
+        "for": "eu_eea"
+      },
+      {
+        "month": 9,
+        "year": "2027/28",
+        "opens": "2027-01-16",
+        "deadline": "2027-03-01",
+        "for": "domestic"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A degree in a relevant subject. The official page lists which degrees give admission."
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 1120,
+        "currency": "DKK",
+        "for": "international"
+      }
+    ],
+    "proof": {
+      "https://studies.ku.dk/masters/social-data-science/": [
+        "is a two-year programme taught in English",
+        "for the last time with study start in September 2027",
+        "15 January at 23:59 (CET) Application deadline for fee-paying applicants",
+        "1 March at 23:59 (CET) Application deadline for applicants exempt from paying fees"
+      ]
+    }
+  },
+  {
+    "university": "university-of-copenhagen",
+    "slug": "ucph-msc-computer-science",
+    "title": "MSc in Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://studies.ku.dk/masters/computer-science/",
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28",
+        "deadline": "2027-03-01",
+        "for": "eu_eea"
+      },
+      {
+        "month": 9,
+        "year": "2027/28",
+        "deadline": "2027-03-01",
+        "for": "domestic"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A degree in a relevant subject. The official page lists which degrees give admission."
+      }
+    ],
+    "proof": {
+      "https://studies.ku.dk/masters/computer-science/": [
+        "is a two-year programme concluding with a master's thesis",
+        "The programme is offered in English",
+        "Study start in September 1 March at 23:59 (CET)",
+        "must also meet the language requirement English B"
+      ]
+    }
+  },
+  {
+    "university": "delft-university-of-technology",
+    "slug": "tu-delft-msc-computer-science",
+    "title": "MSc Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 26479,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28",
+        "deadline": "2027-01-15",
+        "for": "international"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "Applicants from outside the EU are ranked on their grades in key subjects, GRE, English level and motivation."
+      }
+    ],
+    "proof": {
+      "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science": [
+        "24 Months",
+        "Language of instruction English Start September"
+      ],
+      "https://www.tudelft.nl/en/education/programmes/masters/cs/msc-computer-science/admission-and-application/non-eu-efta-applicants-with-an-international-bachelor-degree": [
+        "The application deadline is 15 January (23:59 CEST)"
+      ],
+      "https://www.tudelft.nl/en/education/study-programme-orientation/practical-matters/tuition-fee-finances": [
+        "MSc € 26.479"
+      ]
+    }
+  },
+  {
+    "university": "leiden-university",
+    "slug": "leiden-msc-computer-science",
+    "title": "MSc Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 23300,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 2771,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      },
+      {
+        "category": "domestic",
+        "amount": 2771,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28"
+      },
+      {
+        "month": 2,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A degree in or related to computer science or artificial intelligence, with at least 60 EC in computer science."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5,
+        "component": 6.0
+      }
+    ],
+    "proof": {
+      "https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science": [
+        "Language English",
+        "Duration 2 years",
+        "Start September, February"
+      ],
+      "https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/admission-and-application/tuition-fees": [
+        "€2,771 per year",
+        "€23,300 per year",
+        "academic year 2027-2028"
+      ],
+      "https://www.universiteitleiden.nl/en/education/study-programmes/master/computer-science/admission-and-application/admission-requirements": [
+        "IELTS Academic: 6.5 overall, with at least 6.0 for each separate component score",
+        "you have accumulated at least 60 EC"
+      ]
+    }
+  },
+  {
+    "university": "university-of-amsterdam",
+    "slug": "uva-bsc-pple",
+    "title": "Politics, Psychology, Law and Economics (PPLE)",
+    "level": "bachelor",
+    "subject": "social-sciences",
+    "languages": ["English"],
+    "url": "https://pple.uva.nl/how-to-apply/fees-and-costs/tuition-fees-and-costs.html",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 19200,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 5819,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      },
+      {
+        "category": "domestic",
+        "amount": 5819,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "proof": {
+      "https://pple.uva.nl/how-to-apply/fees-and-costs/tuition-fees-and-costs.html": [
+        "The tuition fees for the academic year 2027-2028 are",
+        "€5,819 per year",
+        "€ 19,200 per year"
+      ],
+      "https://pple.uva.nl/": ["Interdisciplinary Bachelor's Programme"]
+    }
+  },
+  {
+    "university": "university-of-amsterdam",
+    "slug": "uva-msc-data-science",
+    "title": "MSc Information Studies: Data Science",
+    "level": "master",
+    "subject": "data-science",
+    "months": 12,
+    "ects": 60,
+    "languages": ["English"],
+    "url": "https://www.uva.nl/en/programmes/masters/data-science/data-science.html",
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28"
+      }
+    ],
+    "proof": {
+      "https://www.uva.nl/en/programmes/masters/data-science/data-science.html": [
+        "60 EC, 12 months",
+        "Language of instruction English",
+        "Starts in September"
+      ]
+    }
+  },
+  {
+    "university": "university-of-cambridge",
+    "slug": "cambridge-mphil-advanced-computer-science",
+    "title": "MPhil in Advanced Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 9,
+    "languages": ["English"],
+    "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs",
+    "intakes": [
+      {
+        "month": 10,
+        "year": "2027/28",
+        "opens": "2026-09-09",
+        "deadline": "2027-02-25"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A first-class honours degree or equivalent.",
+        "level": "bachelor",
+        "scale": "uk_honours",
+        "class": "first"
+      },
+      {
+        "text": "The degree should be in computer science."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 7.5,
+        "component": 7.0
+      },
+      {
+        "test": "toefl_ibt",
+        "overall": 107,
+        "component": 25
+      }
+    ],
+    "proof": {
+      "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs": [
+        "9 months full-time",
+        "Application deadline Feb. 25, 2027",
+        "Course starts Oct. 4, 2027",
+        "Applications open Sep. 9, 2026"
+      ],
+      "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs/requirements": [
+        "should have achieved a First class Honours Degree",
+        "Listening 7.0 Writing 7.0 Reading 7.0 Speaking 7.0 Total 7.5",
+        "Total 107"
+      ]
+    }
+  },
+  {
+    "university": "imperial-college-london",
+    "slug": "imperial-msc-computing",
+    "title": "MSc Computing",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 12,
+    "languages": ["English"],
+    "url": "https://www.imperial.ac.uk/study/courses/postgraduate-taught/computing/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 48300,
+        "currency": "GBP",
+        "period": "total_programme",
+        "year": "2027/28"
+      },
+      {
+        "category": "domestic",
+        "amount": 25850,
+        "currency": "GBP",
+        "period": "total_programme",
+        "year": "2027/28"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 10,
+        "year": "2027/28",
+        "opens": "2026-09-30",
+        "deadline": "2027-01-06"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A first-class degree.",
+        "level": "bachelor",
+        "scale": "uk_honours",
+        "class": "first"
+      },
+      {
+        "text": "A degree without substantial computing content, with a good performance in mathematics."
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 90,
+        "currency": "GBP"
+      }
+    ],
+    "proof": {
+      "https://www.imperial.ac.uk/study/courses/postgraduate-taught/computing/": [
+        "Duration 1 year Start date October 2027",
+        "Overseas fee 2027 entry £48,300",
+        "Home fee 2027 entry £25,850",
+        "Applications close on Wednesday 6 January 2027",
+        "First-Class degree in a subject without substantial computing content",
+        "£90"
+      ]
+    }
+  },
+  {
+    "university": "imperial-college-london",
+    "slug": "imperial-beng-computing",
+    "title": "BEng Computing",
+    "level": "bachelor",
+    "subject": "computer-science",
+    "months": 36,
+    "languages": ["English"],
+    "url": "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/",
+    "intakes": [
+      {
+        "month": 10,
+        "year": "2027/28",
+        "deadline": "2027-01-13"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "International Baccalaureate with at least 41 points.",
+        "level": "secondary",
+        "scale": "ib_45",
+        "min": 41
+      },
+      {
+        "text": "With A levels: A*A*A or A*AAA, including A* in Mathematics."
+      }
+    ],
+    "proof": {
+      "https://www.imperial.ac.uk/study/courses/undergraduate/computing-beng/": [
+        "Duration 3 years",
+        "Start date October 2027",
+        "Wednesday 13 January 2027 at 18.00 (UK time)",
+        "41 points (International Baccalaureate)",
+        "A*A*A or A*AAA (A-level)"
+      ]
+    }
+  },
+  {
+    "university": "university-college-dublin",
+    "slug": "ucd-msc-data-computational-science",
+    "title": "MSc Data and Computational Science",
+    "level": "master",
+    "subject": "data-science",
+    "months": 12,
+    "languages": ["English"],
+    "url": "https://hub.ucd.ie/usis/!W_HU_MENU.P_PUBLISH?MAJR=T306&p_tag=PROG",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 28280,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 9920,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      },
+      {
+        "category": "domestic",
+        "amount": 9920,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "An upper second class honours degree or higher, or the international equivalent.",
+        "level": "bachelor",
+        "scale": "uk_honours",
+        "class": "upper_second"
+      },
+      {
+        "text": "The degree must be in a highly quantitative subject."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5,
+        "component": 6.0
+      }
+    ],
+    "proof": {
+      "https://hub.ucd.ie/usis/!W_HU_MENU.P_PUBLISH?MAJR=T306&p_tag=PROG": [
+        "nonEU fee per year - € 28280",
+        "fee per year - € 9920",
+        "Commencing September 2027",
+        "IELTS 6.5 (no band less than 6.0 in each element)",
+        "Upper Second class honours degree or higher, or the international equivalent, in a highly quantitative subject"
+      ]
+    }
+  },
+  {
+    "university": "university-of-galway",
+    "slug": "galway-msc-computer-science-data-analytics",
+    "title": "MSc Computer Science: Data Analytics",
+    "level": "master",
+    "subject": "data-science",
+    "months": 12,
+    "languages": ["English"],
+    "url": "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 29300,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Plus a student levy"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 9150,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Plus a student levy"
+      },
+      {
+        "category": "domestic",
+        "amount": 9150,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Plus a student levy"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "First class honours or equivalent.",
+        "level": "bachelor",
+        "scale": "uk_honours",
+        "class": "first"
+      },
+      {
+        "text": "A good second class can be accepted on the recommendation of the programme director."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5,
+        "component": 6.0
+      }
+    ],
+    "proof": {
+      "https://www.universityofgalway.ie/courses/taught-postgraduate-courses/msc-in-computer-science-data-analytics.html": [
+        "Fees for Academic Year 2027/28",
+        "29,300",
+        "9,150",
+        "IELTS score of 6.5 overall, 6.5 in writing, with no less than 6.0 in any other band"
+      ]
+    }
+  },
+  {
+    "university": "ghent-university",
+    "slug": "ghent-msc-statistical-data-analysis",
+    "title": "Master of Science in Statistical Data Analysis",
+    "level": "master",
+    "subject": "mathematics",
+    "months": 12,
+    "ects": 60,
+    "languages": ["English"],
+    "url": "https://studiekiezer.ugent.be/2026/master-of-science-in-statistical-data-analysis-en",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 7079.4,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2026/27",
+        "notes": "Higher fee for students from outside the EEA. Some nationalities pay less"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "This is a subsequent master’s programme, so it follows another degree. See the official page for which degrees are accepted."
+      }
+    ],
+    "proof": {
+      "https://studiekiezer.ugent.be/2026/master-of-science-in-statistical-data-analysis-en": [
+        "1 year 60 credits Faculty of Sciences English"
+      ],
+      "https://www.ugent.be/student/en/administration/tuition/tuition-fee-master-programme-not-advanced-and-masters-programme-in-teaching.htm/tuitionmasterteacher20262027.htm": [
+        "For 60 credits: € 7079.40 Faculty of Sciences",
+        "Tuition Fee for Non-EEA students"
+      ]
+    }
+  },
+  {
+    "university": "technical-university-of-munich",
+    "slug": "tum-msc-data-engineering-analytics",
+    "title": "MSc Data Engineering and Analytics",
+    "level": "master",
+    "subject": "data-science",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English"],
+    "url": "https://www.tum.de/en/studies/degree-programs/detail/data-engineering-and-analytics-master-of-science-msc",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 6000,
+        "currency": "EUR",
+        "period": "per_semester",
+        "year": "2026/27",
+        "notes": "Students from outside the EU. Everyone also pays a small semester fee"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 10,
+        "year": "2027/28",
+        "opens": "2027-02-01",
+        "deadline": "2027-05-31"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A relevant subject and a successful aptitude assessment."
+      }
+    ],
+    "proof": {
+      "https://www.tum.de/en/studies/degree-programs/detail/data-engineering-and-analytics-master-of-science-msc": [
+        "4 semesters (fulltime)",
+        "120 ECTS",
+        "Winter semester: 01.02. - 31.05. Summer semester: 01.10. - 30.11.",
+        "6,000 euros per semester",
+        "Required Language Proficiency English"
+      ],
+      "https://www.tum.de/en/studies/application/application-info-portal/dates-periods-and-deadlines": [
+        "Winter semester 2027/28: 01.10.2027"
+      ]
+    }
+  },
+  {
+    "university": "technical-university-of-munich",
+    "slug": "tum-bsc-aerospace",
+    "title": "BSc Aerospace",
+    "level": "bachelor",
+    "subject": "engineering",
+    "months": 36,
+    "ects": 180,
+    "languages": ["English"],
+    "url": "https://www.tum.de/en/studies/degree-programs/detail/aerospace-bachelor-of-science-bsc",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 3000,
+        "currency": "EUR",
+        "period": "per_semester",
+        "year": "2026/27",
+        "notes": "Students from outside the EU. Everyone also pays a small semester fee"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 10,
+        "year": "2027/28",
+        "opens": "2027-05-15",
+        "deadline": "2027-07-15"
+      }
+    ],
+    "proof": {
+      "https://www.tum.de/en/studies/degree-programs/detail/aerospace-bachelor-of-science-bsc": [
+        "6 semesters (3 years) is fully taught in English",
+        "Credits 180",
+        "Winter semester: 15.05. - 15.07.",
+        "3,000 euros per semester"
+      ],
+      "https://www.tum.de/en/studies/application/application-info-portal/dates-periods-and-deadlines": [
+        "Winter semester 2027/28: 01.10.2027"
+      ]
+    }
+  },
+  {
+    "university": "university-of-innsbruck",
+    "slug": "innsbruck-msc-software-engineering",
+    "title": "Master’s Programme Software Engineering",
+    "level": "master",
+    "subject": "software-engineering",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English"],
+    "url": "https://www.uibk.ac.at/en/programmes/ma-software-engineering/",
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A relevant subject and a language certificate."
+      }
+    ],
+    "proof": {
+      "https://www.uibk.ac.at/en/programmes/ma-software-engineering/": [
+        "4 semesters/120 ECTS-Credits",
+        "Language English",
+        "Relevant bachelor's degree/equivalent and Language Certificates"
+      ]
+    }
+  },
+  {
+    "university": "universite-psl",
+    "slug": "psl-msc-cognitive-science",
+    "title": "Master in Cognitive Science",
+    "level": "master",
+    "subject": "psychology",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://psl.eu/en/education/cognitive-science",
+    "about": "Applications for studies starting in 2027 are open from 14 January to 24 February 2027. Everyone also pays the yearly student contribution (CVEC), €105 in 2026/27.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 3950,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27",
+        "notes": "Students who do not qualify for an exemption"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 255,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 255,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree, from a science or a humanities background.",
+        "level": "bachelor"
+      }
+    ],
+    "proof": {
+      "https://psl.eu/en/education/cognitive-science": [
+        "Duration: 2 years",
+        "Teaching language(s): English",
+        "€255 /year",
+        "€3.950 / year",
+        "Application period : from January 14 to February 24, 2027",
+        "Tuition fees 2026/2027"
+      ]
+    }
+  },
+  {
+    "university": "universite-psl",
+    "slug": "psl-msc-artificial-intelligence-society",
+    "title": "Master in Artificial Intelligence and Society",
+    "level": "master",
+    "subject": "artificial-intelligence",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://www.psl.eu/en/training/choose-your-training/master/artificial-intelligence-and-society/",
+    "about": "Applications for studies starting in 2027 are open from 14 January to 24 February 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 19500,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27",
+        "notes": "Tax residents outside the EU. Others pay €0 to €14,900, depending on income"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A degree in computer science, mathematics, the humanities, social sciences or a related subject, with an excellent academic record."
+      }
+    ],
+    "proof": {
+      "https://www.psl.eu/en/training/choose-your-training/master/artificial-intelligence-and-society/": [
+        "Duration: 2 years",
+        "Teaching language(s): English",
+        "For students who are tax residents outside the EU: €19,500",
+        "Application period : January 14 to February 24, 2027",
+        "Bachelor’s degree in computer science, mathematics, human and social sciences (SHS) or a related discipline"
+      ]
+    }
+  },
+  {
+    "university": "university-of-barcelona",
+    "slug": "ub-msc-international-business",
+    "title": "MSc in International Business",
+    "level": "master",
+    "subject": "business-administration",
+    "months": 12,
+    "ects": 60,
+    "languages": ["English"],
+    "url": "https://www.ub.edu/business-school/msc-in-international-business/",
+    "about": "Applications for 2027/28 open in January 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 6600,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2026/27"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 1162.2,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 1162.2,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2026/27"
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5
+      }
+    ],
+    "proof": {
+      "https://www.ub.edu/business-school/msc-in-international-business/": [
+        "Credits : 60 ECTS",
+        "Language : English",
+        "€1,162,20 (€6,600 non-EU)",
+        "Applications for the 2027-2028 academic year will open in January 2027",
+        "at least a C1 Level or equivalent",
+        "IELTS Academic 6.5-7.0"
+      ]
+    }
+  },
+  {
+    "university": "university-of-barcelona",
+    "slug": "ub-msc-institutions-political-economy",
+    "title": "Master in Institutions and Political Economy",
+    "level": "master",
+    "subject": "economics",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English"],
+    "url": "https://www.ub.edu/mipe/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 4920,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 1660,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 1660,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A degree in political science, economics, sociology or any subject with enough mathematics and statistics."
+      }
+    ],
+    "proof": {
+      "https://www.ub.edu/mipe/": [
+        "years full-time (120 ECTS)",
+        "EU €1,660, non-EU €4,920",
+        "Fees for 2026-27. Prices for 2027-28 not fixed yet",
+        "Language of instruction: English",
+        "English proficiency at a B2 level (or above)"
+      ]
+    }
+  },
+  {
+    "university": "autonomous-university-of-madrid",
+    "slug": "uam-msc-eurosud-south-european-studies",
+    "title": "International Master EUROSUD: South European Studies",
+    "level": "master",
+    "subject": "social-sciences",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English"],
+    "url": "https://www.uam.es/uam/en/master-universitario-international-eurosud-south-european-studies",
+    "about": "Depending on the track, part of the second year takes place at Aix-Marseille University in France.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 10500,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2026/27",
+        "notes": "€6,000 in the first year and €4,500 in the second"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 9000,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2026/27",
+        "notes": "€4,500 a year"
+      },
+      {
+        "category": "domestic",
+        "amount": 9000,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2026/27",
+        "notes": "€4,500 a year"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 5.5
+      },
+      {
+        "test": "toefl_ibt",
+        "overall": 87
+      }
+    ],
+    "proof": {
+      "https://www.uam.es/uam/en/master-universitario-international-eurosud-south-european-studies": [
+        "Year 1: 4500 euro (EU), 6000 euro (Non-EU); Year 2: 4500 euro (EU), 4500 euro (Non-EU)",
+        "Courses are taught in English except for the courses offered by Aix-Marseille",
+        "IELTS (minimum score: 5.5)",
+        "TOEFL (minimum score: 87)"
+      ]
+    }
+  },
+  {
+    "university": "university-of-porto",
+    "slug": "porto-msc-management",
+    "title": "Master in Management",
+    "level": "master",
+    "subject": "business-administration",
+    "months": 24,
+    "ects": 120,
+    "languages": ["English"],
+    "url": "https://programmes.fep.up.pt/masters/management/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 5000,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27",
+        "notes": "Students from Portuguese-speaking (CPLP) countries pay €2,750"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 1500,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 1500,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28"
+      }
+    ],
+    "proof": {
+      "https://programmes.fep.up.pt/masters/management/": [
+        "Duration 2 years Start September",
+        "Total credits 120 ects",
+        "International Students 5 000 € / year",
+        "CPLP International Students 2 750 € / year",
+        "Economic Area students 1 500 € / year",
+        "2026/27 academic year"
+      ]
+    }
+  },
+  {
+    "university": "university-of-lisbon",
+    "slug": "iseg-msc-industrial-management-operations",
+    "title": "Master in Industrial Management, Operations and Sustainability (ISEG)",
+    "level": "master",
+    "subject": "business-administration",
+    "months": 18,
+    "languages": ["English"],
+    "url": "https://www.iseg.ulisboa.pt/en/study/masters/industrial-management-operations-and-sustainability/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 9850,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Provisional"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 6850,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Provisional"
+      },
+      {
+        "category": "domestic",
+        "amount": 6850,
+        "currency": "EUR",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Provisional"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "An excellent command of written and spoken English."
+      }
+    ],
+    "proof": {
+      "https://www.iseg.ulisboa.pt/en/study/masters/industrial-management-operations-and-sustainability/": [
+        "Duration 3 semesters",
+        "Taught in English",
+        "Outside the European Union € 6,350 € 3,500 € 9,850",
+        "Within the European Union € 4,850 € 2,000 € 6,850",
+        "provisional tuition fees for the 2027-28 academic year"
+      ]
+    }
+  },
+  {
+    "university": "university-of-bologna",
+    "slug": "bologna-msc-artificial-intelligence",
+    "title": "Second Cycle Degree in Artificial Intelligence",
+    "level": "master",
+    "subject": "artificial-intelligence",
+    "months": 24,
+    "url": "https://corsi.unibo.it/2cycle/artificial-intelligence/overview",
+    "proof": {
+      "https://corsi.unibo.it/2cycle/artificial-intelligence/overview": ["Duration 2 years"]
+    }
+  },
+  {
+    "university": "tsinghua-university",
+    "slug": "tsinghua-master-of-finance",
+    "title": "Master of Finance (School of Economics and Management)",
+    "level": "master",
+    "subject": "finance",
+    "url": "https://masters.sem.tsinghua.edu.cn/en/info/1007/2172.htm",
+    "about": "Applications for 2027 close on 26 February 2027. A third round may run until 15 May 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 198000,
+        "currency": "CNY",
+        "period": "total_programme",
+        "year": "2027/28"
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 800,
+        "currency": "CNY",
+        "for": "international"
+      }
+    ],
+    "proof": {
+      "https://masters.sem.tsinghua.edu.cn/en/info/1007/2172.htm": [
+        "Master of Finance Program: RMB 198,000/Full Program",
+        "February 26, 2027,17:00(CST)",
+        "Application Fee: RMB 800"
+      ]
+    }
+  },
+  {
+    "university": "tsinghua-university",
+    "slug": "tsinghua-sigs-msc-intelligent-instrument-equipment",
+    "title": "Master in Intelligent Instrument and Equipment (Shenzhen)",
+    "level": "master",
+    "subject": "engineering",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://www.sigs.tsinghua.edu.cn/en/2026/0907/c7587a293042/page.htm",
+    "about": "Taught at Tsinghua Shenzhen International Graduate School, not in Beijing. Applications for 2027 close on 15 May 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 33000,
+        "currency": "CNY",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "proof": {
+      "https://www.sigs.tsinghua.edu.cn/en/2026/0907/c7587a293042/page.htm": [
+        "Application Deadline May 15, 2027",
+        "Language of Instruction English",
+        "RMB 33,000 per academic year",
+        "Program Duration 2 years"
+      ]
+    }
+  },
+  {
+    "university": "peking-university",
+    "slug": "pku-hsbc-master-of-finance",
+    "title": "Master’s in Finance (HSBC Business School, Shenzhen)",
+    "level": "master",
+    "subject": "finance",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://english.phbs.pku.edu.cn/Academics/Master/Master_of_Finance.htm",
+    "about": "Taught at the university’s Shenzhen campus, not in Beijing. Applications for 2027 close on 31 March 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 64000,
+        "currency": "CNY",
+        "period": "per_year",
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree from a recognised university.",
+        "level": "bachelor"
+      },
+      {
+        "text": "The degree must be completed full time and on site."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5
+      },
+      {
+        "test": "toefl_ibt",
+        "overall": 90
+      }
+    ],
+    "proof": {
+      "https://english.phbs.pku.edu.cn/Academics/Master/Master_of_Finance.htm": [
+        "two-year, full-time program",
+        "All courses are instructed exclusively in English",
+        "2027 intake is 64,000 RMB per year",
+        "application deadline: March 31, 2027",
+        "TOEFL (90 and above) or IELTS (6.5 and above)",
+        "bachelor's degree from a recognized university"
+      ]
+    }
+  },
+  {
+    "university": "fudan-university",
+    "slug": "fudan-master-of-international-finance",
+    "title": "Master of Finance: International Finance",
+    "level": "master",
+    "subject": "finance",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://www.fdsm.fudan.edu.cn/upec/2026/0904/c2107a37229/page.htm",
+    "about": "Applications for 2027 are open from October 2026 to April 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 238000,
+        "currency": "CNY",
+        "period": "total_programme",
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree in any subject.",
+        "level": "bachelor"
+      }
+    ],
+    "proof": {
+      "https://www.fdsm.fudan.edu.cn/upec/2026/0904/c2107a37229/page.htm": [
+        "Master of Finance - lnternational Finance (taught in English)",
+        "Master of Finance: RMB 238,000/2 years",
+        "from October 2026 to April 2027"
+      ]
+    }
+  },
+  {
+    "university": "hkust",
+    "slug": "hkust-msc-big-data-technology",
+    "title": "MSc in Big Data Technology",
+    "level": "master",
+    "subject": "data-science",
+    "url": "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-bdt",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 350000,
+        "currency": "HKD",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Full-time study"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28",
+        "deadline": "2027-03-01"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A degree in computer engineering, computer science, mathematics or a related field. Other degrees need relevant work experience in IT and mathematics."
+      }
+    ],
+    "proof": {
+      "https://seng.hkust.edu.hk/academics/taught-postgraduate/msc-bdt": [
+        "nominal program fee of Fall 2027/28 intake for full-time study is HK$350,000",
+        "1 December 2026 (Round 1) 1 March 2027 (Round 2)",
+        "2027/28 Fall Intake (September 2027)",
+        "bachelor's degree in Computer Engineering, Computer Science, Mathematics or a related field"
+      ]
+    }
+  },
+  {
+    "university": "university-of-hong-kong",
+    "slug": "hku-msc-computer-science",
+    "title": "Master of Science in Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "url": "https://www.msc-cs.hku.hk/",
+    "about": "The main application round closed on 1 December 2026. The clearing round closes on 30 April 2027.",
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28",
+        "deadline": "2027-04-30"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or a qualification of equivalent standard.",
+        "level": "bachelor"
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 780,
+        "currency": "HKD"
+      }
+    ],
+    "proof": {
+      "https://www.msc-cs.hku.hk/": [
+        "Main Round Deadline 1 Dec 2026 HKT Noon",
+        "Clearing Round Deadline 30 Apr 2027 HKT Noon",
+        "HK$780 per application"
+      ],
+      "https://master.cds.hku.hk/msccs/about/msc-in-computer-science-application-procedure-2027-28/": [
+        "shall hold a Bachelor’s degree of this University or a qualification of equivalent standard"
+      ]
+    }
+  },
+  {
+    "university": "nanyang-technological-university",
+    "slug": "ntu-msc-chemical-sciences-instrumentation",
+    "title": "MSc in Chemical Sciences and Instrumentation",
+    "level": "master",
+    "subject": "natural-sciences",
+    "months": 12,
+    "url": "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-chemical-sciences-and-instrumentation",
+    "about": "Applications for August 2027 are open until March 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 48069,
+        "currency": "SGD",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Includes 9% tax"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 8,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "At least honours (distinction) or equivalent."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.0
+      },
+      {
+        "test": "toefl_ibt",
+        "overall": 85
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 50,
+        "currency": "SGD"
+      }
+    ],
+    "proof": {
+      "https://www.ntu.edu.sg/admissions/graduate/programme/master-of-science-in-chemical-sciences-and-instrumentation": [
+        "S$ 48,069",
+        "Application period September 2026 to March 2027",
+        "Course commencement August 2027",
+        "Minimum TOEFL score of 85 or IELTS score of 6.0 (only if your first degree was not taught in English)",
+        "Full-time Study 1 years (3 Trimesters)",
+        "Application fee S$50.00",
+        "Bachelor’s degree with a minimum of honours (distinction) or equivalent"
+      ]
+    }
+  },
+  {
+    "university": "universiti-malaya",
+    "slug": "um-master-computer-science-applied-computing",
+    "title": "Master of Computer Science (Applied Computing)",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 18,
+    "url": "https://study.um.edu.my/master-of-computer-science-applied-computing-mixed-mode",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 43300,
+        "currency": "MYR",
+        "period": "total_programme",
+        "year": "2026/27",
+        "notes": "Plus 6% service tax"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 10,
+        "year": "2027/28"
+      },
+      {
+        "month": 3,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree with a CGPA of at least 3.00 out of 4.00. With 2.50 to 2.99, further conditions apply.",
+        "level": "bachelor",
+        "scale": "gpa_4",
+        "min": 3.0
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.0
+      },
+      {
+        "test": "toefl_ibt",
+        "overall": 60
+      }
+    ],
+    "proof": {
+      "https://study.um.edu.my/master-of-computer-science-applied-computing-mixed-mode": [
+        "Duration: 3 Semesters",
+        "International RM 43,300 (Full-Time)",
+        "Semester 1 (October) Intake Semester 2 (March) Intake",
+        "Possess a Bachelor's Degree with a CGPA of not less than 3.00",
+        "IELTS) Academic: Band 6.0",
+        "(IBT) (Centre-Based): Score 60"
+      ]
+    }
+  },
+  {
+    "university": "taylors-university",
+    "slug": "taylors-master-of-management",
+    "title": "Master of Management",
+    "level": "master",
+    "subject": "business-administration",
+    "months": 12,
+    "url": "https://university.taylors.edu.my/en/study/explore-all-programmes/business/master-coursework/master-of-management.html",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 17954,
+        "currency": "USD",
+        "period": "total_programme",
+        "year": "2026/27",
+        "notes": "Service tax may be added"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 2,
+        "year": "2026/27"
+      },
+      {
+        "month": 4,
+        "year": "2026/27"
+      },
+      {
+        "month": 6,
+        "year": "2026/27"
+      },
+      {
+        "month": 9,
+        "year": "2027/28"
+      },
+      {
+        "month": 11,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree with a CGPA of at least 2.50.",
+        "level": "bachelor",
+        "scale": "gpa_4",
+        "min": 2.5
+      },
+      {
+        "text": "The degree should be in a related field. With a CGPA of 2.00 to 2.50, five years of related work are needed."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.0
+      }
+    ],
+    "proof": {
+      "https://university.taylors.edu.my/en/study/explore-all-programmes/business/master-coursework/master-of-management.html": [
+        "Duration 1 year (Full Time)",
+        "USD 17,954 (International, Full Time)",
+        "February, April, June, September and November",
+        "CGPA equal or above 2.50",
+        "IELTS 6.0"
+      ]
+    }
+  },
+  {
+    "university": "kaist",
+    "slug": "kaist-ms-electrical-engineering",
+    "title": "Master’s in Electrical Engineering",
+    "level": "master",
+    "subject": "electrical-engineering",
+    "url": "https://ee.kaist.ac.kr/en/admission-08/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 9559000,
+        "currency": "KRW",
+        "period": "per_semester",
+        "year": "2026/27",
+        "notes": "Scholarships cover most of it for many students"
+      }
+    ],
+    "proof": {
+      "https://ee.kaist.ac.kr/en/admission-08/": [
+        "9,559,000 KRW/semester",
+        "8,809,000 KRW/semester"
+      ]
+    }
+  },
+  {
+    "university": "kenyatta-university",
+    "slug": "kenyatta-master-public-health-reproductive-health",
+    "title": "Master of Public Health (Reproductive Health)",
+    "level": "master",
+    "subject": "public-health",
+    "url": "https://www.ku.ac.ke/masters-programmes-list/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 345354,
+        "currency": "KES",
+        "period": "per_year",
+        "year": "2026/27",
+        "notes": "Students from outside East Africa"
+      },
+      {
+        "category": "domestic",
+        "amount": 287794,
+        "currency": "KES",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28"
+      },
+      {
+        "month": 1,
+        "year": "2026/27"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree with second class honours, upper division, in any subject. Lower division is considered with grade C in relevant subjects.",
+        "level": "bachelor",
+        "scale": "uk_honours",
+        "class": "upper_second"
+      }
+    ],
+    "proof": {
+      "https://www.ku.ac.ke/masters-programmes-list/": [
+        "Master of Public Health (Reproductive Health)",
+        "Full Time; Fees KSh 287,794, Non East Africans KSh 345,354 p.a.",
+        "Intake September, January Academic year 2026/2027",
+        "Bachelor degree of at least Second Class Honours (Upper division) from a recognized university in any area of specialization"
+      ]
+    }
+  },
+  {
+    "university": "carnegie-mellon-university-in-qatar",
+    "slug": "cmu-qatar-bs-computer-science",
+    "title": "Bachelor of Science in Computer Science",
+    "level": "bachelor",
+    "subject": "computer-science",
+    "months": 48,
+    "url": "https://www.qatar.cmu.edu/academics/computer-science/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 69702,
+        "currency": "USD",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 8,
+        "year": "2027/28",
+        "deadline": "2027-01-15"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "An essay and official TOEFL, IELTS or Duolingo results, unless you meet the waiver policy."
+      }
+    ],
+    "proof": {
+      "https://www.qatar.cmu.edu/academics/computer-science/": [
+        "4 Years",
+        "Bachelor of Science in Computer Science"
+      ],
+      "https://www.qatar.cmu.edu/admission/tuition-and-financial-aid/": [
+        "Tuition USD 69,702 QAR 254,412"
+      ],
+      "https://www.qatar.cmu.edu/admission/how-to-apply/": [
+        "January 15 Application Deadline",
+        "August 22 Semester Begins",
+        "Official TOEFL, IELTS or Duolingo results"
+      ]
+    }
+  },
+  {
+    "university": "carnegie-mellon-university-in-qatar",
+    "slug": "cmu-qatar-bs-business-administration",
+    "title": "Bachelor of Science in Business Administration",
+    "level": "bachelor",
+    "subject": "business-administration",
+    "months": 48,
+    "url": "https://www.qatar.cmu.edu/academics/business-administration/",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 69702,
+        "currency": "USD",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 8,
+        "year": "2027/28",
+        "deadline": "2027-01-15"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "An essay and official TOEFL, IELTS or Duolingo results, unless you meet the waiver policy."
+      }
+    ],
+    "proof": {
+      "https://www.qatar.cmu.edu/academics/business-administration/": [
+        "4 Years",
+        "Bachelor of Science in Business Administration"
+      ],
+      "https://www.qatar.cmu.edu/admission/tuition-and-financial-aid/": [
+        "Tuition USD 69,702 QAR 254,412"
+      ],
+      "https://www.qatar.cmu.edu/admission/how-to-apply/": [
+        "January 15 Application Deadline",
+        "August 22 Semester Begins",
+        "Official TOEFL, IELTS or Duolingo results"
+      ]
+    }
+  },
+  {
+    "university": "university-of-toronto",
+    "slug": "toronto-master-health-informatics",
+    "title": "Master of Health Informatics",
+    "level": "master",
+    "subject": "medicine-health",
+    "url": "https://ihpme.utoronto.ca/academics/pp/mhi/",
+    "about": "Applications close on 3 January 2027.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 53060,
+        "currency": "CAD",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 10270,
+        "currency": "CAD",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "proof": {
+      "https://ihpme.utoronto.ca/academics/pp/mhi/": ["MHI Application Deadline: January 3, 2027"],
+      "https://ihpme.utoronto.ca/finance-your-degree/tuition/": [
+        "Master of Health Informatics $10,270 $53,060"
+      ]
+    }
+  },
+  {
+    "university": "mcgill-university",
+    "slug": "mcgill-msc-computer-science",
+    "title": "MSc in Computer Science (Thesis)",
+    "level": "master",
+    "subject": "computer-science",
+    "url": "https://www.mcgill.ca/gradapplicants/program/computer-science",
+    "intakes": [
+      {
+        "month": 9,
+        "year": "2027/28",
+        "opens": "2026-09-15",
+        "deadline": "2026-12-15",
+        "for": "international"
+      },
+      {
+        "month": 9,
+        "year": "2027/28",
+        "opens": "2026-09-15",
+        "deadline": "2027-02-15",
+        "for": "domestic"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree with a CGPA of at least 3.2 out of 4.0.",
+        "level": "bachelor",
+        "scale": "gpa_4",
+        "min": 3.2
+      }
+    ],
+    "proof": {
+      "https://www.mcgill.ca/gradapplicants/program/computer-science": [
+        "Computer Science (Thesis)",
+        "FALL September 15 December 15 February 15",
+        "minimum 3.2 CGPA out of a possible 4.0 CGPA"
+      ]
+    }
+  },
+  {
+    "university": "massachusetts-institute-of-technology",
+    "slug": "mit-sb-computer-science-engineering",
+    "title": "Computer Science and Engineering (Course 6-3)",
+    "level": "bachelor",
+    "subject": "computer-science",
+    "url": "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/6-3-computer-science-and-engineering/",
+    "about": "First-year applications are due on 1 November (early) or 4 January (regular). Many students pay less after financial aid.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 66720,
+        "currency": "USD",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 66720,
+        "currency": "USD",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 75,
+        "currency": "USD"
+      }
+    ],
+    "proof": {
+      "https://www.eecs.mit.edu/academics/undergraduate-programs/curriculum/6-3-computer-science-and-engineering/": [
+        "6-3: Computer Science and Engineering"
+      ],
+      "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/coa/": ["Tuition $66,720"],
+      "https://mitadmissions.org/apply/firstyear/deadlines-requirements/": [
+        "Regular Action (RA) applications are due January 4",
+        "Application fee of $75"
+      ]
+    }
+  },
+  {
+    "university": "university-of-california-berkeley",
+    "slug": "berkeley-meng-eecs",
+    "title": "Master of Engineering in Electrical Engineering and Computer Sciences",
+    "level": "master",
+    "subject": "electrical-engineering",
+    "months": 9,
+    "url": "https://eecs.berkeley.edu/academics/graduate/industry-oriented-programs/meng/",
+    "about": "One academic year. Applications for 2027 close on 6 January 2027.",
+    "requirements": [
+      {
+        "text": "A bachelor’s degree with a GPA of at least 3.0. Students admitted have 3.7 on average.",
+        "level": "bachelor",
+        "scale": "gpa_4",
+        "min": 3.0
+      }
+    ],
+    "proof": {
+      "https://eecs.berkeley.edu/academics/graduate/industry-oriented-programs/meng/": [
+        "one academic year",
+        "Wednesday, January 6, 2027",
+        "GPA: 3.0 min requirement"
+      ]
+    }
+  },
+  {
+    "university": "australian-national-university",
+    "slug": "anu-master-applied-data-analytics",
+    "title": "Master of Applied Data Analytics",
+    "level": "master",
+    "subject": "data-science",
+    "months": 18,
+    "url": "https://programsandcourses.anu.edu.au/2027/program/MADAN",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 57640,
+        "currency": "AUD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "For the calendar year 2027, indicative"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or international equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A GPA of at least 5.0 out of 7.0."
+      }
+    ],
+    "proof": {
+      "https://programsandcourses.anu.edu.au/2027/program/MADAN": [
+        "1.5 year full-time",
+        "Annual indicative fee for international students $57,640.00",
+        "minimum GPA of 5.0/7.0"
+      ]
+    }
+  },
+  {
+    "university": "australian-national-university",
+    "slug": "anu-master-public-health",
+    "title": "Master of Public Health",
+    "level": "master",
+    "subject": "public-health",
+    "months": 24,
+    "url": "https://programsandcourses.anu.edu.au/2027/program/MPUBH",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 54540,
+        "currency": "AUD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "For the calendar year 2027, indicative"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or international equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A GPA of at least 5.0 out of 7.0."
+      }
+    ],
+    "proof": {
+      "https://programsandcourses.anu.edu.au/2027/program/MPUBH": [
+        "2 year full-time",
+        "Annual indicative fee for international students $54,540.00",
+        "minimum GPA of 5.0/7.0"
+      ]
+    }
+  },
+  {
+    "university": "victoria-university-of-wellington",
+    "slug": "wellington-master-data-science",
+    "title": "Master of Data Science",
+    "level": "master",
+    "subject": "data-science",
+    "months": 24,
+    "url": "https://www.wgtn.ac.nz/explore/postgraduate-programmes/master-of-data-science/overview",
+    "about": "Students with a closely related degree can start at Part 2 and finish in 12 months.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 48150,
+        "currency": "NZD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "Estimate for the calendar year 2027, plus a student services fee"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A major in data science, computer science or statistics and an average grade of B+ or better. Other backgrounds are considered."
+      }
+    ],
+    "proof": {
+      "https://www.wgtn.ac.nz/explore/postgraduate-programmes/master-of-data-science/overview": [
+        "$48,150.00",
+        "per year (2027 estimate)",
+        "Bachelor’s degree with a major in Data Science, Computer Science, or Statistics",
+        "average grade of B+ or better",
+        "complete it in 12 months of full-time study"
+      ]
+    }
+  },
+  {
+    "university": "victoria-university-of-wellington",
+    "slug": "wellington-master-public-policy",
+    "title": "Master of Public Policy",
+    "level": "master",
+    "subject": "social-sciences",
+    "months": 18,
+    "url": "https://www.wgtn.ac.nz/explore/postgraduate-programmes/master-of-public-policy/overview",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 61700,
+        "currency": "NZD",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Estimate for 2027, plus a student services fee"
+      },
+      {
+        "category": "domestic",
+        "amount": 29432,
+        "currency": "NZD",
+        "period": "total_programme",
+        "year": "2027/28",
+        "notes": "Estimate for 2027, plus a student services fee"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "At least two years in the public sector. Recent graduates with high grades can also apply."
+      }
+    ],
+    "proof": {
+      "https://www.wgtn.ac.nz/explore/postgraduate-programmes/master-of-public-policy/overview": [
+        "Duration 1.5 Years",
+        "$61,700.00",
+        "for the full programme (2027 estimate)",
+        "$29,432.00",
+        "Bachelor’s degree and at least two years of experience working in the public sector"
+      ]
+    }
+  },
+  {
+    "university": "victoria-university-of-wellington",
+    "slug": "wellington-bachelor-commerce",
+    "title": "Bachelor of Commerce",
+    "level": "bachelor",
+    "subject": "business",
+    "months": 36,
+    "url": "https://www.wgtn.ac.nz/explore/degrees/commerce/overview",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 39800,
+        "currency": "NZD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "Estimate for the calendar year 2027, plus a student services fee"
+      },
+      {
+        "category": "domestic",
+        "amount": 8650,
+        "currency": "NZD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "Estimate for the calendar year 2027, plus a student services fee"
+      }
+    ],
+    "proof": {
+      "https://www.wgtn.ac.nz/explore/degrees/commerce/overview": [
+        "$39,800.00",
+        "$8,650.00",
+        "three years"
+      ]
+    }
+  },
+  {
+    "university": "university-of-auckland",
+    "slug": "auckland-master-engineering-management",
+    "title": "Master of Engineering Management",
+    "level": "master",
+    "subject": "engineering",
+    "months": 12,
+    "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-management-memgt.html",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 56327,
+        "currency": "NZD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "For the calendar year 2027, plus a student services fee"
+      },
+      {
+        "category": "domestic",
+        "amount": 13298.1,
+        "currency": "NZD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "For the calendar year 2027, plus a student services fee"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 3,
+        "year": "2027/28"
+      },
+      {
+        "month": 7,
+        "year": "2027/28"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "A four-year engineering degree or equivalent, with a grade point equivalent (GPE) of 5.0 or higher on the university’s own scale."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5,
+        "component": 6.0
+      }
+    ],
+    "proof": {
+      "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-management-memgt.html": [
+        "Full-time: 1 year",
+        "2027 Semester One - 1 March",
+        "International students NZ$56,327",
+        "Domestic students NZ$13,298.10",
+        "Score required 6.5 No bands less than 6.0"
+      ]
+    }
+  },
+  {
+    "university": "university-of-auckland",
+    "slug": "auckland-master-health-sciences",
+    "title": "Master of Health Sciences",
+    "level": "master",
+    "subject": "medicine-health",
+    "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-health-sciences-mhsc.html",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 57974,
+        "currency": "NZD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "For the calendar year 2027, plus a student services fee"
+      },
+      {
+        "category": "domestic",
+        "amount": 11254.8,
+        "currency": "NZD",
+        "period": "per_year",
+        "year": "2027/28",
+        "notes": "For the calendar year 2027, plus a student services fee"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 3,
+        "year": "2027/28",
+        "deadline": "2026-12-08"
+      },
+      {
+        "month": 7,
+        "year": "2027/28",
+        "deadline": "2027-07-04"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or equivalent.",
+        "level": "bachelor"
+      },
+      {
+        "text": "An honours degree or a relevant postgraduate diploma, with a GPA of 5.0 or higher on the university’s own scale."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5,
+        "component": 6.0
+      }
+    ],
+    "proof": {
+      "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-health-sciences-mhsc.html": [
+        "International students NZ$57,974",
+        "Domestic students NZ$11,254.80",
+        "Semester One 2027 8 December 2026 Semester Two 2027 4 July 2027",
+        "Score required 6.5 No bands less than 6.0",
+        "relevant postgraduate diploma, with a GPA of 5.0 or higher"
+      ]
+    }
+  },
+  {
+    "university": "university-of-warsaw",
+    "slug": "warsaw-msc-data-science-business-analytics",
+    "title": "MSc Data Science and Business Analytics",
+    "level": "master",
+    "subject": "data-science",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://irk.uw.edu.pl/en-gb/offer/PELNE2026/programme/S2-DS/?from=registration%3APELNE2026",
+    "about": "The fee applies to all students and is for paying the year in one instalment. It is €5,050 in two instalments and €5,200 in ten. Applications for 2026 were open from 9 June to 9 July 2026. Applicants are ranked on points.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 4900,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "eu_eea",
+        "amount": 4900,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 4900,
+        "currency": "EUR",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A completed first degree. Documents depend on where it was awarded.",
+        "level": "bachelor"
+      },
+      {
+        "text": "An accepted document showing English at level B2 or higher."
+      }
+    ],
+    "proof": {
+      "https://irk.uw.edu.pl/en-gb/offer/PELNE2026/programme/S2-DS/?from=registration%3APELNE2026": [
+        "Duration 2 years",
+        "Language(s) of instruction English",
+        "Tuition applies to all students",
+        "at least at the B2 level",
+        "09.06.2026 00:00",
+        "09.07.2026 23:59",
+        "Second cycle",
+        "Required document Higher education"
+      ],
+      "https://www.wne.uw.edu.pl/application/files/1517/8186/5381/deklaracja_ENG_strona_-_26-27.pdf": [
+        "starting studies in the academic year 2026/2027",
+        "4 900 € a year paid till 15.10.2026",
+        "5 050 € a year",
+        "5 200 € a year"
+      ]
+    }
+  },
+  {
+    "university": "american-university-of-sharjah",
+    "slug": "aus-ms-finance",
+    "title": "Master of Science in Finance",
+    "level": "master",
+    "subject": "finance",
+    "months": 18,
+    "languages": ["English"],
+    "url": "https://www.aus.edu/sba/department-of-finance/master-of-science-in-finance/program-requirements",
+    "about": "30 credit hours, with or without a thesis. 18 months is the expected minimum for full-time students.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 159600,
+        "currency": "AED",
+        "period": "total_programme",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 159600,
+        "currency": "AED",
+        "period": "total_programme",
+        "year": "2026/27"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A four-year bachelor’s degree with a grade point average of at least 3.00 out of 4.00, or the equivalent.",
+        "level": "bachelor",
+        "scale": "gpa_4",
+        "min": 3.0
+      },
+      {
+        "text": "The university must be recognised by the UAE Ministry of Education. Degrees from outside the UAE need an equivalency from the ministry."
+      },
+      {
+        "text": "A CV and a reference letter."
+      }
+    ],
+    "english": [
+      {
+        "test": "ielts",
+        "overall": 6.5
+      },
+      {
+        "test": "toefl_ibt",
+        "overall": 80
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 472.5,
+        "currency": "AED"
+      }
+    ],
+    "proof": {
+      "https://www.aus.edu/sba/department-of-finance/master-of-science-in-finance/program-requirements": [
+        "minimum of 30 credit hours",
+        "for a full-time student is 18 months"
+      ],
+      "https://www.aus.edu/admissions/masters-degrees/graduate-tuition-and-fees": [
+        "Graduate Tuition Fees 2026-2027",
+        "Master of Science in Finance (MSF) AED 5,320 10 30 AED 159,600",
+        "Application Fee 450 + 5% VAT"
+      ],
+      "https://www.aus.edu/admissions/masters-degrees/application-requirements": [
+        "hold a four-year bachelor’s degree",
+        "(CGPA) of 3.00/4.00 or its equivalent",
+        "TOEFL iBT score of 80",
+        "IELTS Academic score of 6.5",
+        "must submit an equivalency of their degree from the UAE Ministry of Education",
+        "updated CV",
+        "a reference letter"
+      ]
+    }
+  },
+  {
+    "university": "university-of-ghana",
+    "slug": "ug-msc-data-science",
+    "title": "MSc Data Science",
+    "level": "master",
+    "subject": "data-science",
+    "months": 12,
+    "languages": ["English"],
+    "url": "https://www.ug.edu.gh/sites/default/files/DEPARTMENT%20OF%20COMPUTER%20SCIENCE%20SPECIAL%20PROGRAMMES_v2.pdf",
+    "about": "Taught in the evenings and at weekends. The fees are the university’s provisional ones. The international fee shown is for foreign students from outside Africa: West African nationals pay US$5,494 and other African nationals US$6,979. Applications for 2026/27 closed on 14 August 2026.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 9205,
+        "currency": "USD",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 16799,
+        "currency": "GHS",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree in computing, IT, mathematics, statistics, engineering, physical science or a relevant discipline.",
+        "level": "bachelor"
+      },
+      {
+        "text": "Preferably second class lower or better, or a final grade point average of at least 2.0. A third class may be considered with work experience."
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 55,
+        "currency": "USD",
+        "for": "international"
+      },
+      {
+        "amount": 220,
+        "currency": "GHS",
+        "for": "domestic"
+      }
+    ],
+    "proof": {
+      "https://www.ug.edu.gh/sites/default/files/DEPARTMENT%20OF%20COMPUTER%20SCIENCE%20SPECIAL%20PROGRAMMES_v2.pdf": [
+        "MSc Data Science [Evening & Weekend]",
+        "Programme Duration: One (1) year",
+        "Engineering, Physical Science or a relevant discipline",
+        "preferably second class lower or better",
+        "at least 2.0"
+      ],
+      "https://www.ug.edu.gh/aad/sites/academic.ug.edu.gh/files/2026-10/2026-27_CBAS_Fees.pdf": [
+        "PROVISIONAL SCHEDULE OF ACADEMIC FEES FOR THE 2026/2027",
+        "ONE YEAR MSC 9,205.00 5,494.00 6,979.00",
+        "FOREIGN WEST AFRICAN NATIONALS OTHER AFRICAN NATIONALS",
+        "YEAR ONE 16,799.00 16,799.00 16,799.00 16,799.00",
+        "MSC DATA SCIENCE"
+      ],
+      "https://www.ug.edu.gh/announcement/graduate-admissions-20262027-academic-year": [
+        "Ghanaians GHS220.00",
+        "International Applicants and Ghanaians applying from abroad US$55.00",
+        "FRIDAY, AUGUST 14, 2026"
+      ]
+    }
+  },
+  {
+    "university": "university-of-tokyo",
+    "slug": "utokyo-mas-itasia",
+    "title": "Information, Technology, and Society in Asia (M.A.S.)",
+    "level": "master",
+    "subject": "social-sciences",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://itasia.iii.u-tokyo.ac.jp/admissions-guidelines",
+    "about": "There is also a one-off admission fee of 282,000 yen. The university has no minimum GRE, TOEFL or IELTS score. The fees are those of 2026 and may change.",
+    "fees": [
+      {
+        "category": "international",
+        "amount": 535800,
+        "currency": "JPY",
+        "period": "per_year",
+        "year": "2026/27"
+      },
+      {
+        "category": "domestic",
+        "amount": 535800,
+        "currency": "JPY",
+        "period": "per_year",
+        "year": "2026/27"
+      }
+    ],
+    "intakes": [
+      {
+        "month": 10,
+        "year": "2027/28",
+        "deadline": "2026-12-02"
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A bachelor’s degree or an equivalent status.",
+        "level": "bachelor"
+      },
+      {
+        "text": "GRE General Test scores, and TOEFL or IELTS Academic scores unless English is your native language."
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 10000,
+        "currency": "JPY"
+      }
+    ],
+    "proof": {
+      "https://itasia.iii.u-tokyo.ac.jp/admissions-guidelines": [
+        "Master of Arts and Sciences (Information Studies), 2 years",
+        "admission to the ITASIA Program in October 2027",
+        "The application deadline is December 2, 2026",
+        "Examination Fee 10,000 yen",
+        "Admission Fee 282,000 yen",
+        "Annual Tuition 535,800 yen (M.A.S. program)",
+        "As of 2026, subject to change",
+        "you must be a holder of a Bachelor’s degree or an equivalent status",
+        "Applicants must take the GRE General Test"
+      ],
+      "https://itasia.iii.u-tokyo.ac.jp/faq": [
+        "does not have specific minimum or required scores for the GRE, TOEFL, or IELTS",
+        "required courses are taught entirely in English",
+        "required of all non-native English"
+      ],
+      "https://itasia.iii.u-tokyo.ac.jp/tuition": [
+        "the same for both international students and Japanese citizens"
+      ]
+    }
+  },
+  {
+    "university": "covenant-university",
+    "slug": "covenant-msc-computer-science",
+    "title": "MSc Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://spsadm.covenantuniversity.edu.ng/course-programme/computer-science-3/",
+    "about": "The university lists tuition of 1,023,688 naira without saying which period it covers, plus a registration fee of US$1,800 for foreign students, so no yearly fee is shown here. Ask the university for a full quote. A hostel place is 281,250 naira per session.",
+    "requirements": [
+      {
+        "text": "A bachelor’s degree from a university recognised by the Senate of Covenant University.",
+        "level": "bachelor"
+      },
+      {
+        "text": "Preferably first class or second class upper, or second class lower with a CGPA of at least 3.00, in a relevant discipline."
+      },
+      {
+        "text": "A screening exercise held by the university."
+      }
+    ],
+    "applicationFees": [
+      {
+        "amount": 20000,
+        "currency": "NGN"
+      }
+    ],
+    "proof": {
+      "https://spsadm.covenantuniversity.edu.ng/course-programme/computer-science-3/": [
+        "M.Sc Computer Science",
+        "Tuition Fee ₦ 1,023,688",
+        "Application Fee ₦ 20,000",
+        "Registration Fee $ 1,800 Registration Fee Applies only to Foreign Students",
+        "Per session for students in the hostel ₦ 281,250",
+        "must possess a Bachelor’s degree",
+        "with a minimum CGPA of 3.00",
+        "two academic sessions for full-time",
+        "conducts screening exercise for all candidates"
+      ]
+    }
+  },
+  {
+    "university": "university-of-the-witwatersrand",
+    "slug": "wits-msc-computer-science",
+    "title": "MSc Computer Science",
+    "level": "master",
+    "subject": "computer-science",
+    "months": 24,
+    "languages": ["English"],
+    "url": "https://www.wits.ac.za/course-finder/postgraduate/science/msc-computer-science/",
+    "about": "Courses in the first year and a research report in the second. Tuition is charged per course, so there is no single yearly fee. International postgraduates pay local tuition plus an international registration fee of R6,970 a year. The fees office gives quotes.",
+    "requirements": [
+      {
+        "text": "A Bachelor of Science with Honours in computer science, mathematics, physics or statistics, or an equivalent level 8 qualification.",
+        "level": "bachelor"
+      },
+      {
+        "text": "An average of at least 65 percent."
+      },
+      {
+        "text": "Two years of university mathematics and computer science courses."
+      }
+    ],
+    "proof": {
+      "https://www.wits.ac.za/course-finder/postgraduate/science/msc-computer-science/": [
+        "Applicants require a minimum average of 65 percent",
+        "Bachelor of Science with Honours degree from a relevant discipline in Science (Computer Science, Mathematics, Physics, and Statistics)",
+        "You do the coursework in the first year",
+        "the research component is in the second year",
+        "unless you have taken two years of Mathematics and Computer Science courses",
+        "for a formal quote, you would need to contact the fees office"
+      ],
+      "https://www.wits.ac.za/internationalstudents/financial-information/fee-structure/": [
+        "Postgraduate students from anywhere in the world pay the same as SADC students",
+        "International Registration Fee (IRF): R6,970 per year"
+      ]
+    }
+  }
+]

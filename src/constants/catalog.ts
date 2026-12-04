@@ -367,6 +367,7 @@ export const LIVING_COST_LABEL: Record<LivingCostCategory, string> = {
   health_insurance: 'Health insurance',
   personal: 'Personal expenses',
   other: 'Other',
+  total: 'Everything together',
 }
 
 export const RESOURCE_KIND_LABEL: Record<ResourceKind, string> = {

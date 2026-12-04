@@ -71,7 +71,7 @@ test('students cannot enter the admin area', async ({ page }) => {
 
 test('staff see the starting dataset in the queue but not on the public site', async ({ page }) => {
   await signIn(page, REVIEWER, '/admin/verification')
-  await expect(page.getByRole('link', { name: /University of Ghana/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /^University of Ghana/ })).toBeVisible()
   await page.goto('/universities')
   await expect(page.getByText('No universities published yet')).toBeVisible()
 })
