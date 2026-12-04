@@ -73,6 +73,35 @@ describe('admin form values', () => {
   })
 })
 
+describe('programme requirements', () => {
+  const children = ENTITIES.programmes.children!
+  const validate = (table: string, values: Record<string, unknown>) =>
+    children.find((c) => c.table === table)!.validate!(values)
+
+  it('only accepts minimum grades that matching can check', () => {
+    const check = (
+      grade_scale: string | null,
+      min_grade: number | null,
+      min_class: string | null,
+    ) => Object.keys(validate('admission_requirements', { grade_scale, min_grade, min_class }))
+    expect(check(null, null, null)).toEqual([])
+    expect(check('gpa_4', 3.2, null)).toEqual([])
+    expect(check('uk_honours', null, 'upper_second')).toEqual([])
+    expect(check(null, 3.2, null)).toEqual(['grade_scale'])
+    expect(check('gpa_4', 4.2, null)).toEqual(['min_grade'])
+    expect(check('german', null, null)).toEqual(['min_grade'])
+    expect(check('uk_honours', 60, null)).toEqual(['min_class', 'min_grade'])
+  })
+
+  it('catches test scores on the wrong scale', () => {
+    const check = (test: string, min_overall: number) =>
+      Object.keys(validate('language_requirements', { test, min_overall, min_component: null }))
+    expect(check('ielts', 6.5)).toEqual([])
+    expect(check('ielts', 65)).toEqual(['min_overall'])
+    expect(check('toefl_ibt', 90)).toEqual([])
+  })
+})
+
 describe('workflowOptions', () => {
   const ctx = (over: Partial<WorkflowContext>): WorkflowContext => ({
     status: 'submitted',

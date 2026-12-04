@@ -50,6 +50,11 @@ export function DetailHeader({ children, className }: { children: ReactNode; cla
         aria-hidden="true"
         className="absolute -top-24 right-[-8%] -z-10 size-[30rem] rounded-full bg-primary-bright/15 blur-3xl"
       />
+      {/* Fades into the page below, so the colour never ends in a hard line. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-t from-white to-transparent"
+      />
       <Container className="pt-6 pb-10 sm:pt-10 sm:pb-12">{children}</Container>
     </section>
   )

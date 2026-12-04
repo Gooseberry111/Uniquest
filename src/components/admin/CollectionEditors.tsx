@@ -72,7 +72,10 @@ function ChildRowForm({
   async function submit(event: FormEvent) {
     event.preventDefault()
     event.stopPropagation()
-    const fieldErrors = validateFormState(collection.fields, values)
+    const fieldErrors = {
+      ...collection.validate?.(toDbValues(collection.fields, values)),
+      ...validateFormState(collection.fields, values),
+    }
     setErrors(fieldErrors)
     if (Object.keys(fieldErrors).length) return
     setSaving(true)

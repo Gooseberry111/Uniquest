@@ -56,7 +56,7 @@ Only `VITE_*` variables reach the browser. **Never** put the service-role key, O
 provider key in `.env.local`. They belong in Supabase Edge Function secrets:
 
 ```bash
-supabase secrets set OPENAI_API_KEY=...   # example, Phase 5
+npx supabase secrets set OPENAI_API_KEY=...   # for the assistant
 ```
 
 ## Scripts

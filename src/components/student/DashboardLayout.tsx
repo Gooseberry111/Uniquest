@@ -19,7 +19,7 @@ const GROUPS = [
     title: 'Your search',
     items: [
       { label: 'Overview', to: paths.dashboard, icon: LayoutDashboard, end: true },
-      { label: 'My matches', to: paths.dashboardMatches, icon: Target, later: true },
+      { label: 'My matches', to: paths.dashboardMatches, icon: Target },
       { label: 'Saved', to: paths.dashboardSaved, icon: Heart, later: true },
       { label: 'Applications', to: paths.dashboardApplications, icon: ClipboardList, later: true },
       { label: 'Financial plans', to: paths.dashboardFinancialPlans, icon: Wallet, later: true },

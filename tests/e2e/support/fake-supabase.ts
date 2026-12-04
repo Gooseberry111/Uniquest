@@ -8,6 +8,7 @@
 import type { PGlite, Transaction } from '@electric-sql/pglite'
 import type { BrowserContext, Route } from '@playwright/test'
 import { createHash } from 'node:crypto'
+import { handle as assistant } from '../../../supabase/functions/assistant/index.ts'
 import { createTestDatabase } from '../../helpers/pglite'
 
 export interface TestUser {
@@ -71,6 +72,8 @@ export class FakeSupabase {
   private readonly codes = new Map<string, { email: string; challenge: string }>()
   /** Links the app would have emailed, newest last. */
   readonly emails: { to: string; subject: 'confirm' | 'reset'; link: string }[] = []
+  /** Stands in for the language model: given the prompt's input, returns its settings. */
+  understand: (input: { newMessage: string; settings: unknown }) => unknown = () => null
   private readonly keys: readonly ForeignKey[]
   private queue: Promise<unknown> = Promise.resolve()
 
@@ -110,7 +113,7 @@ export class FakeSupabase {
   }
 
   async attach(context: BrowserContext): Promise<void> {
-    await context.route(/\/(rest|auth)\/v1\//, (route) => this.handle(route))
+    await context.route(/\/(rest|auth|functions)\/v1\//, (route) => this.handle(route))
   }
 
   lastEmail(to: string) {
@@ -138,10 +141,60 @@ export class FakeSupabase {
     const bearer = this.userFromToken(request.headers().authorization)
     if (url.pathname.includes('/auth/v1/')) return this.auth(route, url, reply, bearer)
 
+    if (url.pathname.endsWith('/functions/v1/assistant')) {
+      const res = await this.assistant(request.headers(), request.postData() ?? '')
+      return reply(res.status, await res.json())
+    }
+    const res = await this.rest(
+      request.method(),
+      url,
+      request.headers(),
+      request.postData() ? (JSON.parse(request.postData()!) as unknown) : null,
+    )
+    return reply(res.status, res.body, res.headers)
+  }
+
+  /** The real Edge Function, with its database calls answered here and the model faked. */
+  private assistant(headers: Record<string, string>, body: string): Promise<Response> {
+    const fake = async (input: string, init?: RequestInit): Promise<Response> => {
+      const sent = init?.body ? (JSON.parse(String(init.body)) as unknown) : null
+      if (input.startsWith('https://api.openai.com/')) {
+        const { input: prompt } = sent as { input: { content: string }[] }
+        const text = JSON.stringify(this.understand(JSON.parse(prompt[0]!.content)))
+        return Response.json({ output: [{ content: [{ type: 'output_text', text }] }] })
+      }
+      const res = await this.rest(
+        init?.method ?? 'GET',
+        new URL(input),
+        (init?.headers ?? {}) as Record<string, string>,
+        sent,
+      )
+      return Response.json(res.body, { status: res.status })
+    }
+    const env: Record<string, string> = { SUPABASE_URL: 'https://fake.test', OPENAI_API_KEY: 'x' }
+    return assistant(
+      new Request('https://fake.test/functions/v1/assistant', {
+        method: 'POST',
+        headers: { authorization: headers.authorization ?? '', apikey: headers.apikey ?? '' },
+        body,
+      }),
+      { env: (name) => env[name], fetch: fake as typeof fetch },
+    )
+  }
+
+  private async rest(
+    method: string,
+    url: URL,
+    headers: Record<string, string>,
+    body: unknown,
+  ): Promise<{ status: number; body: unknown; headers?: Record<string, string> }> {
     const path = url.pathname.split('/rest/v1/')[1] ?? ''
-    const headers = request.headers()
-    const body = request.postData() ? (JSON.parse(request.postData()!) as unknown) : null
-    const user = bearer
+    const user = this.userFromToken(headers.authorization)
+    const reply = (status: number, body: unknown, headers?: Record<string, string>) => ({
+      status,
+      body,
+      headers,
+    })
 
     // PGlite has one connection: run requests one at a time, each in a transaction.
     const job = this.queue.then(() =>
@@ -156,7 +209,7 @@ export class FakeSupabase {
               data: await this.rpc(tx, path.slice(4), (body ?? {}) as Record<string, unknown>),
               total: null,
             }
-          : this.table(tx, request.method(), path, url.searchParams, headers, body)
+          : this.table(tx, method, path, url.searchParams, headers, body)
       }),
     )
     this.queue = job.catch(() => {})
@@ -178,11 +231,7 @@ export class FakeSupabase {
               hint: null,
             })
       }
-      return reply(
-        request.method() === 'POST' && !path.startsWith('rpc/') ? 201 : 200,
-        data ?? null,
-        extra,
-      )
+      return reply(method === 'POST' && !path.startsWith('rpc/') ? 201 : 200, data ?? null, extra)
     } catch (error) {
       const e = error as { code?: string; message: string; detail?: string }
       return reply(e.code === '42501' ? 403 : 400, {

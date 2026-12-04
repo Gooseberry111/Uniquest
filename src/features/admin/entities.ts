@@ -9,6 +9,15 @@ import {
   STUDY_MODE_LABEL,
   TEACHING_LANGUAGES,
 } from '@/constants/catalog'
+import {
+  describeMinimum,
+  GRADING_SCALES,
+  QUALIFICATIONS,
+  TEST_RANGES,
+  UK_CLASSES,
+} from '@/features/student/grades'
+import type { GradingScale, QualificationLevel } from '@/features/student/types'
+import type { LanguageTest } from '@/types/catalog'
 import { formatMoney } from '@/utils/format'
 import type { EntityConfig, EntityKey, FieldDef, SelectOption } from './types'
 
@@ -31,6 +40,38 @@ const SOURCE: FieldDef = {
 
 const studentCategories = toOptions(STUDENT_CATEGORY_LABEL)
 const monthOptions = MONTHS.map((m, i) => ({ value: String(i + 1), label: m }))
+
+/** The database enforces the same rules; these messages say what to fix. */
+function validateEntryRequirement(v: Record<string, unknown>): Record<string, string> {
+  const scale = v.grade_scale as GradingScale | null
+  const grade = v.min_grade as number | null
+  if (!scale)
+    return {
+      ...(grade !== null && { grade_scale: 'Choose the system this minimum is in' }),
+      ...(v.min_class !== null && { grade_scale: 'Choose UK honours class' }),
+    }
+  if (scale === 'uk_honours')
+    return {
+      ...(v.min_class === null && { min_class: 'Choose the minimum class' }),
+      ...(grade !== null && { min_grade: 'Leave this empty for UK honours' }),
+    }
+  const [min, max] = GRADING_SCALES[scale].range!
+  return {
+    ...((grade === null || grade < min || grade > max) && {
+      min_grade: `Enter a number between ${min} and ${max}`,
+    }),
+    ...(v.min_class !== null && { min_class: 'Only for UK honours' }),
+  }
+}
+
+function validateLanguageRequirement(v: Record<string, unknown>): Record<string, string> {
+  const [min, max] = TEST_RANGES[v.test as LanguageTest] ?? [0, 1000]
+  const bad = (n: unknown) => typeof n === 'number' && (n < min || n > max)
+  return {
+    ...(bad(v.min_overall) && { min_overall: `Between ${min} and ${max}` }),
+    ...(bad(v.min_component) && { min_component: `Between ${min} and ${max}` }),
+  }
+}
 
 export const ENTITIES: Record<EntityKey, EntityConfig> = {
   universities: {
@@ -360,7 +401,10 @@ export const ENTITIES: Record<EntityKey, EntityConfig> = {
         table: 'admission_requirements',
         foreignKey: 'programme_id',
         title: 'Academic entry requirements',
+        description:
+          'Matching checks students against the level and minimum grade. If the university publishes its minimum in several grading systems, add one entry per system. Never convert a grade yourself.',
         orderBy: 'sort_order',
+        validate: validateEntryRequirement,
         fields: [
           {
             name: 'description',
@@ -377,25 +421,62 @@ export const ENTITIES: Record<EntityKey, EntityConfig> = {
             maxLength: 200,
             placeholder: 'e.g. Bachelor’s in Computer Science',
           },
-          { name: 'min_grade', label: 'Minimum grade', type: 'number', min: 0, step: 0.01 },
+          {
+            name: 'required_level',
+            label: 'Level needed',
+            type: 'select',
+            placeholder: 'Not specified',
+            options: toOptions(QUALIFICATIONS).filter((o) => o.value !== 'other'),
+            hint: 'The qualification applicants must have completed.',
+          },
           {
             name: 'grade_scale',
-            label: 'Grade scale',
-            type: 'text',
-            maxLength: 60,
-            placeholder: 'e.g. GPA out of 4.0',
+            label: 'Grading system',
+            type: 'select',
+            placeholder: 'No minimum grade',
+            options: Object.entries(GRADING_SCALES)
+              .filter(([value]) => value !== 'other')
+              .map(([value, s]) => ({ value, label: s.label })),
+          },
+          {
+            name: 'min_grade',
+            label: 'Minimum grade',
+            type: 'number',
+            min: 0,
+            step: 0.01,
+            hint: 'As published, in the system you chose.',
+          },
+          {
+            name: 'min_class',
+            label: 'Minimum UK class',
+            type: 'select',
+            placeholder: 'Only for UK honours',
+            options: toOptions(UK_CLASSES),
           },
           { name: 'sort_order', label: 'Order', type: 'integer', min: 0, max: 100 },
         ],
         summary: (r) => ({
           title: String(r.description).slice(0, 120),
-          detail: r.required_qualification ? String(r.required_qualification) : undefined,
+          detail:
+            [
+              r.required_qualification,
+              r.required_level && QUALIFICATIONS[r.required_level as QualificationLevel],
+              describeMinimum({
+                scale: (r.grade_scale as GradingScale | null) ?? null,
+                minGrade: r.min_grade == null ? null : Number(r.min_grade),
+                minClass: (r.min_class as string | null) ?? null,
+              }),
+            ]
+              .filter(Boolean)
+              .join(', ') || undefined,
         }),
       },
       {
         table: 'language_requirements',
         foreignKey: 'programme_id',
         title: 'English language requirements',
+        description: 'One entry per accepted test. Meeting any one of them is enough.',
+        validate: validateLanguageRequirement,
         fields: [
           {
             name: 'test',

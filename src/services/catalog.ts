@@ -9,6 +9,8 @@ import {
   type ScholarshipFilters,
   type UniversityFilters,
 } from '@/features/discovery/filters'
+import { describeMinimum } from '@/features/student/grades'
+import type { GradingScale } from '@/features/student/types'
 import type {
   BillingPeriod,
   CityOption,
@@ -427,7 +429,7 @@ export async function getProgramme(slug: string): Promise<ProgrammeDetail | null
           'university:universities(slug,name,website_url,institution_type,country:countries(slug,name,iso2),city:cities(name))',
           `tuition_fees(${TUITION_FIELDS})`,
           'programme_intakes(id,intake_month,academic_year,applications_open,application_deadline,applies_to,notes)',
-          'admission_requirements(id,description,required_qualification,min_grade,grade_scale,sort_order)',
+          'admission_requirements(id,description,required_qualification,min_grade,min_class,grade_scale,sort_order)',
           'language_requirements(id,test,min_overall,min_component,notes)',
           'required_documents(id,name,notes,sort_order)',
           'application_fees(id,amount,currency_code,applies_to,notes)',
@@ -490,8 +492,11 @@ export async function getProgramme(slug: string): Promise<ProgrammeDetail | null
         id: String(a.id),
         description: String(a.description),
         requiredQualification: str(a.required_qualification),
-        minGrade: num(a.min_grade),
-        gradeScale: str(a.grade_scale),
+        minimum: describeMinimum({
+          scale: str(a.grade_scale) as GradingScale | null,
+          minGrade: num(a.min_grade),
+          minClass: str(a.min_class),
+        }),
       })),
     languageRequirements: arr<Row>(r.language_requirements).map((l) => ({
       id: String(l.id),

@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { AuthError, toAuthError } from '@/features/authentication/auth-context'
 import { emailSchema, newPasswordSchema } from '@/features/authentication/password'
 import { profileCompletion } from '@/features/student/completion'
+import { describeGrade } from '@/features/student/grades'
 import {
   academicSchema,
   academicToForm,
   budgetSchema,
   budgetToForm,
-  describeGrade,
   englishSchema,
   englishToForm,
   goalsSchema,

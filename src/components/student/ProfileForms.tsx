@@ -19,6 +19,7 @@ import {
   useDegreeLevels,
   useSubjects,
 } from '@/features/discovery/queries'
+import { GRADING_SCALES, QUALIFICATIONS, TEST_RANGES, UK_CLASSES } from '@/features/student/grades'
 import {
   academicSchema,
   academicToForm,
@@ -30,13 +31,9 @@ import {
   englishToForm,
   goalsSchema,
   goalsToForm,
-  GRADING_SCALES,
   INTAKE_YEARS,
   MAX_CHOICES,
-  QUALIFICATIONS,
   SCHOLARSHIP_NEEDS,
-  TEST_RANGES,
-  UK_CLASSES,
   type AcademicInput,
   type BudgetInput,
   type EnglishInput,

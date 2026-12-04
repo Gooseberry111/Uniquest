@@ -281,17 +281,12 @@ export default function ProgrammePage() {
               {p.admissionRequirements.map((r) => (
                 <li key={r.id} className="rounded-2xl border border-line bg-surface p-4">
                   <p className="text-[0.9375rem] leading-relaxed text-ink">{r.description}</p>
-                  {(r.requiredQualification || r.minGrade !== null) && (
+                  {(r.requiredQualification || r.minimum) && (
                     <p className="mt-2 flex flex-wrap gap-2 text-xs">
                       {r.requiredQualification && (
                         <Badge variant="neutral">{r.requiredQualification}</Badge>
                       )}
-                      {r.minGrade !== null && (
-                        <Badge variant="brand">
-                          Minimum {r.minGrade}
-                          {r.gradeScale ? ` (${r.gradeScale})` : ''}
-                        </Badge>
-                      )}
+                      {r.minimum && <Badge variant="brand">Minimum {r.minimum}</Badge>}
                     </p>
                   )}
                 </li>

@@ -79,6 +79,8 @@ export interface ChildCollection {
     detail?: string
   }
   orderBy?: string
+  /** Extra cross-field validation; return field-keyed errors. */
+  validate?: (values: Record<string, unknown>) => Record<string, string>
 }
 
 /** A many-to-many link edited as a multi-select (degree levels, nationalities...). */

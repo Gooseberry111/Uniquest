@@ -200,8 +200,8 @@ export interface AdmissionRequirement {
   id: string
   description: string
   requiredQualification: string | null
-  minGrade: number | null
-  gradeScale: string | null
+  /** Published minimum grade with its scale, ready to show. */
+  minimum: string | null
 }
 
 export interface LanguageRequirement {

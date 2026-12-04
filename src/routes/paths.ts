@@ -54,6 +54,13 @@ export const paths = {
   designSystem: '/_design',
 } as const
 
+/** A part of the matching page: a group of questions, the results or the chat. */
+export type FinderView = 'goals' | 'academic' | 'english' | 'budget' | 'results' | 'chat'
+export const finderUrl = (view: FinderView) => `${paths.findMyUniversity}?view=${view}`
+/** Log in first, then come back to that part. */
+export const finderLogin = (view: FinderView) =>
+  `${paths.login}?${new URLSearchParams({ next: finderUrl(view) }).toString()}`
+
 /** Build a search URL for the universities discovery page. */
 export function universitiesSearchUrl(query: string): string {
   const q = query.trim()

@@ -1,9 +1,11 @@
 import { ArrowRight, CheckCircle2, Circle, CircleDashed, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router'
+import { MatchCard } from '@/components/matching/MatchCard'
 import { CompletionRing } from '@/components/student/CompletionRing'
 import { Button } from '@/components/ui/button'
 import { accountLabel, hasRole, useAuth } from '@/features/authentication/auth-context'
 import { useCountries, useDegreeLevels, useSubjects } from '@/features/discovery/queries'
+import { useMatches } from '@/features/matching/queries'
 import { profileCompletion, SECTIONS } from '@/features/student/completion'
 import type { StudentProfile } from '@/features/student/types'
 import { paths } from '@/routes/paths'
@@ -149,6 +151,34 @@ function GoalSearches({ profile }: { profile: StudentProfile }) {
   )
 }
 
+/** The best matches for the saved profile. Stays away until there is something to show. */
+function TopMatches({ profile }: { profile: StudentProfile }) {
+  const { data } = useMatches(profile)
+  if (!data?.results.length) return null
+  return (
+    <section aria-labelledby="matches-title">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 id="matches-title" className="text-lg font-bold tracking-tight text-ink">
+          Recommended for you
+        </h2>
+        <Link
+          to={paths.dashboardMatches}
+          className="text-sm font-semibold text-primary hover:underline"
+        >
+          See all {data.results.length}
+        </Link>
+      </div>
+      <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+        {data.results.slice(0, 2).map((r) => (
+          <li key={r.candidate.id}>
+            <MatchCard result={r} compact />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export default function DashboardPage() {
   const { user, roles } = useAuth()
   const { name } = accountLabel(user)
@@ -163,6 +193,7 @@ export default function DashboardPage() {
         {(profile) => (
           <>
             <Completion profile={profile} />
+            <TopMatches profile={profile} />
             <GoalSearches profile={profile} />
           </>
         )}

@@ -3,17 +3,96 @@
 This is the record of completed phases, remaining work and known issues. A phase is marked
 complete only when it is implemented **and** verified.
 
-| Phase | Name                              | Status                                                            |
-| ----- | --------------------------------- | ----------------------------------------------------------------- |
-| 1     | Project foundation                | ✅ Complete                                                       |
-| 2     | Public website                    | ✅ Complete                                                       |
-| 3     | Database & data management        | ✅ Complete                                                       |
-| 4     | Authentication & student profiles | ✅ Built and verified (apply 1 migration, then set the auth URLs) |
-| 5     | Intelligent matching              | ⏳ Not started                                                    |
-| 6     | Financial tools & comparison      | ⏳ Not started                                                    |
-| 7     | Student workspace                 | ⏳ Not started                                                    |
-| 8     | Production administration         | ⏳ Not started                                                    |
-| 9     | Production readiness              | ⏳ Not started                                                    |
+| Phase | Name                              | Status                                                                       |
+| ----- | --------------------------------- | ---------------------------------------------------------------------------- |
+| 1     | Project foundation                | ✅ Complete                                                                  |
+| 2     | Public website                    | ✅ Complete                                                                  |
+| 3     | Database & data management        | ✅ Complete                                                                  |
+| 4     | Authentication & student profiles | ✅ Complete                                                                  |
+| 5     | Intelligent matching              | ✅ Built and verified (apply 1 migration; the assistant needs an OpenAI key) |
+| 6     | Financial tools & comparison      | ⏳ Not started                                                               |
+| 7     | Student workspace                 | ⏳ Not started                                                               |
+| 8     | Production administration         | ⏳ Not started                                                               |
+| 9     | Production readiness              | ⏳ Not started                                                               |
+
+---
+
+## Phase 5: Intelligent matching (2026-12-04)
+
+### Delivered
+
+- **Find my university** (`/find-my-university`): four short steps, then matches. Only the degree is
+  required. It works without an account, and a guest's answers stay in their browser tab. Signed-in
+  students start from their profile, and trying other answers doesn't change it.
+- **Eligibility and match score are separate** on every result.
+  - **Eligibility:** meets, potentially meets, does not meet, or insufficient information. It compares
+    qualification, grade and English with the requirements on record.
+  - **Match score:** how closely a programme fits what the student asked for. Weights are academic 30,
+    financial 30, subject 20, country 10 and other preferences 10.
+- **Fixed rules, no AI.** The same answers and records always give the same result. The code is in
+  `src/features/matching` (`eligibility.ts`, `finance.ts`, `engine.ts`).
+- **Grades are never converted.** A student is compared only with a minimum published in their own
+  grading system. If a university publishes several, editors add one entry per system. Otherwise the
+  result says "insufficient information" and suggests asking the university.
+- **Money:** the fee for the student's nationality, yearly living costs, and budgets in any of 35
+  currencies. Rates are dated and come from central banks.
+- **Five groups:** strong matches, budget-friendly, scholarship opportunities, academic reach and other
+  options. Programmes with a requirement the student clearly misses are left out, with a list showing
+  why.
+- **Reasons on every card:** each requirement, each part of the score, concerns, and what isn't known.
+- **The assistant:** students describe what they want in their own words, or ask about programmes,
+  universities, scholarships, comparisons and country costs.
+  - The model only turns a message into search settings chosen from fixed lists. It never writes
+    facts. Results come from the database and the rules above.
+  - It asks instead of guessing, for example when someone gives a grade without a scale.
+  - It runs in a Supabase Edge Function, so the OpenAI key never reaches the browser. The saved profile
+    isn't sent, and chats aren't stored.
+  - It needs an account. Limits are 6 messages a minute, 40 a day per student and 1,000 a day in total.
+- **My matches** (`/dashboard/matches`): matches for the saved profile, plus saved searches. Opening a
+  saved search uses today's records and marks what changed. The dashboard shows the top two matches.
+- **Admin:** entry requirements now have a level, a grading system and a minimum that is checked. Test
+  minimums are checked too, so an IELTS minimum of 65 is refused.
+- **Privacy page and data export** cover saved searches and the assistant.
+- **Tests:** 269 unit and integration tests. 38 browser tests, which run the real assistant function
+  with a stand-in for OpenAI.
+
+### Going live
+
+1. Run `20261204090000_matching.sql` in the Supabase SQL Editor. The questionnaire then works.
+2. **Add programmes.** Matching compares programmes, and none are published yet. Until then it shows
+   universities in the chosen countries. A useful programme record has a subject, length, start dates
+   and deadlines, the international fee, and structured entry and English requirements.
+3. **The assistant is optional and starts switched off.** To switch it on:
+   1. Create an API key at platform.openai.com, add credit and set a monthly budget there.
+   2. In Supabase, open Edge Functions, then Secrets, and add `OPENAI_API_KEY`.
+   3. Deploy the function: in Edge Functions, choose to deploy through the editor, name it exactly
+      `assistant` and paste `supabase/functions/assistant/index.ts`. Keep JWT verification on. With the
+      CLI: `npx supabase functions deploy assistant`.
+   4. Run this in the SQL Editor:
+
+      ```sql
+      update public.platform_settings
+      set value = jsonb_set(value, '{enabled}', 'true')
+      where key = 'assistant';
+      ```
+
+   Set it back to `false` to switch the assistant off at once. The limits are in the same setting.
+
+### Known limits
+
+- **The assistant hasn't talked to the real OpenAI yet,** because that needs your key. Try a few messages
+  after switching it on. The model is `gpt-6-luna`. The optional secret `OPENAI_MODEL` changes it.
+- **Exchange rates are from 3 December 2026** and don't update themselves yet. Results show the date.
+  Automatic updates belong with currency conversion in Phase 6.
+- **Living costs have no editing screen yet,** so total budgets can't be compared until figures are added
+  (Phase 8, or with SQL).
+- Only English is checked. For programmes taught in other languages, the result says the language
+  requirement isn't known.
+- Nationality decides which fee applies. Universities may also look at where a student lives.
+- At most 200 programmes are compared at a time, closest subjects and countries first. The page says
+  when there are more.
+- Changing the weights needs SQL until the settings screen arrives in Phase 8. The database refuses
+  weights that don't add up to 100.
 
 ---
 

@@ -1,14 +1,16 @@
 import type { User } from '@supabase/supabase-js'
 import { listCountries, listDegreeLevels, listSubjects } from '@/services/catalog'
+import { listSavedSearches } from '@/services/matching'
 import { getStudentProfile } from '@/services/student'
 
 /** Download everything stored about the signed-in person, with names instead of ids. */
 export async function exportMyData(user: User | null): Promise<void> {
-  const [profile, countries, subjects, levels] = await Promise.all([
+  const [profile, countries, subjects, levels, savedSearches] = await Promise.all([
     getStudentProfile(),
     listCountries(),
     listSubjects(),
     listDegreeLevels(),
+    listSavedSearches(),
   ])
   const names = (ids: string[], list: { id: string; name: string }[]) =>
     ids.map((id) => list.find((x) => x.id === id)?.name ?? id)
@@ -30,6 +32,7 @@ export async function exportMyData(user: User | null): Promise<void> {
     academic: profile.academic,
     english: profile.english,
     budget: profile.budget,
+    savedSearches,
   }
   const url = URL.createObjectURL(
     new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }),

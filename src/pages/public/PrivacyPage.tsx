@@ -33,6 +33,12 @@ export default function PrivacyPage() {
           nationality, and budget.
         </p>
         <p>Every profile question is optional. Your account works without them.</p>
+        <p>
+          When you save a search, we keep the answers and results behind it until you delete it. If
+          you use Find my university without an account, your answers stay in your browser tab.
+          While results are worked out, your degree, subjects, countries and nationality are sent to
+          our database, which doesn’t store them.
+        </p>
       </Part>
       <Part title="What we use it for">
         <p>
@@ -49,6 +55,18 @@ export default function PrivacyPage() {
           Uniquest’s accounts and database run on Supabase, which stores the data for us and sends
           account emails. As with any online service, whoever maintains the database can technically
           reach what is in it.
+        </p>
+      </Part>
+      <Part title="The assistant">
+        <p>
+          What you type to the assistant goes to OpenAI, which turns it into search settings. We
+          send the messages of that chat and the settings found so far, never your name, email or
+          saved profile. We ask OpenAI not to store them for later use. It may still keep them for a
+          limited time to detect abuse.
+        </p>
+        <p>
+          Uniquest doesn’t keep the chat. We note the time of each message for a day, to enforce the
+          usage limits.
         </p>
       </Part>
       <Part title="Cookies and tracking">

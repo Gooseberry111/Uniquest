@@ -1,6 +1,8 @@
 -- TEST FIXTURES ONLY. Fictional records used by tests/integration/database.test.ts.
 -- Never loaded into a real database.
 insert into public.data_sources (name,url,source_type) values ('Test source','https://example.org','other');
+-- The real rates from the migrations would change the expected amounts.
+delete from public.exchange_rates where quote_currency = 'GBP';
 insert into public.exchange_rates (base_currency,quote_currency,rate,rate_date,source) values ('EUR','GBP',0.85,'2026-11-01','test'),('EUR','GBP',0.86,'2026-11-20','test');
 insert into public.cities (country_id,slug,name) select id,'munich','Munich' from public.countries where slug='germany' on conflict do nothing;
 insert into public.cities (country_id,slug,name) select id,'london','London' from public.countries where slug='united-kingdom' on conflict do nothing;

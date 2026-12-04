@@ -73,6 +73,10 @@ export const routes: RouteObject[] = [
             path: '/scholarships/:slug',
             lazy: lazyPage(() => import('@/pages/public/ScholarshipPage')),
           },
+          {
+            path: paths.findMyUniversity,
+            lazy: lazyPage(() => import('@/pages/public/FindMyUniversityPage')),
+          },
           { path: paths.privacy, lazy: lazyPage(() => import('@/pages/public/PrivacyPage')) },
           // Accounts
           { path: paths.login, lazy: lazyPage(() => import('@/pages/auth/LoginPage')) },
@@ -117,6 +121,10 @@ export const routes: RouteObject[] = [
         ErrorBoundary: RouteErrorBoundary,
         children: [
           { index: true, lazy: lazyPage(() => import('@/pages/student/DashboardPage')) },
+          {
+            path: paths.dashboardMatches,
+            lazy: lazyPage(() => import('@/pages/student/MatchesPage')),
+          },
           {
             path: paths.dashboardProfile,
             lazy: lazyPage(() => import('@/pages/student/ProfilePage')),

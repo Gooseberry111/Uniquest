@@ -1,44 +1,73 @@
 import type { ReactNode } from 'react'
+import type { MatchCriteria } from '@/features/matching/types'
 import type { SectionKey } from '@/features/student/completion'
-import { useSaveProfile } from '@/features/student/queries'
+import { saveAnswers, useSaveProfile } from '@/features/student/queries'
 import type { StudentProfile } from '@/features/student/types'
-import { saveAcademic, saveBudget, saveEnglish, saveGoals } from '@/services/student'
 import { AcademicForm, BudgetForm, EnglishForm, GoalsForm } from './ProfileForms'
 
-export interface ProfileSectionFormProps {
+interface FormProps {
   section: SectionKey
-  profile: StudentProfile
   submitLabel?: string
   actions?: ReactNode
-  onSaved?: () => void | Promise<void>
+}
+
+/** The form for one group of answers. What saving means is up to the caller. */
+export function AnswersForm({
+  section,
+  answers,
+  onSave,
+  ...form
+}: FormProps & {
+  answers: MatchCriteria
+  onSave: (changes: Partial<MatchCriteria>) => void | Promise<void>
+}) {
+  switch (section) {
+    case 'goals':
+      return (
+        <GoalsForm {...form} initial={answers.goals} onSave={async (goals) => onSave({ goals })} />
+      )
+    case 'academic':
+      return (
+        <AcademicForm
+          {...form}
+          initial={answers.academic}
+          onSave={async (academic) => onSave({ academic })}
+        />
+      )
+    case 'english':
+      return (
+        <EnglishForm
+          {...form}
+          initial={answers.english}
+          onSave={async (english) => onSave({ english })}
+        />
+      )
+    case 'budget':
+      return (
+        <BudgetForm
+          {...form}
+          initial={answers.budget}
+          onSave={async (budget) => onSave({ budget })}
+        />
+      )
+  }
 }
 
 /** The form for one part of the profile, wired to the database. */
 export function ProfileSectionForm({
-  section,
   profile,
   onSaved,
   ...form
-}: ProfileSectionFormProps) {
-  const goals = useSaveProfile(saveGoals)
-  const academic = useSaveProfile(saveAcademic)
-  const english = useSaveProfile(saveEnglish)
-  const budget = useSaveProfile(saveBudget)
-  const then =
-    <T,>(save: { mutateAsync: (v: T) => Promise<unknown> }) =>
-    async (values: T) => {
-      await save.mutateAsync(values)
-      await onSaved?.()
-    }
-
-  switch (section) {
-    case 'goals':
-      return <GoalsForm {...form} initial={profile.goals} onSave={then(goals)} />
-    case 'academic':
-      return <AcademicForm {...form} initial={profile.academic} onSave={then(academic)} />
-    case 'english':
-      return <EnglishForm {...form} initial={profile.english} onSave={then(english)} />
-    case 'budget':
-      return <BudgetForm {...form} initial={profile.budget} onSave={then(budget)} />
-  }
+}: FormProps & { profile: StudentProfile; onSaved?: () => void | Promise<void> }) {
+  const save = useSaveProfile(saveAnswers)
+  return (
+    <AnswersForm
+      {...form}
+      answers={profile}
+      onSave={async (changes) => {
+        await save.mutateAsync(changes)
+        await onSaved?.()
+      }}
+    />
+  )
 }
