@@ -1,3 +1,4 @@
+import type { Rates } from '@/features/finances/currency'
 import type { GradingScale, QualificationLevel, StudentProfile } from '@/features/student/types'
 import type {
   BillingPeriod,
@@ -111,13 +112,6 @@ export interface Eligibility {
 }
 
 // Money --------------------------------------------------------------------------------
-
-export interface Rates {
-  /** Units per euro. */
-  perEuro: Readonly<Record<string, number>>
-  /** Oldest rate date in use. */
-  date: string | null
-}
 
 export interface FinancialFit {
   currency: string | null

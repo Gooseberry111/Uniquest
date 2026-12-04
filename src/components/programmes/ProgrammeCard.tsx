@@ -1,5 +1,6 @@
 import { CalendarClock, Clock3, HandCoins, Languages, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
+import { CompareButton } from '@/components/comparison/CompareButton'
 import { SaveButton } from '@/components/data/SaveButton'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
 import { Flag } from '@/components/media/Flag'
@@ -52,7 +53,10 @@ export function ProgrammeCard({
           <Badge variant="brand">{p.degreeLevel.name}</Badge>
           {p.subjectName && <Badge variant="neutral">{p.subjectName}</Badge>}
         </div>
-        <SaveButton itemName={p.title} className="relative z-10 -mt-1 -mr-1 size-9 shrink-0" />
+        <div className="relative z-10 -mt-1 -mr-1 flex shrink-0 gap-1.5">
+          <CompareButton kind="programmes" slug={p.slug} name={p.title} className="size-9" />
+          <SaveButton itemName={p.title} className="size-9" />
+        </div>
       </div>
 
       <div>

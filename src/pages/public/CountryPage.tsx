@@ -3,6 +3,7 @@ import {
   Banknote,
   BookOpen,
   Building2,
+  Calculator,
   Coins,
   ExternalLink,
   Globe2,
@@ -46,7 +47,7 @@ import {
   useUniversitySearch,
 } from '@/features/discovery/queries'
 import NotFoundPage from '@/pages/NotFoundPage'
-import { paths } from '@/routes/paths'
+import { calculatorUrl, paths } from '@/routes/paths'
 import type { CountryDetail, ResourceKind } from '@/types/catalog'
 import { formatDate, formatMoney } from '@/utils/format'
 
@@ -346,6 +347,15 @@ export default function CountryPage() {
                 { label: 'Currency', icon: Banknote, value: c.currencyCode },
               ]}
             />
+            <div className="mt-5">
+              <Link
+                to={calculatorUrl({ country: c.slug })}
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/40 hover:bg-lavender-soft hover:text-primary"
+              >
+                <Calculator className="size-4" aria-hidden="true" />
+                Work out the cost
+              </Link>
+            </div>
           </div>
           <div className="overflow-hidden rounded-[1.75rem] shadow-lift ring-4 ring-white">
             <DestinationArt

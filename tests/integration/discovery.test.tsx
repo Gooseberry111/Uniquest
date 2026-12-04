@@ -129,10 +129,16 @@ describe('programme pages', () => {
       'href',
       'https://example.org/programme',
     )
-    const compareLinks = screen
-      .getAllByRole('link', { name: 'Compare' })
-      .map((l) => l.getAttribute('href'))
-    expect(compareLinks).toContain('/compare?programme=example-slug')
+    expect(screen.getByRole('link', { name: 'Work out the cost' })).toHaveAttribute(
+      'href',
+      '/cost-calculator?programme=example-slug',
+    )
+    // Picking it offers the comparison straight away.
+    await userEvent.click(screen.getByRole('button', { name: 'Compare' }))
+    expect(screen.getByRole('button', { name: 'In your comparison' })).toBeInTheDocument()
+    expect(
+      within(screen.getByRole('region', { name: 'Comparison' })).getByRole('link'),
+    ).toHaveAttribute('href', '/compare?programme=example-slug')
   })
 
   it('saving sends guests to log in and back', async () => {

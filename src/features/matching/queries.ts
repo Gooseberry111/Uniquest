@@ -2,18 +2,19 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { useAuth } from '@/features/authentication/auth-context'
 import { useCountries, useDegreeLevels, useSubjects } from '@/features/discovery/queries'
+import { NO_RATES, type Rates } from '@/features/finances/currency'
+import { useRates } from '@/features/finances/queries'
 import {
   deleteSavedSearch,
   getCandidates,
   getMatchingSettings,
-  getRates,
   getSavedSearch,
   listSavedSearches,
   saveSearch,
 } from '@/services/matching'
 import type { References } from './criteria'
 import { matchAll, type MatchSet } from './engine'
-import type { MatchContext, MatchCriteria, MatchWeights, Rates } from './types'
+import type { MatchContext, MatchCriteria, MatchWeights } from './types'
 
 export function useMatchingSettings() {
   return useQuery({
@@ -43,8 +44,6 @@ export function matchContext(refs: References, weights: MatchWeights, rates: Rat
   }
 }
 
-const NO_RATES: Rates = { perEuro: {}, date: null }
-
 export interface Matches extends MatchSet {
   /** Programmes compared, and how many exist for this level and subject. */
   checked: number
@@ -57,11 +56,7 @@ export interface Matches extends MatchSet {
 export function useMatches(criteria: MatchCriteria | null) {
   const refs = useReferences()
   const settings = useMatchingSettings()
-  const rates = useQuery({
-    queryKey: ['exchange-rates'],
-    queryFn: getRates,
-    staleTime: 60 * 60_000,
-  })
+  const rates = useRates()
   const { goals, budget } = criteria ?? {}
   const candidates = useQuery({
     // 'me': the answers are personal, so signing out clears them from memory.

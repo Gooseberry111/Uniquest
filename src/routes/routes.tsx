@@ -6,11 +6,10 @@ import {
   RouteErrorBoundary,
   RouteFallback,
 } from '@/components/layout/RouteBoundaries'
-import { ComingSoonPage } from '@/pages/ComingSoonPage'
 import NotFoundPage from '@/pages/NotFoundPage'
 import HomePage from '@/pages/public/HomePage'
 import { paths } from './paths'
-import { DASHBOARD_LATER, PLACEHOLDER_ROUTES } from './placeholders'
+import { DASHBOARD_LATER } from './placeholders'
 
 /** Lazy-load a page module's default export as the route component. */
 function lazyPage(load: () => Promise<{ default: ComponentType }>) {
@@ -93,10 +92,11 @@ export const routes: RouteObject[] = [
             path: paths.authCallback,
             lazy: lazyPage(() => import('@/pages/auth/AuthCallbackPage')),
           },
-          ...PLACEHOLDER_ROUTES.map(({ path, ...page }): RouteObject => ({
-            path,
-            element: <ComingSoonPage {...page} />,
-          })),
+          { path: paths.compare, lazy: lazyPage(() => import('@/pages/public/ComparePage')) },
+          {
+            path: paths.costCalculator,
+            lazy: lazyPage(() => import('@/pages/public/CostCalculatorPage')),
+          },
           ...devOnlyRoutes,
           { path: '*', Component: NotFoundPage },
         ],
@@ -124,6 +124,10 @@ export const routes: RouteObject[] = [
           {
             path: paths.dashboardMatches,
             lazy: lazyPage(() => import('@/pages/student/MatchesPage')),
+          },
+          {
+            path: paths.dashboardFinancialPlans,
+            lazy: lazyPage(() => import('@/pages/student/FinancialPlansPage')),
           },
           {
             path: paths.dashboardProfile,

@@ -18,6 +18,17 @@ export function formatMoney(amount: number, currency: string): string {
   }
 }
 
+/** The amount exactly as given, with decimals only when there are any. */
+export function formatExactMoney(amount: number, currency: string): string {
+  const digits = Number.isInteger(amount) ? 0 : 2
+  return new Intl.NumberFormat(LOCALE, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(amount)
+}
+
 export function formatFee(amount: number, currency: string, period: BillingPeriod): string {
   if (amount === 0) return 'No tuition fee'
   return `${formatMoney(amount, currency)} ${BILLING_PERIOD_LABEL[period]}`

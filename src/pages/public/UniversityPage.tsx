@@ -1,6 +1,7 @@
 import {
   BookOpen,
   Building2,
+  Calculator,
   ClipboardCheck,
   Coins,
   Globe2,
@@ -12,6 +13,7 @@ import {
 } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { DestinationArt } from '@/components/countries/DestinationCard'
+import { CompareButton } from '@/components/comparison/CompareButton'
 import { LivingCostTable, TuitionTable } from '@/components/data/FeeTables'
 import { SaveButton } from '@/components/data/SaveButton'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
@@ -45,7 +47,7 @@ import {
   useUniversityFees,
 } from '@/features/discovery/queries'
 import NotFoundPage from '@/pages/NotFoundPage'
-import { paths } from '@/routes/paths'
+import { calculatorUrl, paths } from '@/routes/paths'
 import type { UniversityDetail } from '@/types/catalog'
 
 const SECTIONS = [
@@ -238,6 +240,14 @@ export default function UniversityPage() {
                   <ExternalButton href={u.websiteUrl}>Official website</ExternalButton>
                 )}
                 <SaveButton itemName={u.name} variant="full" />
+                <CompareButton kind="universities" slug={u.slug} name={u.name} variant="full" />
+                <Link
+                  to={calculatorUrl({ university: u.slug })}
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/40 hover:bg-lavender-soft hover:text-primary"
+                >
+                  <Calculator className="size-4" aria-hidden="true" />
+                  Work out the cost
+                </Link>
               </div>
             </div>
           </div>

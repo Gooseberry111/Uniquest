@@ -6,6 +6,8 @@ import { getSupabase } from '@/lib/supabase'
 import { AuthContext, toAuthError, type AppRole, type AuthState } from './auth-context'
 // Importing this here also records how the visitor arrived, at app start.
 import { passwordRecovery } from './auth-link'
+import { selection } from '@/features/comparison/selection'
+import { clearCostDraft } from '@/features/finances/draft-key'
 import { clearDraft } from '@/features/matching/draft'
 
 async function fetchRoles(): Promise<AppRole[]> {
@@ -88,6 +90,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await db.auth.signOut()
     passwordRecovery.end()
     clearDraft()
+    clearCostDraft()
+    selection.clear()
     applySession(null)
   }, [applySession])
 

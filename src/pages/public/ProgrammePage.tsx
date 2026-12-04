@@ -1,12 +1,12 @@
 import {
   ArrowRight,
   BookOpen,
+  Calculator,
   CalendarClock,
   ClipboardCheck,
   Clock3,
   Coins,
   FileText,
-  GitCompareArrows,
   GraduationCap,
   HandCoins,
   Languages,
@@ -16,6 +16,7 @@ import {
   Receipt,
 } from 'lucide-react'
 import { Link, useParams } from 'react-router'
+import { CompareButton } from '@/components/comparison/CompareButton'
 import { TuitionTable } from '@/components/data/FeeTables'
 import { SaveButton } from '@/components/data/SaveButton'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
@@ -49,7 +50,7 @@ import {
 import { parseScholarshipFilters } from '@/features/discovery/filters'
 import { useProgramme, useScholarshipSearch } from '@/features/discovery/queries'
 import NotFoundPage from '@/pages/NotFoundPage'
-import { paths } from '@/routes/paths'
+import { calculatorUrl, paths } from '@/routes/paths'
 import type { ProgrammeDetail } from '@/types/catalog'
 import {
   describeDeadline,
@@ -173,12 +174,13 @@ export default function ProgrammePage() {
             <ExternalButton href={applyUrl}>Official application information</ExternalButton>
           )}
           <SaveButton itemName={p.title} variant="full" />
+          <CompareButton kind="programmes" slug={p.slug} name={p.title} variant="full" />
           <Link
-            to={`${paths.compare}?programme=${encodeURIComponent(p.slug)}`}
+            to={calculatorUrl({ programme: p.slug })}
             className="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-primary/40 hover:bg-lavender-soft hover:text-primary"
           >
-            <GitCompareArrows className="size-4" aria-hidden="true" />
-            Compare
+            <Calculator className="size-4" aria-hidden="true" />
+            Work out the cost
           </Link>
           <Link
             to={paths.university(p.university.slug)}

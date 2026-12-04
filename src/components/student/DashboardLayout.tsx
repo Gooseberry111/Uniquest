@@ -9,6 +9,7 @@ import {
   Wallet,
 } from 'lucide-react'
 import { Outlet } from 'react-router'
+import { CompareBar } from '@/components/comparison/CompareBar'
 import { WorkspaceShell } from '@/components/layout/WorkspaceShell'
 import { MobileTabBar } from '@/components/navigation/MobileTabBar'
 import { accountLabel, useAuth } from '@/features/authentication/auth-context'
@@ -22,7 +23,7 @@ const GROUPS = [
       { label: 'My matches', to: paths.dashboardMatches, icon: Target },
       { label: 'Saved', to: paths.dashboardSaved, icon: Heart, later: true },
       { label: 'Applications', to: paths.dashboardApplications, icon: ClipboardList, later: true },
-      { label: 'Financial plans', to: paths.dashboardFinancialPlans, icon: Wallet, later: true },
+      { label: 'Financial plans', to: paths.dashboardFinancialPlans, icon: Wallet },
     ],
   },
   {
@@ -45,7 +46,12 @@ export function DashboardLayout() {
       home={{ to: paths.dashboard, label: 'Your dashboard' }}
       accountDetail={email === name ? undefined : email}
       groups={GROUPS}
-      extra={<MobileTabBar />}
+      extra={
+        <>
+          <CompareBar />
+          <MobileTabBar />
+        </>
+      }
       mainClassName="max-lg:pb-28"
     >
       <Outlet />

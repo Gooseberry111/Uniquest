@@ -1,5 +1,6 @@
 import { ArrowRight, GraduationCap, HandCoins, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
+import { CompareButton } from '@/components/comparison/CompareButton'
 import { SaveButton } from '@/components/data/SaveButton'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
 import { Flag } from '@/components/media/Flag'
@@ -76,7 +77,10 @@ export function UniversityCard({
         logoUrl={u.logoUrl}
         className="aspect-[16/8]"
       />
-      <SaveButton itemName={u.name} className="absolute top-3 right-3 z-10" />
+      <div className="absolute top-3 right-3 z-10 flex gap-2">
+        <CompareButton kind="universities" slug={u.slug} name={u.name} />
+        <SaveButton itemName={u.name} />
+      </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-wrap items-center gap-1.5">

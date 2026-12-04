@@ -57,9 +57,30 @@ export const paths = {
 /** A part of the matching page: a group of questions, the results or the chat. */
 export type FinderView = 'goals' | 'academic' | 'english' | 'budget' | 'results' | 'chat'
 export const finderUrl = (view: FinderView) => `${paths.findMyUniversity}?view=${view}`
-/** Log in first, then come back to that part. */
-export const finderLogin = (view: FinderView) =>
-  `${paths.login}?${new URLSearchParams({ next: finderUrl(view) }).toString()}`
+/** Log in first, then come back. */
+export const loginThen = (next: string) =>
+  `${paths.login}?${new URLSearchParams({ next }).toString()}`
+export const finderLogin = (view: FinderView) => loginThen(finderUrl(view))
+
+/** The cost calculator, filled in for one place or opening a saved plan. */
+export function calculatorUrl(
+  start: Partial<Record<'plan' | 'programme' | 'university' | 'country', string>>,
+): string {
+  const query = new URLSearchParams(start).toString()
+  return query ? `${paths.costCalculator}?${query}` : paths.costCalculator
+}
+
+/** A comparison as a link that can be shared. */
+export function compareUrl(
+  kind: 'programmes' | 'universities',
+  slugs: readonly string[] = [],
+): string {
+  const key = kind === 'programmes' ? 'programme' : 'university'
+  const query = new URLSearchParams(
+    slugs.length ? slugs.map((s) => [key, s]) : kind === 'universities' ? [['kind', kind]] : [],
+  ).toString()
+  return query ? `${paths.compare}?${query}` : paths.compare
+}
 
 /** Build a search URL for the universities discovery page. */
 export function universitiesSearchUrl(query: string): string {

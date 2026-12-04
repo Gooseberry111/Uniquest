@@ -2,7 +2,6 @@ import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { paths } from '@/routes/paths'
-import { PLACEHOLDER_ROUTES } from '@/routes/placeholders'
 import { renderRoute } from '../helpers/render'
 
 vi.mock('@/services/catalog', async () => (await import('../helpers/catalog-mock')).catalogMock)
@@ -106,11 +105,6 @@ describe('routing', () => {
       expect(new URLSearchParams(router.state.location.search).get('next')).toBe(url)
     },
   )
-
-  it('every placeholder route is part of the spec', () => {
-    const specPatterns = SPEC_ROUTES.map((r) => r.replace('example-slug', ':slug'))
-    for (const route of PLACEHOLDER_ROUTES) expect(specPatterns).toContain(route.path)
-  })
 
   it('shows the 404 page for unknown URLs and unknown records, inside the layout', async () => {
     renderRoute('/definitely-not-a-page')

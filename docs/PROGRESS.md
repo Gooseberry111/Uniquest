@@ -3,17 +3,75 @@
 This is the record of completed phases, remaining work and known issues. A phase is marked
 complete only when it is implemented **and** verified.
 
-| Phase | Name                              | Status                                                                       |
-| ----- | --------------------------------- | ---------------------------------------------------------------------------- |
-| 1     | Project foundation                | ✅ Complete                                                                  |
-| 2     | Public website                    | ✅ Complete                                                                  |
-| 3     | Database & data management        | ✅ Complete                                                                  |
-| 4     | Authentication & student profiles | ✅ Complete                                                                  |
-| 5     | Intelligent matching              | ✅ Built and verified (apply 1 migration; the assistant needs an OpenAI key) |
-| 6     | Financial tools & comparison      | ⏳ Not started                                                               |
-| 7     | Student workspace                 | ⏳ Not started                                                               |
-| 8     | Production administration         | ⏳ Not started                                                               |
-| 9     | Production readiness              | ⏳ Not started                                                               |
+| Phase | Name                              | Status                                                          |
+| ----- | --------------------------------- | --------------------------------------------------------------- |
+| 1     | Project foundation                | ✅ Complete                                                     |
+| 2     | Public website                    | ✅ Complete                                                     |
+| 3     | Database & data management        | ✅ Complete                                                     |
+| 4     | Authentication & student profiles | ✅ Complete                                                     |
+| 5     | Intelligent matching              | ✅ Complete (the assistant is optional and needs an OpenAI key) |
+| 6     | Financial tools & comparison      | ✅ Built and verified (apply 1 migration)                       |
+| 7     | Student workspace                 | ⏳ Not started                                                  |
+| 8     | Production administration         | ⏳ Not started                                                  |
+| 9     | Production readiness              | ⏳ Not started                                                  |
+
+---
+
+## Phase 6: Financial tools and comparison (2026-12-04)
+
+### Delivered
+
+- **Cost calculator** (`/cost-calculator`), with or without an account:
+  - Choosing a country, university or programme fills in the recorded tuition, application fee, length
+    and living costs. Every figure can be typed over, and one click brings the recorded one back.
+  - Each figure keeps its own currency and period, and is marked as verified, an estimate or the
+    student's own.
+  - **Results:** tuition, living and other costs per year, one-off costs, the total per year, the whole
+    programme and a monthly budget. A fee for the whole programme is spread over its years and counted
+    once.
+  - Students see how the yearly total compares with the budget in their profile.
+- **Currency conversion:** 35 currencies. Results show the original amount, the converted amount, the
+  rate, its date and its source, with a notice that conversions are indicative. A cost without a rate is
+  left out and named.
+- **Exchange rates update themselves.** Every day at 16:15 UTC the database fetches rates published by
+  the European Central Bank and the central banks of Ghana, Kenya and Nigeria, through frankfurter.dev.
+  Rates that look wrong are refused, and the last good rate stays in use if a source fails.
+- **Financial plans** (`/dashboard/financial-plans`): save, rename, change, copy and delete up to 20
+  plans. Totals use current rates. If a recorded fee has changed since saving, the plan says so.
+- **Comparison** (`/compare`): up to four programmes or universities side by side. It covers costs, length,
+  entry and English requirements, start dates, deadlines and scholarships.
+  - Add from any card, any detail page or the search box on the page. A bar shows what is picked.
+  - The address holds the comparison, so it can be shared. Students can also save up to 20.
+  - "Lowest" is only marked when every price is known.
+  - Students who answered the questions also see eligibility and match for each programme.
+  - On phones the table scrolls sideways while the row names stay in place.
+- **Links between the tools:** programme, university and country pages open the calculator filled in, and
+  the assistant links to both tools.
+- **Privacy page and data export** cover plans and comparisons.
+- **Tests:** 307 unit and integration tests, and 46 browser tests.
+
+### Going live
+
+1. Run `20261204150000_finances_comparison.sql` in the Supabase SQL Editor. It also switches on two
+   Supabase extensions: `http`, to fetch the rates, and `pg_cron`, to do it daily.
+2. Check the schedule: `select jobname, schedule, active from cron.job;` should list
+   `refresh-exchange-rates`. If it doesn't, turn on both extensions under Database, then Extensions, and
+   run:
+
+   ```sql
+   select cron.schedule('refresh-exchange-rates', '15 16 * * *', 'select public.refresh_exchange_rates()');
+   select public.refresh_exchange_rates();
+   ```
+
+### Known limits
+
+- **Living costs and most fees are still empty,** because the live catalogue has no programmes or living
+  cost figures yet. The calculator then works with the student's own figures.
+- Living costs have no editing screen until Phase 8.
+- Rates come through frankfurter.dev, a free public service. If it ever stops, the last rates stay in use
+  and the pages warn once they are more than two weeks old.
+- Tuition is assumed to stay the same each year. Yearly increases aren't predicted.
+- The calculator lists up to 50 universities per country and 50 programmes per university.
 
 ---
 
@@ -82,8 +140,6 @@ complete only when it is implemented **and** verified.
 
 - **The assistant hasn't talked to the real OpenAI yet,** because that needs your key. Try a few messages
   after switching it on. The model is `gpt-6-luna`. The optional secret `OPENAI_MODEL` changes it.
-- **Exchange rates are from 3 December 2026** and don't update themselves yet. Results show the date.
-  Automatic updates belong with currency conversion in Phase 6.
 - **Living costs have no editing screen yet,** so total budgets can't be compared until figures are added
   (Phase 8, or with SQL).
 - Only English is checked. For programmes taught in other languages, the result says the language

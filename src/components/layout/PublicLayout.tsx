@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router'
+import { CompareBar } from '@/components/comparison/CompareBar'
 import { MobileTabBar } from '@/components/navigation/MobileTabBar'
 import { SiteHeader } from '@/components/navigation/SiteHeader'
 import { RestoreScroll } from './RestoreScroll'
@@ -24,6 +25,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <CompareBar />
       <MobileTabBar />
       <RestoreScroll />
     </div>

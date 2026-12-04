@@ -34,7 +34,7 @@ export default function PrivacyPage() {
         </p>
         <p>Every profile question is optional. Your account works without them.</p>
         <p>
-          When you save a search, we keep the answers and results behind it until you delete it. If
+          When you save a search, financial plan or comparison, we keep it until you delete it. If
           you use Find my university without an account, your answers stay in your browser tab.
           While results are worked out, your degree, subjects, countries and nationality are sent to
           our database, which doesn’t store them.
@@ -71,8 +71,9 @@ export default function PrivacyPage() {
       </Part>
       <Part title="Cookies and tracking">
         <p>
-          We keep your login in your browser’s storage so you stay signed in. There are no
-          advertising or analytics trackers.
+          We keep your login in your browser’s storage so you stay signed in, along with what you
+          picked to compare and the currency you chose. There are no advertising or analytics
+          trackers.
         </p>
       </Part>
       <Part title="Your choices">

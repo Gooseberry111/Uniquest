@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
+import { CompareButton } from '@/components/comparison/CompareButton'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
 import { Flag } from '@/components/media/Flag'
 import { CompletionRing } from '@/components/student/CompletionRing'
@@ -267,6 +268,13 @@ export function MatchCard({
             <Button asChild size="sm" variant="outline">
               <Link to={paths.university(c.university.slug)}>View university</Link>
             </Button>
+            <CompareButton
+              kind="programmes"
+              slug={c.slug}
+              name={c.title}
+              variant="full"
+              className="h-9 px-3.5"
+            />
             <VerificationBadge verification={c.verification} />
           </div>
         </div>

@@ -6,7 +6,7 @@ import {
 } from '@/features/discovery/filters'
 import type { References } from '@/features/matching/criteria'
 import type { MatchCriteria } from '@/features/matching/types'
-import { paths } from '@/routes/paths'
+import { calculatorUrl, compareUrl, paths } from '@/routes/paths'
 import {
   getCountry,
   getCountryTuitionOverview,
@@ -200,6 +200,13 @@ async function compare(s: AssistantSettings): Promise<AssistantReply> {
   return {
     text: `${items.length > 1 ? 'This is what we have on record for each.' : 'I could only find one of them.'} ${gap}`.trim(),
     block: { kind: 'compare', items },
+    link: {
+      label: 'Open the full comparison',
+      to: compareUrl(
+        'universities',
+        items.map((i) => i.slug),
+      ),
+    },
   }
 }
 
@@ -237,6 +244,10 @@ async function countryCosts(s: AssistantSettings, refs: References): Promise<Ass
       ? 'This is what we have on record.'
       : `We don’t have cost figures on record for ${and(items.map((i) => i.name))} yet.`,
     block: { kind: 'costs', items },
+    link: {
+      label: 'Work out your own costs',
+      to: calculatorUrl({ country: items[0]!.slug }),
+    },
   }
 }
 

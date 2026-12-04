@@ -1,7 +1,8 @@
 import type { StudentBudget } from '@/features/student/types'
 import type { StudentCategory } from '@/types/catalog'
 import { formatMoney } from '@/utils/format'
-import type { Candidate, CandidateFee, FinancialFit, Rates } from './types'
+import { convert, type Rates } from '@/features/finances/currency'
+import type { Candidate, CandidateFee, FinancialFit } from './types'
 
 /** Members of the EU and the European Economic Area. */
 const EU_EEA = new Set(
@@ -17,14 +18,6 @@ export function feeCategory(nationality: string | null, countryIso2: string): St
   return EU_EEA.has(nationality) && EU_EEA.has(countryIso2) ? 'eu_eea' : 'international'
 }
 
-/** Convert through the euro. Null when a rate is not on record. */
-export function convert(amount: number, from: string, to: string, rates: Rates): number | null {
-  if (from === to) return amount
-  const a = from === 'EUR' ? 1 : rates.perEuro[from]
-  const b = to === 'EUR' ? 1 : rates.perEuro[to]
-  return a && b ? (amount / a) * b : null
-}
-
 /** 1 within the limit, falling to 0 at 25% over it. */
 export function affordability(cost: number, limit: number): number {
   if (cost <= limit) return 1
@@ -37,7 +30,8 @@ const FEE_FOR: Record<StudentCategory, string> = {
   domestic: 'domestic students',
 }
 
-function pickFee(fees: readonly CandidateFee[], category: StudentCategory) {
+/** The fee for this kind of student, or the international one when that is all there is. */
+export function pickFee<T extends CandidateFee>(fees: readonly T[], category: StudentCategory) {
   const own = fees.find((f) => f.category === category)
   if (own) return { fee: own, fallback: false }
   const other = fees.find((f) => f.category === 'international')
