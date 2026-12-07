@@ -93,7 +93,7 @@ export function AddToComparison({
         {error ? (
           <p className="mt-4 text-sm font-medium text-danger">{error.message}</p>
         ) : free.length ? (
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {free.map((o) => (
               <li key={o.slug}>
                 <button

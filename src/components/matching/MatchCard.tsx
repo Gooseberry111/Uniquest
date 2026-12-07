@@ -215,7 +215,7 @@ export function MatchCard({
       {open && (
         <div
           id={`${id}-why`}
-          className="grid gap-x-10 gap-y-8 rounded-b-[1.25rem] border-t border-line bg-surface p-5 sm:p-6 md:grid-cols-2"
+          className="grid grid-cols-1 gap-x-10 gap-y-8 rounded-b-[1.25rem] border-t border-line bg-surface p-5 sm:p-6 md:grid-cols-2"
         >
           <Block title="Entry requirements on record">
             <ul className="flex flex-col gap-4">

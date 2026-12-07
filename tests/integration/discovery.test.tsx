@@ -33,9 +33,9 @@ describe('universities discovery', () => {
       '/universities/example-slug',
     )
     expect(document.querySelector('[aria-live="polite"]')).toHaveTextContent('2 universities')
-    expect(screen.getByText(/From €6,000/)).toBeInTheDocument()
+    expect(screen.getByText(/^€6,000/)).toBeInTheDocument()
     // Missing data is labelled, never guessed.
-    expect(screen.getByText('Not on record')).toBeInTheDocument()
+    expect(screen.getByText('Not listed')).toBeInTheDocument()
   })
 
   it('applies a filter to the URL and the query', async () => {

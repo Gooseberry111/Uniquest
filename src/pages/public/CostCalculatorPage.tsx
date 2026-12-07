@@ -44,7 +44,7 @@ function Workspace({ initial, from, here }: { initial: CostDraft; from: string; 
   const calc = useCalculator(initial, from)
   const { changes, programme } = calc
   return (
-    <Container className="grid items-start gap-6 pb-16 lg:grid-cols-[minmax(0,1fr)_24rem]">
+    <Container className="grid grid-cols-1 items-start gap-6 pb-16 lg:grid-cols-[minmax(0,1fr)_24rem]">
       <div className="flex min-w-0 flex-col gap-6">
         {calc.notPublished && (
           <p className="rounded-2xl bg-warning-soft px-5 py-4 text-sm font-medium text-warning">

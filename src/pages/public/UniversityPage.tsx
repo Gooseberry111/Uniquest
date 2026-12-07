@@ -85,7 +85,7 @@ function Programmes({ university }: { university: UniversityDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {data.items.map((p) => (
             <li key={p.id}>
               <ProgrammeCard programme={p} />
@@ -142,7 +142,7 @@ function Scholarships({ university }: { university: UniversityDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />
@@ -210,7 +210,7 @@ export default function UniversityPage() {
             { label: u.name },
           ]}
         />
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem] lg:items-end">
+        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_22rem] lg:items-end">
           <div className="flex items-start gap-5">
             {u.logoUrl && (
               <span className="hidden size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-2 shadow-soft sm:inline-flex">

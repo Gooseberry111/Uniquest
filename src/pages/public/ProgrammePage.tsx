@@ -86,7 +86,7 @@ function Scholarships({ programme }: { programme: ProgrammeDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />
@@ -343,7 +343,7 @@ export default function ProgrammePage() {
           title="Required documents and application fees"
           icon={FileText}
         >
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
               <h3 className="mb-3 font-semibold text-ink">Documents</h3>
               {p.requiredDocuments.length ? (

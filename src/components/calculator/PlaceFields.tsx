@@ -53,7 +53,7 @@ export function PlaceFields({ calc }: { calc: Calculator }) {
   const length = formatDuration(programme?.durationMonths)
 
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <Field label="Country">
         <NativeSelect
           value={countrySlug}

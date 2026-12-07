@@ -129,7 +129,7 @@ export function RecordEditorPage({ entity }: { entity: EntityKey }) {
         </div>
       </header>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_20rem]">
         <div className="flex min-w-0 flex-col gap-6">
           <EntityForm
             key={`${row?.id ?? 'new'}-${status}`}

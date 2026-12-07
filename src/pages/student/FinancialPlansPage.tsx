@@ -59,7 +59,7 @@ export default function FinancialPlansPage() {
         />
       ) : (
         <>
-          <ul className="grid gap-4 md:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {plans.map((p, i) => {
               const s = summaries[i]!
               const money = (n: number) => formatMoney(Math.round(n), p.currency)

@@ -84,7 +84,7 @@ export default function DesignSystemPage() {
             </div>
           ))}
         </div>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="h-20 rounded-2xl bg-brand-gradient" />
           <div className="h-20 rounded-2xl border border-line bg-hero-gradient" />
           <div className="h-20 rounded-2xl border border-line bg-section-fade" />
@@ -160,7 +160,7 @@ export default function DesignSystemPage() {
         {lastSearch !== null && (
           <p className="text-sm text-ink-secondary">Submitted: “{lastSearch}”</p>
         )}
-        <div className="grid max-w-2xl gap-5 sm:grid-cols-2">
+        <div className="grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
           <Field label="Email" required hint="We’ll never share your email.">
             <Input type="email" placeholder="you@example.com" />
           </Field>
@@ -174,7 +174,7 @@ export default function DesignSystemPage() {
       </Block>
 
       <Block title="Cards">
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           <Card>
             <CardHeader>
               <CardTitle>Static card</CardTitle>
@@ -207,7 +207,7 @@ export default function DesignSystemPage() {
         <div className="flex items-center gap-3 text-sm text-ink-secondary">
           <Spinner /> Loading…
         </div>
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <EmptyState
             icon={SearchX}
             title="No universities match your filters"

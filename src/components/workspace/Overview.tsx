@@ -8,6 +8,10 @@ import {
   HandCoins,
   Search,
   type LucideIcon,
+  Check,
+  ClipboardList,
+  Heart,
+  CalendarClock,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
@@ -19,6 +23,7 @@ import {
   stageOf,
   statusLabel,
 } from '@/features/workspace/labels'
+import { useComparisons } from '@/features/finances/queries'
 import { useApplications, useDates, useSaved } from '@/features/workspace/queries'
 import type { SavedKind } from '@/features/workspace/types'
 import { cn } from '@/lib/utils'
@@ -214,7 +219,7 @@ export function RecentlySaved() {
         more={total ? { to: paths.dashboardSaved, label: `See all ${total}` } : undefined}
       >
         {recent.length ? (
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {recent.map((i) => {
               const { icon: Icon, path, label } = KIND[i.kind]
               return (
@@ -288,6 +293,109 @@ const ACTIONS: readonly { label: string; to: string; icon: LucideIcon }[] = [
   { label: 'Work out costs', to: paths.costCalculator, icon: Calculator },
   { label: 'Compare options', to: paths.compare, icon: GitCompareArrows },
 ]
+
+/** How far the student has come, from what they have actually done. */
+export function Journey({ profileStarted }: { profileStarted: boolean }) {
+  const { data: saved } = useSaved()
+  const { data: comparisons } = useComparisons()
+  const { data: applications } = useApplications()
+  const { data: dates } = useDates()
+  const savedCount = saved
+    ? saved.universities.length + saved.programmes.length + saved.scholarships.length
+    : null
+  const sent = applications?.filter((a) => stageOf(a.status) !== 'open').length ?? 0
+  const steps = [
+    { label: 'Tell us your goals', done: profileStarted, to: paths.dashboardProfile },
+    { label: 'Save options', done: Boolean(savedCount), to: paths.programmes },
+    { label: 'Compare', done: Boolean(comparisons?.length), to: paths.compare },
+    { label: 'Track applications', done: Boolean(applications?.length), to: newApplicationUrl() },
+    { label: 'Apply', done: sent > 0, to: paths.dashboardApplications },
+  ]
+  const current = steps.findIndex((s) => !s.done)
+  const coming = dates?.filter((d) => daysUntil(d.dueOn) >= 0).length
+  const stats = [
+    { label: 'Saved', value: savedCount, icon: Heart, to: paths.dashboardSaved },
+    { label: 'Comparisons', value: comparisons?.length, icon: GitCompareArrows, to: paths.compare },
+    {
+      label: 'Applications',
+      value: applications?.length,
+      icon: ClipboardList,
+      to: paths.dashboardApplications,
+    },
+    { label: 'Dates coming up', value: coming, icon: CalendarClock, to: paths.dashboardDates },
+  ]
+  return (
+    <section
+      aria-labelledby="journey-title"
+      className="rounded-[1.5rem] border border-line bg-white p-5 shadow-soft sm:p-7"
+    >
+      <h2 id="journey-title" className="text-lg font-bold tracking-tight text-ink">
+        Your journey
+      </h2>
+      <ol className="mt-5 grid grid-cols-5 gap-1">
+        {steps.map((s, i) => {
+          const now = i === current
+          return (
+            <li key={s.label} className="relative flex flex-col items-center text-center">
+              {i > 0 && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute top-4 right-1/2 h-0.5 w-full -translate-y-1/2',
+                    s.done || now ? 'bg-primary/60' : 'bg-line',
+                  )}
+                />
+              )}
+              <Link
+                to={s.to}
+                className={cn(
+                  'relative z-10 inline-flex size-8 items-center justify-center rounded-full border-2 text-sm font-bold transition-colors',
+                  s.done
+                    ? 'border-primary bg-primary text-white'
+                    : now
+                      ? 'border-primary bg-white text-primary'
+                      : 'border-line bg-white text-ink-secondary hover:border-primary/40',
+                )}
+              >
+                {s.done ? <Check className="size-4" aria-hidden="true" /> : i + 1}
+                <span className="sr-only">
+                  {s.label}: {s.done ? 'done' : now ? 'next step' : 'to do'}
+                </span>
+              </Link>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'mt-2 text-[0.6875rem] leading-tight font-medium sm:text-xs',
+                  s.done || now ? 'text-ink' : 'text-ink-secondary',
+                )}
+              >
+                {s.label}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+      <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {stats.map(({ label, value, icon: Icon, to }) => (
+          <li key={label}>
+            <Link
+              to={to}
+              className="flex h-full items-center gap-3 rounded-2xl bg-surface px-4 py-3 transition-colors hover:bg-lavender-soft"
+            >
+              <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block text-xl font-bold text-ink tabular-nums">
+                  {value ?? '-'}
+                </span>
+                <span className="block truncate text-xs text-ink-secondary">{label}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 export function QuickActions() {
   return (

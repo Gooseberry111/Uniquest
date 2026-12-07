@@ -41,7 +41,7 @@ export function HowItWorks() {
         aria-hidden="true"
         className="absolute top-16 -right-40 -z-10 size-[30rem] rounded-full bg-lavender/80 blur-3xl"
       />
-      <Container className="grid items-start gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-12">
+      <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:gap-12">
         <div>
           <h2 id="how-heading" className="text-section-sm font-bold text-ink sm:text-section">
             How Uniquest Works

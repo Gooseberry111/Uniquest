@@ -32,7 +32,7 @@ function Intro({ answers }: { answers: MatchCriteria }) {
           records and show the reasons behind every result.
         </p>
       </DetailHeader>
-      <Container className="grid gap-5 pb-16 lg:grid-cols-2">
+      <Container className="grid grid-cols-1 gap-5 pb-16 lg:grid-cols-2">
         <section className="flex flex-col rounded-[1.5rem] bg-primary-deep p-6 text-white shadow-lift sm:p-8">
           <ListChecks className="size-7" strokeWidth={1.75} aria-hidden="true" />
           <h2 className="mt-5 text-xl font-bold tracking-tight">Answer a few questions</h2>

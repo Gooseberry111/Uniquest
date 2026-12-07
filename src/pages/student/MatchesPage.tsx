@@ -96,7 +96,7 @@ function SavedList() {
       <h2 id="saved-title" className="text-lg font-bold tracking-tight text-ink">
         Saved searches
       </h2>
-      <ul className="mt-3 grid gap-3 md:grid-cols-2">
+      <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
         {data.map((s) => (
           <li
             key={s.id}

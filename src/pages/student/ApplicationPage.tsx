@@ -213,7 +213,7 @@ function Details({ application: a }: { application: Application }) {
           </p>
         )}
       </header>
-      <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
         <Card id="documents" title="Documents">
           <Checklist application={a} />
         </Card>

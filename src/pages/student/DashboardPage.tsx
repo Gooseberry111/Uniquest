@@ -4,6 +4,7 @@ import { MatchCard } from '@/components/matching/MatchCard'
 import { CompletionRing } from '@/components/student/CompletionRing'
 import {
   ApplicationProgress,
+  Journey,
   QuickActions,
   RecentlySaved,
   UpcomingDates,
@@ -58,7 +59,7 @@ function Completion({ profile }: { profile: StudentProfile }) {
           </Link>
         </Button>
       </div>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {SECTIONS.map((s) => {
           const { icon: Icon, label, className } = STATE[sections[s.key]]
           return (
@@ -134,7 +135,7 @@ function GoalSearches({ profile }: { profile: StudentProfile }) {
       <h2 id="searches-title" className="text-lg font-bold tracking-tight text-ink">
         Searches from your goals
       </h2>
-      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+      <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
         {links.map((l) => (
           <li key={l.title}>
             <Link
@@ -174,7 +175,7 @@ function TopMatches({ profile }: { profile: StudentProfile }) {
           See all {data.results.length}
         </Link>
       </div>
-      <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+      <ul className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         {data.results.slice(0, 2).map((r) => (
           <li key={r.candidate.id}>
             <MatchCard result={r} compact />
@@ -201,8 +202,9 @@ export default function DashboardPage() {
         {(profile) => (
           <>
             {!complete(profile) && <Completion profile={profile} />}
+            <Journey profileStarted={profile.goals.degreeLevelId !== null} />
             <QuickActions />
-            <div className="grid gap-8 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <ApplicationProgress />
               <UpcomingDates />
             </div>

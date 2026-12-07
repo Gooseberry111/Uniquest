@@ -58,7 +58,7 @@ const FAQ_ITEMS = [
 export function Faq() {
   return (
     <section aria-labelledby="faq-heading" className="bg-section-fade py-16 sm:py-24">
-      <Container className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+      <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
         <SectionHeading
           eyebrow="FAQ"
           title={<span id="faq-heading">Questions, answered</span>}

@@ -151,7 +151,7 @@ export function DiscoveryLayout(props: DiscoveryLayoutProps) {
         </Container>
       </section>
 
-      <Container className="grid gap-8 pt-6 pb-16 sm:pb-24 lg:grid-cols-[17.5rem_1fr] lg:gap-10">
+      <Container className="grid grid-cols-1 gap-8 pt-6 pb-16 sm:pb-24 lg:grid-cols-[17.5rem_1fr] lg:gap-10">
         {/* Desktop filters */}
         <aside aria-label="Filters" className="hidden lg:block">
           <div className="sticky top-28 max-h-[calc(100dvh-8rem)] [scrollbar-width:thin] overflow-y-auto overscroll-contain rounded-[1.25rem] border border-line bg-white p-5 shadow-soft">

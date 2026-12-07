@@ -9,7 +9,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-line bg-surface">
-      <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_2.3fr] lg:gap-16">
+      <Container className="grid grid-cols-1 gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_2.3fr] lg:gap-16">
         <div className="flex max-w-sm flex-col gap-4">
           <Link to={paths.home} className="self-start rounded-xl" aria-label="Uniquest home">
             <Logo size={32} />

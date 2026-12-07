@@ -51,7 +51,7 @@ export default function ProgrammesPage() {
         ) : data.items.length === 0 ? (
           <NoResults noun="programmes" />
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {data.items.map((p) => (
               <li key={p.id}>
                 <ProgrammeCard programme={p} />

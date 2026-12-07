@@ -60,7 +60,7 @@ export function WhyUniquest() {
           title={<span id="why-heading">Built for one of life’s biggest decisions</span>}
           description="Uniquest is designed around honesty: clear sources, clear costs, and a clear line between what you want and what you qualify for."
         />
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
           <article className="relative overflow-hidden rounded-[1.5rem] bg-primary-deep p-7 text-white sm:p-9 md:col-span-2 lg:row-span-2">
             <div
               aria-hidden="true"

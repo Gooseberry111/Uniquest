@@ -177,7 +177,7 @@ function TypedIn({ onCancel }: { onCancel: () => void }) {
       }}
     >
       <h2 className="text-xl font-bold tracking-tight text-ink">Enter it yourself</h2>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field label="Programme" error={show('title')}>
           <Input
             maxLength={300}
@@ -225,7 +225,7 @@ function Choose() {
           <h2 id="from-saved" className="text-lg font-bold tracking-tight text-ink">
             From your saved programmes
           </h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {programmes.map((p) => (
               <li key={p.slug}>
                 <button

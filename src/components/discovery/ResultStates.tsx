@@ -14,7 +14,7 @@ export function CardGridSkeleton({
   variant?: 'card' | 'compact'
 }) {
   return (
-    <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+    <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <li
           key={i}

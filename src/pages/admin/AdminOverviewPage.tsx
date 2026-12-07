@@ -133,7 +133,7 @@ export default function AdminOverviewPage() {
       </header>
 
       {isPending ? (
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {Array.from({ length: 6 }, (_, i) => (
             <Skeleton key={i} className="h-40 rounded-[1.25rem]" />
           ))}
@@ -142,7 +142,7 @@ export default function AdminOverviewPage() {
         <DataErrorState error={error} onRetry={() => void refetch()} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Metric
               label="Waiting for review"
               value={(['universities', 'programmes', 'scholarships'] as const).reduce(
@@ -166,7 +166,7 @@ export default function AdminOverviewPage() {
             )}
           </div>
 
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <EntityCard
               title="Universities"
               icon={Building2}

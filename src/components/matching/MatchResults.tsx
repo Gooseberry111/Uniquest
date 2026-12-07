@@ -156,7 +156,7 @@ function UniversitiesInstead({ criteria }: { criteria: MatchCriteria }) {
           <p className="mt-1 text-sm text-ink-secondary">
             These aren’t matched to your answers. Their official websites list what they teach.
           </p>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.items.map((u) => (
               <li key={u.id}>
                 <UniversityCard university={u} />

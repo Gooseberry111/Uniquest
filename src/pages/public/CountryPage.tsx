@@ -108,7 +108,7 @@ function Universities({ country }: { country: CountryDetail }) {
       {isPending ? (
         <Skeleton className="h-48 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.items.map((u) => (
             <li key={u.id}>
               <UniversityCard university={u} />
@@ -141,7 +141,7 @@ function Programmes({ country }: { country: CountryDetail }) {
       {isPending ? (
         <Skeleton className="h-48 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {data.items.map((p) => (
             <li key={p.id}>
               <ProgrammeCard programme={p} />
@@ -174,7 +174,7 @@ function Costs({ country }: { country: CountryDetail }) {
     <DetailSection id="costs" title="Tuition and living costs" icon={Coins}>
       <h3 className="mb-3 font-semibold text-ink">Tuition for international students</h3>
       {tuition ? (
-        <div className="mb-8 grid gap-3 sm:grid-cols-3">
+        <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-surface p-4">
             <p className="text-xs text-ink-secondary">Median per year</p>
             <p className="mt-1 text-xl font-bold text-ink">
@@ -243,7 +243,7 @@ function Scholarships({ country }: { country: CountryDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />
@@ -275,7 +275,7 @@ function OfficialGuidance({ country }: { country: CountryDetail }) {
         </p>
       </div>
       {grouped.length ? (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {grouped.map(({ kind, items }) => (
             <div key={kind}>
               <h3 className="mb-3 font-semibold text-ink">{RESOURCE_KIND_LABEL[kind]}</h3>
@@ -341,7 +341,7 @@ export default function CountryPage() {
       <title>{`Study in ${c.name} | Uniquest`}</title>
       <DetailHeader>
         <Breadcrumbs items={[{ label: 'Countries', to: paths.countries }, { label: c.name }]} />
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_26rem] lg:items-center">
+        <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_26rem] lg:items-center">
           <div>
             <p className="flex items-center gap-2 text-sm font-semibold text-primary">
               <Globe2 className="size-4" aria-hidden="true" />

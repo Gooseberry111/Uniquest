@@ -102,7 +102,7 @@ function ChildRowForm({
       noValidate
       className="rounded-2xl border border-primary/25 bg-lavender-soft/40 p-4"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {collection.fields.map((f) => (
           <FieldControl
             key={f.name}
@@ -373,7 +373,7 @@ export function JunctionEditor({
             </>
           )}
           {(!many || q.trim()) && editable && (
-            <div className="grid max-h-64 gap-x-6 overflow-y-auto sm:grid-cols-2">
+            <div className="grid max-h-64 grid-cols-1 gap-x-6 overflow-y-auto sm:grid-cols-2">
               {visible.map((o) => (
                 <Checkbox
                   key={o.value}

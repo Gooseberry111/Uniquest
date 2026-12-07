@@ -74,7 +74,7 @@ export function WorkflowPanel({ entity, id, row, unsavedChanges = false }: Workf
         <StatusBadge status={status} size="md" />
       </div>
 
-      <dl className="mt-4 grid gap-2 text-sm">
+      <dl className="mt-4 grid grid-cols-1 gap-2 text-sm">
         {row.submitted_at ? (
           <div className="flex justify-between gap-3">
             <dt className="text-ink-secondary">Submitted</dt>

@@ -98,7 +98,7 @@ function Applications() {
         <h2 id={`stage-${stage.value}`} className="text-lg font-bold tracking-tight text-ink">
           {stage.title} <span className="font-medium text-ink-secondary">{mine.length}</span>
         </h2>
-        <ul className="mt-4 grid gap-4 md:grid-cols-2">
+        <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
           {mine.map((a) => (
             <ApplicationCard key={a.id} application={a} />
           ))}

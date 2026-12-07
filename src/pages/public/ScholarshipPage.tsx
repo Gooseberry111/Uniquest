@@ -166,7 +166,7 @@ export default function ScholarshipPage() {
         />
       </DetailHeader>
 
-      <Container className="grid gap-6 pt-6 pb-16 sm:pb-24 lg:grid-cols-[1fr_22rem]">
+      <Container className="grid grid-cols-1 gap-6 pt-6 pb-16 sm:pb-24 lg:grid-cols-[1fr_22rem]">
         <div className="flex flex-col gap-6">
           <DetailSection id="about" title="About this scholarship" icon={Award}>
             {s.description ? (
@@ -180,7 +180,7 @@ export default function ScholarshipPage() {
           </DetailSection>
 
           <DetailSection id="benefits" title="What it covers" icon={Gift}>
-            <dl className="grid gap-3 sm:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="rounded-2xl bg-surface p-4">
                 <dt className="text-xs text-ink-secondary">Funding amount</dt>
                 <dd className="mt-1 font-semibold text-ink">

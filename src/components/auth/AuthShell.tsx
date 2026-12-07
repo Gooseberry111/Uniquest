@@ -30,7 +30,7 @@ export function AuthShell({
       <title>{`${documentTitle} | Uniquest`}</title>
       <section className="relative isolate -mt-(--header-space) flex flex-1 items-center bg-hero-gradient pt-(--header-space)">
         <Container className="py-10 sm:py-16">
-          <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-white bg-white shadow-lift lg:grid-cols-[1fr_1.1fr]">
+          <div className="mx-auto grid max-w-5xl grid-cols-1 overflow-hidden rounded-[2rem] border border-white bg-white shadow-lift lg:grid-cols-[1fr_1.1fr]">
             <div className="relative hidden flex-col justify-between gap-10 overflow-hidden bg-primary-deep p-10 text-white lg:flex">
               <div
                 aria-hidden="true"

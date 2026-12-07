@@ -55,7 +55,7 @@ export function FeaturedUniversities() {
           title={<span id="featured-universities">Featured universities</span>}
           action={<ViewAll to={paths.universities}>All universities</ViewAll>}
         />
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {data.items.map((u) => (
             <li key={u.id}>
               <UniversityCard university={u} />
@@ -94,7 +94,7 @@ export function PopularProgrammes() {
           ))}
         </ul>
         {data && data.items.length > 0 && (
-          <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             {data.items.map((p) => (
               <li key={p.id}>
                 <ProgrammeCard programme={p} />
@@ -117,7 +117,7 @@ export function AffordableDestinations() {
           title={<span id="affordable-heading">Affordable study destinations</span>}
           description="Typical annual tuition for international students, calculated from verified fees on Uniquest and converted to euros as an indication."
         />
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {data.slice(0, 4).map((c) => (
             <li key={c.country.slug}>
               <Link
@@ -157,7 +157,7 @@ export function FeaturedScholarships() {
           title={<span id="featured-scholarships">Scholarships open now</span>}
           action={<ViewAll to={paths.scholarships}>All scholarships</ViewAll>}
         />
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />

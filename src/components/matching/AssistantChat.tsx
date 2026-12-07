@@ -95,7 +95,7 @@ export function AssistantChat({
           <h2 id={`${inputId}-examples`} className="text-lg font-bold tracking-tight text-ink">
             Try one of these
           </h2>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {EXAMPLES.map((example) => (
               <li key={example}>
                 <button

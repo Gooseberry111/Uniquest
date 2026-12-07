@@ -393,7 +393,7 @@ function SourcePicker({ field, value, onChange, error, disabled }: FieldControlP
 
       {creating && (
         <div
-          className="grid gap-3 rounded-xl border border-primary/25 bg-lavender-soft/50 p-4 sm:grid-cols-2"
+          className="grid grid-cols-1 gap-3 rounded-xl border border-primary/25 bg-lavender-soft/50 p-4 sm:grid-cols-2"
           onKeyDown={(e) => {
             if (e.key !== 'Enter' || !(e.target instanceof HTMLInputElement)) return
             e.preventDefault()

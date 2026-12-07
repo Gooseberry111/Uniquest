@@ -93,7 +93,7 @@ function SavedComparisons() {
       <h2 id="saved-comparisons" className="text-lg font-bold tracking-tight text-ink">
         Saved comparisons
       </h2>
-      <ul className="mt-3 grid gap-3 md:grid-cols-2">
+      <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
         {data.map((c) => (
           <li
             key={c.id}

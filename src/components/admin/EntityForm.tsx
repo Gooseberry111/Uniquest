@@ -103,7 +103,7 @@ export function EntityForm({
           {section.description && (
             <p className="mt-1 text-sm text-ink-secondary">{section.description}</p>
           )}
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {section.fields.map((field) => (
               <FieldControl
                 key={field.name}

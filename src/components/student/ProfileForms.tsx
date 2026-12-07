@@ -100,7 +100,7 @@ export function GoalsForm({ initial, onSave, ...actions }: ProfileFormProps<Stud
 
   return (
     <form onSubmit={submitWith(form, onSave)} noValidate className="flex flex-col gap-6">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field label="Degree you want" required error={errors.degreeLevelId?.message}>
           <NativeSelect key={String(ready)} {...register('degreeLevelId')}>
             <option value="">Choose a degree</option>
@@ -223,7 +223,7 @@ export function AcademicForm({
 
   return (
     <form onSubmit={submitWith(form, onSave)} noValidate className="flex flex-col gap-6">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field
           label="Highest qualification"
           required
@@ -324,7 +324,7 @@ export function EnglishForm({ initial, onSave, ...actions }: ProfileFormProps<St
             return (
               <fieldset
                 key={row.id}
-                className="grid min-w-0 gap-4 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2"
+                className="grid min-w-0 grid-cols-1 gap-4 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2"
               >
                 <legend className="sr-only">Test {i + 1}</legend>
                 <Field label="Test" error={e?.test?.message}>
@@ -399,7 +399,7 @@ export function BudgetForm({ initial, onSave, ...actions }: ProfileFormProps<Stu
 
   return (
     <form onSubmit={submitWith(form, onSave)} noValidate className="flex flex-col gap-6">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <Field
           label="Nationality"
           hint="It decides which fees apply to you and which scholarships you can get."
