@@ -29,8 +29,9 @@ export function ChecklistProgress({ documents }: { documents: readonly Checklist
 function Item({ item }: { item: ChecklistItem }) {
   const update = useUpdateDocument()
   const remove = useDeleteDocument()
-  const wanted = update.isPending ? update.variables.change : null
-  const done = wanted && 'done' in wanted ? wanted.done : item.done
+  // Shows the new state at once, until the saved one has been reloaded.
+  const [ticked, setTicked] = useState<boolean | null>(null)
+  const done = ticked ?? item.done
   const error = update.error ?? remove.error
   const days = item.dueOn ? daysUntil(item.dueOn) : null
   return (
@@ -52,7 +53,13 @@ function Item({ item }: { item: ChecklistItem }) {
           className="min-w-0 flex-1"
           checked={done}
           disabled={remove.isPending}
-          onChange={(e) => update.mutate({ id: item.id, change: { done: e.target.checked } })}
+          onChange={(e) => {
+            setTicked(e.target.checked)
+            update.mutate(
+              { id: item.id, change: { done: e.target.checked } },
+              { onSettled: () => setTicked(null) },
+            )
+          }}
         />
         {!done && (
           <label className="relative shrink-0">

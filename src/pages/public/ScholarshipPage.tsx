@@ -30,11 +30,51 @@ import { DeadlineText } from '@/components/programmes/ProgrammeCard'
 import { Badge } from '@/components/ui/badge'
 import { PROVIDER_TYPE_LABEL } from '@/constants/catalog'
 import { useScholarship } from '@/features/discovery/queries'
+import { describeNationalities } from '@/features/discovery/nationalities'
 import { countryNameFromCode } from '@/lib/flags'
 import NotFoundPage from '@/pages/NotFoundPage'
 import { paths } from '@/routes/paths'
-import { fundingLabel } from '@/utils/display'
-import { formatDate } from '@/utils/format'
+import { fundingInWords, fundingLabel } from '@/utils/display'
+import { formatDate, pluralize } from '@/utils/format'
+
+function nationalitySummary(eligible: readonly string[]): string {
+  const { kind, exceptEea, codes } = describeNationalities(eligible)
+  if (kind === 'only') return pluralize(codes.length, 'nationality', 'nationalities')
+  if (exceptEea) return 'Outside the EU and EEA'
+  return codes.length === 1 ? `All except ${countryNameFromCode(codes[0]!)}` : 'Most nationalities'
+}
+
+/** Who may apply, or who may not when that list is shorter. */
+function Nationalities({ eligible }: { eligible: readonly string[] }) {
+  const { kind, exceptEea, codes } = describeNationalities(eligible)
+  const names = codes
+    .map((code) => ({ code, name: countryNameFromCode(code) }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+  return (
+    <div className="flex flex-col gap-3">
+      {kind === 'except' && (
+        <p className="text-sm text-ink">
+          {exceptEea
+            ? `Open to people from outside the EU and the European Economic Area${names.length ? ', except from:' : '.'}`
+            : 'Open to all nationalities except:'}
+        </p>
+      )}
+      {names.length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {names.map(({ code, name }) => (
+            <li
+              key={code}
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-sm"
+            >
+              <Flag iso2={code} className="h-3" />
+              {name}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
 
 export default function ScholarshipPage() {
   const { slug = '' } = useParams()
@@ -89,11 +129,20 @@ export default function ScholarshipPage() {
         <FactGrid
           className="mt-8"
           facts={[
-            { label: 'Funding', icon: Wallet, value: amount ?? 'Amount not published' },
+            {
+              label: 'Funding',
+              icon: Wallet,
+              value: amount ?? fundingInWords(s) ?? 'The amount varies',
+            },
             {
               label: 'Covers tuition',
               icon: ClipboardCheck,
-              value: s.coversTuition === null ? 'Not specified' : s.coversTuition ? 'Yes' : 'No',
+              value:
+                s.coversTuition === null
+                  ? 'It depends, see below'
+                  : s.coversTuition
+                    ? 'Yes, in full'
+                    : 'Not in full',
             },
             {
               label: 'Deadline',
@@ -109,7 +158,9 @@ export default function ScholarshipPage() {
               icon: Globe2,
               value: s.openToAllNationalities
                 ? 'All nationalities'
-                : `${s.eligibleNationalities.length || 'Selected'} countries`,
+                : s.eligibleNationalities.length
+                  ? nationalitySummary(s.eligibleNationalities)
+                  : 'Not on record',
             },
           ]}
         />
@@ -133,7 +184,7 @@ export default function ScholarshipPage() {
               <div className="rounded-2xl bg-surface p-4">
                 <dt className="text-xs text-ink-secondary">Funding amount</dt>
                 <dd className="mt-1 font-semibold text-ink">
-                  {amount ?? 'Not published by the provider'}
+                  {amount ?? fundingInWords(s) ?? 'Depends on the student, see the official page'}
                 </dd>
               </div>
               <div className="rounded-2xl bg-surface p-4">
@@ -168,17 +219,7 @@ export default function ScholarshipPage() {
                 {s.openToAllNationalities ? (
                   <p className="text-sm text-ink">Open to applicants of all nationalities.</p>
                 ) : s.eligibleNationalities.length ? (
-                  <ul className="flex flex-wrap gap-2">
-                    {s.eligibleNationalities.map((code) => (
-                      <li
-                        key={code}
-                        className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-sm"
-                      >
-                        <Flag iso2={code} className="h-3" />
-                        {countryNameFromCode(code)}
-                      </li>
-                    ))}
-                  </ul>
+                  <Nationalities eligible={s.eligibleNationalities} />
                 ) : (
                   <NotOnRecord>
                     Eligible nationalities are not on record. Check the provider’s official page.

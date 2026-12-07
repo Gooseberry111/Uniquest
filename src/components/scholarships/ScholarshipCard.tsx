@@ -9,7 +9,7 @@ import { DEGREE_LEVELS, PROVIDER_TYPE_LABEL } from '@/constants/catalog'
 import { cn } from '@/lib/utils'
 import { paths } from '@/routes/paths'
 import type { ScholarshipSummary } from '@/types/catalog'
-import { fundingLabel } from '@/utils/display'
+import { fundingInWords, fundingLabel } from '@/utils/display'
 
 export function ScholarshipCard({
   scholarship,
@@ -20,6 +20,7 @@ export function ScholarshipCard({
 }) {
   const s = scholarship
   const amount = fundingLabel(s)
+  const words = fundingInWords(s)
   const levels = DEGREE_LEVELS.filter((l) => s.degreeLevels.includes(l.code))
 
   return (
@@ -69,12 +70,14 @@ export function ScholarshipCard({
       <ul className="mt-auto flex flex-col gap-2 rounded-xl bg-surface p-3 text-sm">
         <li className="flex items-center gap-2">
           <Wallet className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          {amount ? (
-            <span className="font-semibold text-ink">{amount}</span>
+          {(amount ?? words) ? (
+            <span className="font-semibold text-ink">{amount ?? words}</span>
           ) : (
-            <span className="text-ink-secondary">Amount not published</span>
+            <span className="text-ink-secondary">The amount varies</span>
           )}
-          {s.coversTuition && <span className="text-xs text-ink-secondary">· covers tuition</span>}
+          {amount && s.coversTuition && (
+            <span className="text-xs text-ink-secondary">· covers tuition</span>
+          )}
         </li>
         <li className="flex items-center gap-2">
           <CalendarClock className="size-4 shrink-0 text-primary" aria-hidden="true" />

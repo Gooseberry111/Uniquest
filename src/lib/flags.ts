@@ -34,10 +34,13 @@ export function countryNameFromCode(iso2: string): string {
   }
 }
 
-/** All ISO codes with a flag, sorted by English name. For nationality pickers. */
+/** Codes with a flag that nobody is a national of: the EU, test codes and uninhabited places. */
+const NOT_NATIONALITIES = new Set('EU XA AQ BV HM TF UM GS IO IC AC TA'.split(' '))
+
+/** All nationalities, sorted by English name. Also used when research data is loaded. */
 export function listNationalities(): { iso2: string; name: string }[] {
   return [...byCode.keys()]
-    .filter((code) => /^[A-Z]{2}$/.test(code))
+    .filter((code) => /^[A-Z]{2}$/.test(code) && !NOT_NATIONALITIES.has(code))
     .map((iso2) => ({ iso2, name: countryNameFromCode(iso2) }))
     .filter((c) => c.name !== c.iso2)
     .sort((a, b) => a.name.localeCompare(b.name))

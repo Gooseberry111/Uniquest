@@ -11,9 +11,43 @@ complete only when it is implemented **and** verified.
 | 4     | Authentication & student profiles | ✅ Complete                                                     |
 | 5     | Intelligent matching              | ✅ Complete (the assistant is optional and needs an OpenAI key) |
 | 6     | Financial tools & comparison      | ✅ Complete                                                     |
-| 7     | Student workspace                 | ✅ Built and verified (apply 1 migration; emails are optional)  |
+| 7     | Student workspace                 | ✅ Complete                                                     |
 | 8     | Production administration         | ⏳ Not started                                                  |
 | 9     | Production readiness              | ⏳ Not started                                                  |
+
+---
+
+## Official scholarships (2026-12-07)
+
+### Delivered
+
+- **50 scholarships from official pages,** in 25 of the 31 countries plus worldwide schemes. 21 come
+  from governments, foundations and international organisations, such as Chevening, Commonwealth, Eiffel, MEXT, Australia Awards,
+  Manaaki, Erasmus Mundus, Fulbright and Mandela Rhodes, and 29 from universities.
+- **Who may apply is recorded exactly,** country by country, from the lists on the official pages. A page
+  shows the shorter way to say it: the list itself, or "outside the EU and EEA, except Switzerland".
+- **Closed rounds stay visible with their date,** so students can prepare for the next one. They come after
+  open ones in the list, and matching only counts open scholarships.
+- **"Funding available" on a programme** now means an open scholarship for that degree level and subject.
+  Before, any scholarship of the university counted, even a closed one or one for another degree.
+- **Proof for every fact** in `research/scholarships.json`. On 2026-12-04, `research/check.py` confirmed all
+  303 statements.
+- Ticking a document or changing a status in the tracker now shows at once, without a flicker.
+- **Tests:** 347 unit and integration tests, and 58 browser tests.
+
+### Going live
+
+1. Run `20261205110000_scholarship_search.sql` in the Supabase SQL Editor.
+2. Then `20261205110100_official_scholarships.sql`, as a separate run.
+3. Publish the 50 scholarships at `/admin/verification`, after spot-checking some against their official page.
+
+### Known limits
+
+- No scholarships yet in Finland, Norway, Austria, Portugal, Ghana and Kenya. Spain has one, for a single
+  programme. The University of Oslo states that it offers none.
+- 12 of the 50 are closed for the current round. Their next round is not published yet.
+- Amounts that depend on the student, such as MIT's need-based grants, are described in words. Uniquest
+  shows "The amount varies" rather than a figure.
 
 ---
 

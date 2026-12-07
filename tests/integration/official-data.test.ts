@@ -3,6 +3,8 @@
 import type { PGlite } from '@electric-sql/pglite'
 import { readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { describeNationalities } from '@/features/discovery/nationalities'
+import { listNationalities } from '@/lib/flags'
 import { costsFor } from '@/utils/living'
 import { asAnon, asSuperuser, asUser, createTestDatabase } from '../helpers/pglite'
 
@@ -22,9 +24,15 @@ interface Living {
   costs: Record<string, number[]>
   proof: string[]
 }
+interface Scholarship {
+  slug: string
+  nationalities: 'all' | { only: string[] } | { except: string[] }
+  proof: Record<string, string[]>
+}
 const read = <T>(name: string) => JSON.parse(readFileSync(`research/${name}.json`, 'utf8')) as T[]
 const programmes = read<Programme>('programmes')
 const living = read<Living>('living-costs')
+const scholarships = read<Scholarship>('scholarships')
 const ADMIN = '00000000-0000-0000-0000-00000000000c'
 
 let db: PGlite
@@ -53,7 +61,7 @@ afterAll(async () => {
 
 describe('collected data', () => {
   it('has an official page and proof for every entry', () => {
-    for (const p of programmes) {
+    for (const p of [...programmes, ...scholarships]) {
       expect(Object.keys(p.proof).length, p.slug).toBeGreaterThan(0)
       expect(Object.values(p.proof).flat().length, p.slug).toBeGreaterThan(0)
     }
@@ -124,6 +132,106 @@ describe('collected data', () => {
        group by c.slug, l.city_id having sum(l.monthly_min / coalesce(r.rate, 1)) not between 200 and 3000`,
     )
     expect(strange).toEqual([])
+  })
+})
+
+describe('scholarships', () => {
+  const eligible = async (slug: string) =>
+    (
+      await rows<{ n: string }>(
+        `select e.nationality_iso2::text as n from public.scholarship_eligibility e
+         join public.scholarships s on s.id = e.scholarship_id where s.slug = $1 order by 1`,
+        [slug],
+      )
+    ).map((r) => r.n)
+
+  it('are loaded completely, once, and stay hidden until they are published', async () => {
+    await asSuperuser(db)
+    const check = async () => {
+      expect(await count(`select count(*) as n from public.scholarships`)).toBe(scholarships.length)
+      expect(
+        await count(`select count(*) as n from public.scholarships s where not exists
+          (select 1 from public.scholarship_degree_levels l where l.scholarship_id = s.id)`),
+      ).toBe(0)
+      return count(`select count(*) as n from public.scholarship_eligibility`)
+    }
+    const before = await check()
+    await db.exec(
+      readFileSync('supabase/migrations/20261205110100_official_scholarships.sql', 'utf8'),
+    )
+    expect(await check()).toBe(before)
+    await asAnon(db)
+    expect(await count(`select count(*) as n from public.scholarships`)).toBe(0)
+  })
+
+  it('say who may apply, with the nationalities the app offers', async () => {
+    const nations = JSON.parse(readFileSync('research/nationalities.json', 'utf8')) as {
+      codes: Record<string, string>
+    }
+    expect(Object.keys(nations.codes).sort()).toEqual(
+      listNationalities()
+        .map((n) => n.iso2)
+        .sort(),
+    )
+    await asSuperuser(db)
+    expect(
+      await count(`select count(*) as n from public.scholarships s
+      where s.open_to_all_nationalities = exists (
+        select 1 from public.scholarship_eligibility e where e.scholarship_id = s.id)`),
+    ).toBe(0)
+
+    const kth = await eligible('kth-scholarship')
+    expect(kth).toEqual(expect.arrayContaining(['GH', 'GB', 'US', 'IN']))
+    for (const c of ['SE', 'NO', 'CH', 'GP']) expect(kth).not.toContain(c)
+    expect(describeNationalities(kth)).toEqual({ kind: 'except', exceptEea: true, codes: ['CH'] })
+    expect(describeNationalities(await eligible('gates-cambridge'))).toEqual({
+      kind: 'except',
+      exceptEea: false,
+      codes: ['GB'],
+    })
+    expect(await eligible('mandela-rhodes-scholarship')).toHaveLength(54)
+    expect((await eligible('si-global-professionals')).length).toBe(34)
+    expect(describeNationalities(await eligible('si-global-professionals')).kind).toBe('only')
+  })
+
+  it('count for a programme only when they are open and meant for it', async () => {
+    await asUser(db, ADMIN)
+    await db.exec(
+      `select public.transition_record('scholarships', id, 'verified') from public.scholarships`,
+    )
+    await asSuperuser(db)
+    // Dates relative to today, so this also holds next year.
+    await db.exec(`
+      update public.scholarships set application_deadline = current_date + 30 where slug = 'kth-scholarship';
+      update public.scholarships set application_deadline = current_date - 1
+        where slug in ('leiden-excellence-scholarship', 'lester-b-pearson-toronto')`)
+    await asAnon(db)
+    const funded = (
+      await rows<{ slug: string }>(
+        `select slug from public.search_programmes(p_has_scholarship => true, p_limit => 50)`,
+      )
+    ).map((r) => r.slug)
+    expect(funded).toContain('kth-msc-computer-science')
+    expect(funded).toContain('tum-bsc-aerospace')
+    // Closed, for another degree, or for the provider's own programme.
+    expect(funded).not.toContain('leiden-msc-computer-science')
+    expect(funded).not.toContain('toronto-master-health-informatics')
+    expect(funded).not.toContain('tsinghua-master-of-finance')
+
+    const list = await rows<{ slug: string; closed: boolean }>(
+      `select slug, coalesce(application_deadline < current_date, false) as closed
+       from public.search_scholarships(p_limit => 50)`,
+    )
+    const firstClosed = list.findIndex((s) => s.closed)
+    expect(firstClosed).toBeGreaterThan(0)
+    expect(list.slice(firstClosed).every((s) => s.closed)).toBe(true)
+    const forGhana = (
+      await rows<{ slug: string }>(
+        `select slug from public.search_scholarships(p_nationality => 'GH', p_limit => 50)`,
+      )
+    ).map((r) => r.slug)
+    expect(forGhana).toContain('anders-wall-scholarship-uppsala')
+    expect(forGhana).not.toContain('si-global-professionals')
   })
 })
 

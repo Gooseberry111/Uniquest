@@ -11,6 +11,15 @@ export function initials(name: string): string {
     .join('')
 }
 
+/** What a scholarship pays for, when there is no single amount. */
+export function fundingInWords(
+  s: Pick<ScholarshipSummary, 'fundingType' | 'coversTuition'>,
+): string | null {
+  if (s.fundingType === 'full')
+    return s.coversTuition === false ? 'Living costs' : 'Tuition and living costs'
+  return s.coversTuition ? 'The full tuition fee' : null
+}
+
 /** "€10,000 per year", or null when no amount is published. */
 export function fundingLabel(
   s: Pick<ScholarshipSummary, 'amount' | 'currency' | 'amountPeriod'>,

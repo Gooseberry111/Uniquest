@@ -1,9 +1,9 @@
 """Check every collected figure against the official page it came from.
 
-    python research/check.py            check living costs and programmes
+    python research/check.py            check everything
     python research/check.py programmes only those
 
-Each entry in living-costs.json and programmes.json lists its official pages and the
+Each entry in living-costs.json, programmes.json and scholarships.json lists its official pages and the
 exact words that prove the figures. This script downloads those pages and reports
 every sentence that is no longer there. Run it again before a new academic year: what
 it reports is what has changed and needs updating in the admin area.
@@ -65,7 +65,7 @@ def squash(text):
 
 
 def main():
-    files = sys.argv[1:] or ['living-costs', 'programmes']
+    files = sys.argv[1:] or ['living-costs', 'programmes', 'scholarships']
     missing = checked = 0
     for name in files:
         path = os.path.join(HERE, f'{name}.json')

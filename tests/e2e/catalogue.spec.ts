@@ -45,8 +45,8 @@ test('an administrator publishes the collected records, and students can use the
   await page.getByRole('checkbox', { name: /^Select all \d+ shown/ }).check()
   await noSidewaysScroll(page)
   page.on('dialog', (d) => void d.accept())
-  await page.getByRole('button', { name: /^Publish selected \(1\d\d\)/ }).click()
-  await expect(page.getByText(/^1\d\d records published\.$/)).toBeVisible({ timeout: 60_000 })
+  await page.getByRole('button', { name: /^Publish selected \(\d{3}\)/ }).click()
+  await expect(page.getByText(/^\d{3} records published\.$/)).toBeVisible({ timeout: 60_000 })
   await expect(page.getByText('Nothing waiting for review')).toBeVisible()
 
   // Discovery and comparison.
@@ -73,6 +73,18 @@ test('an administrator publishes the collected records, and students can use the
     page.getByText('Not counted, because you entered separate costs below.'),
   ).toBeVisible()
   await expect(total).toContainText('€20,400')
+  await noSidewaysScroll(page)
+
+  // Scholarships: who may apply is said the short way, and the filter respects it.
+  await page.goto('/scholarships?nationality=GH')
+  await expect(page.getByRole('link', { name: /^Anders Wall/ })).toBeVisible()
+  await page.goto('/scholarships/kth-scholarship')
+  await expect(page.getByText('The full tuition fee', { exact: true }).first()).toBeVisible()
+  await expect(
+    page.getByText(
+      'Open to people from outside the EU and the European Economic Area, except from:',
+    ),
+  ).toBeVisible()
   await noSidewaysScroll(page)
 
   // A country with figures for several cities shows each one on its own.

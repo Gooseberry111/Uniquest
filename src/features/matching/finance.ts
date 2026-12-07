@@ -6,7 +6,7 @@ import { convert, type Rates } from '@/features/finances/currency'
 import type { Candidate, CandidateFee, FinancialFit } from './types'
 
 /** Members of the EU and the European Economic Area. */
-const EU_EEA = new Set(
+export const EU_EEA: ReadonlySet<string> = new Set(
   'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE'.split(
     ' ',
   ),

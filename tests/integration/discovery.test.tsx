@@ -157,7 +157,7 @@ describe('scholarship detail', () => {
     expect(screen.getByText('Nigeria')).toBeInTheDocument()
     expect(screen.getByText('Ghana')).toBeInTheDocument()
     expect(
-      screen.getAllByText(/Amount not published|Not published by the provider/).length,
+      screen.getAllByText(/The amount varies|Depends on the student, see the official page/).length,
     ).toBeGreaterThan(0)
   })
 })
