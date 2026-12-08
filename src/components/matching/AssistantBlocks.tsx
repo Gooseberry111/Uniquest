@@ -6,7 +6,7 @@ import { UniversityCard } from '@/components/universities/UniversityCard'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/feedback'
 import { tableCell, tableHeadCell } from '@/components/ui/variants'
-import { DEGREE_LEVELS, INSTITUTION_TYPE_LABEL } from '@/constants/catalog'
+import { DEGREE_LEVELS, institutionTypeLabel } from '@/constants/catalog'
 import type { AssistantBlock, CountryCost } from '@/features/assistant/respond'
 import { describeCriteria } from '@/features/matching/criteria'
 import { useMatches, useReferences } from '@/features/matching/queries'
@@ -70,7 +70,7 @@ function Matches({
 
 const COMPARED: readonly [string, (u: UniversitySummary) => string][] = [
   ['Where', (u) => [u.cityName, u.country.name].filter(Boolean).join(', ')],
-  ['Type', (u) => INSTITUTION_TYPE_LABEL[u.institutionType]],
+  ['Type', (u) => institutionTypeLabel(u.institutionType)],
   [
     'Degrees',
     (u) =>
@@ -159,7 +159,7 @@ function Costs({ items }: { items: readonly CountryCost[] }) {
   )
 }
 
-const GRID = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3'
+const GRID = 'grid gap-3 sm:grid-cols-2 xl:grid-cols-3'
 
 export function AssistantBlockView({ block, onOpenMatches }: BlockProps) {
   switch (block.kind) {

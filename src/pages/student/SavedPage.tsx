@@ -193,7 +193,7 @@ function Results<T>({
         {pluralize(shown.length, 'result')}
       </p>
       {shown.length > 0 ? (
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map((r) => (
             <li key={r.id} className="flex min-w-0 flex-col gap-2">
               {children(r)}

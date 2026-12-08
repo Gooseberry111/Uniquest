@@ -58,7 +58,7 @@ export default function ScholarshipsPage() {
         ) : data.items.length === 0 ? (
           <NoResults noun="scholarships" icon={HandCoins} />
         ) : (
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {data.items.map((s) => (
               <li key={s.id}>
                 <ScholarshipCard scholarship={s} />

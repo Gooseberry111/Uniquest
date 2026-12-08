@@ -84,7 +84,7 @@ export function mapCandidate(r: Row): Candidate {
     university: {
       slug: String(r.university_slug),
       name: String(r.university_name),
-      institutionType: r.institution_type as InstitutionType,
+      institutionType: r.institution_type as InstitutionType | null,
     },
     cityName: str(r.city_name),
     country: {
@@ -194,7 +194,7 @@ export async function getUniversityFacts(slugs: readonly string[]): Promise<Univ
         id: String(r.id),
         slug: String(r.slug),
         name: String(r.name),
-        institutionType: r.institution_type as InstitutionType,
+        institutionType: r.institution_type as InstitutionType | null,
         websiteUrl: str(r.website_url),
         logoUrl: str(images.find((i) => i.id === r.id)?.logo_url),
         coverImageUrl: str(images.find((i) => i.id === r.id)?.cover_image_url),

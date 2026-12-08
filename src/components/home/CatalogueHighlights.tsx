@@ -55,7 +55,7 @@ export function FeaturedUniversities() {
           title={<span id="featured-universities">Featured universities</span>}
           action={<ViewAll to={paths.universities}>All universities</ViewAll>}
         />
-        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {data.items.map((u) => (
             <li key={u.id}>
               <UniversityCard university={u} />
@@ -94,7 +94,7 @@ export function PopularProgrammes() {
           ))}
         </ul>
         {data && data.items.length > 0 && (
-          <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {data.items.map((p) => (
               <li key={p.id}>
                 <ProgrammeCard programme={p} />
@@ -117,24 +117,24 @@ export function AffordableDestinations() {
           title={<span id="affordable-heading">Affordable study destinations</span>}
           description="Typical annual tuition for international students, calculated from verified fees on Uniquest and converted to euros as an indication."
         />
-        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {data.slice(0, 4).map((c) => (
             <li key={c.country.slug}>
               <Link
                 to={paths.country(c.country.slug)}
-                className="group flex h-full flex-col gap-4 rounded-[1.25rem] border border-line bg-white p-5 shadow-soft transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-lift"
+                className="group flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-3.5 shadow-soft transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-lift"
               >
-                <span className="flex items-center gap-2.5 font-semibold text-ink">
-                  <Flag iso2={c.country.iso2} className="h-5" />
-                  {c.country.name}
+                <span className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-ink">
+                  <Flag iso2={c.country.iso2} className="h-3.5 shrink-0" />
+                  <span className="truncate">{c.country.name}</span>
                 </span>
                 <span>
                   <span className="block text-xs text-ink-secondary">Median per year</span>
-                  <span className="text-2xl font-bold tracking-tight text-ink">
+                  <span className="text-lg font-bold tracking-tight text-ink">
                     {formatMoney(c.medianAnnualTuitionEur, 'EUR')}
                   </span>
                 </span>
-                <span className="mt-auto text-xs text-ink-secondary">
+                <span className="mt-auto text-[0.6875rem] text-ink-secondary">
                   Based on {c.sampleSize} verified programme fees
                 </span>
               </Link>
@@ -157,7 +157,7 @@ export function FeaturedScholarships() {
           title={<span id="featured-scholarships">Scholarships open now</span>}
           action={<ViewAll to={paths.scholarships}>All scholarships</ViewAll>}
         />
-        <ul className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />

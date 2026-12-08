@@ -85,26 +85,26 @@ export function DestinationCard({
     <Link
       to={paths.country(slug)}
       className={cn(
-        'group flex flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lift motion-reduce:hover:translate-y-0',
+        'group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lift motion-reduce:hover:translate-y-0',
         className,
       )}
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[2/1] overflow-hidden">
         <DestinationArt
           slug={slug}
           iso2={iso2}
           name={name}
-          sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 75vw"
+          sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 60vw"
           className="size-full"
         />
-        <span className="absolute top-3 right-3 inline-flex size-8 translate-y-1 items-center justify-center rounded-full bg-white/90 text-primary opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+        <span className="absolute top-2 right-2 inline-flex size-7 translate-y-1 items-center justify-center rounded-full bg-white/90 text-primary opacity-0 shadow-soft backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </span>
       </div>
-      <div className="flex items-center gap-3 px-4 py-3.5">
-        <Flag iso2={iso2} className="h-5" />
+      <div className="flex items-center gap-2 px-3 py-2.5">
+        <Flag iso2={iso2} className="h-3.5" />
         <div className="min-w-0">
-          <p className="truncate text-[0.9375rem] font-semibold text-ink">{name}</p>
+          <p className="truncate text-sm font-semibold text-ink">{name}</p>
           {detail && <p className="truncate text-xs text-ink-secondary">{detail}</p>}
         </div>
       </div>

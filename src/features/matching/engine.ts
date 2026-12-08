@@ -122,10 +122,18 @@ function otherPart(c: Candidate, m: MatchCriteria): Part {
     )
   if (institutionType !== null) {
     const type = c.university.institutionType
-    answers.push({
-      points: type === institutionType ? 1 : 0,
-      text: `It’s a ${type} university${type === institutionType ? '' : `, and you prefer ${institutionType}`}.`,
-    })
+    answers.push(
+      type === null
+        ? {
+            points: UNKNOWN,
+            unknown: true,
+            text: 'Whether it’s public or private isn’t on record.',
+          }
+        : {
+            points: type === institutionType ? 1 : 0,
+            text: `It’s a ${type} university${type === institutionType ? '' : `, and you prefer ${institutionType}`}.`,
+          },
+    )
   }
   if (!answers.length) return NOT_ASKED('You have no other preferences.')
   return {

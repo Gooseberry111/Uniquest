@@ -150,41 +150,39 @@ export function WorkspaceShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between bg-primary-deep px-4 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-2 bg-primary-deep px-4 lg:hidden">
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                className="-ml-2 inline-flex size-10 items-center justify-center rounded-xl text-white hover:bg-white/10"
+                aria-label={`Open ${menuLabel.toLowerCase()}`}
+              >
+                <Menu className="size-5" aria-hidden="true" />
+              </button>
+            </SheetTrigger>
+            <SheetContent
+              side="left"
+              title={menuLabel}
+              hideTitle
+              className="bg-primary-deep text-white [&_button[aria-label=Close]]:text-white"
+            >
+              <div className="flex h-full flex-col gap-6 pt-4">
+                <div className="flex-1">
+                  <NavGroups
+                    navLabel={navLabel}
+                    groups={groups}
+                    onNavigate={() => setOpen(false)}
+                  />
+                </div>
+                <AccountFooter detail={accountDetail} />
+              </div>
+            </SheetContent>
+          </Sheet>
           <Link to={home.to} aria-label={home.label}>
             <Logo tone="inverse" size={28} />
           </Link>
-          <div className="flex items-center gap-1">
-            {headerAction}
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <button
-                  type="button"
-                  className="inline-flex size-10 items-center justify-center rounded-xl text-white hover:bg-white/10"
-                  aria-label={`Open ${menuLabel.toLowerCase()}`}
-                >
-                  <Menu className="size-5" aria-hidden="true" />
-                </button>
-              </SheetTrigger>
-              <SheetContent
-                side="right"
-                title={menuLabel}
-                hideTitle
-                className="bg-primary-deep text-white [&_button[aria-label=Close]]:text-white"
-              >
-                <div className="flex h-full flex-col gap-6 pt-4">
-                  <div className="flex-1">
-                    <NavGroups
-                      navLabel={navLabel}
-                      groups={groups}
-                      onNavigate={() => setOpen(false)}
-                    />
-                  </div>
-                  <AccountFooter detail={accountDetail} />
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+          <div className="ml-auto flex items-center gap-1">{headerAction}</div>
         </header>
 
         <main

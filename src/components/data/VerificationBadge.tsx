@@ -1,5 +1,6 @@
 import { CircleAlert, CircleHelp, ShieldCheck } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 import type { Verification } from '@/types/catalog'
 import { describeFreshness } from '@/utils/format'
 
@@ -33,6 +34,40 @@ export function VerificationBadge({
       <CircleHelp aria-hidden="true" />
       {freshness.label}
     </Badge>
+  )
+}
+
+/**
+ * The same verification state as a small line of text, for compact cards.
+ * Outdated records still always say "Verification due".
+ */
+export function FreshnessNote({
+  verification,
+  className,
+}: {
+  verification: Verification
+  className?: string
+}) {
+  const freshness = describeFreshness(verification.status, verification.lastVerifiedAt)
+  const Icon =
+    freshness.kind === 'verified'
+      ? ShieldCheck
+      : freshness.kind === 'due'
+        ? CircleAlert
+        : CircleHelp
+  return (
+    <span
+      className={cn(
+        'inline-flex shrink-0 items-center gap-0.5 text-[0.6875rem] font-medium',
+        freshness.kind === 'verified' && 'text-success',
+        freshness.kind === 'due' && 'text-warning',
+        freshness.kind === 'unknown' && 'text-ink-secondary',
+        className,
+      )}
+    >
+      <Icon className="size-3" aria-hidden="true" />
+      {freshness.label}
+    </span>
   )
 }
 

@@ -43,7 +43,7 @@ import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/feedback'
 import { tableCell, tableHeadCell } from '@/components/ui/variants'
 import {
-  INSTITUTION_TYPE_LABEL,
+  institutionTypeLabel,
   LANGUAGE_TEST_LABEL,
   STUDENT_CATEGORY_LABEL,
   STUDY_MODE_LABEL,
@@ -86,7 +86,7 @@ function Scholarships({ programme }: { programme: ProgrammeDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />
@@ -241,7 +241,7 @@ export default function ProgrammePage() {
                 label: 'Credits',
                 value: p.ectsCredits ? `${p.ectsCredits} ECTS` : 'Not on record',
               },
-              { label: 'Institution', value: INSTITUTION_TYPE_LABEL[p.university.institutionType] },
+              { label: 'Institution', value: institutionTypeLabel(p.university.institutionType) },
               { label: 'Country', value: p.university.country.name },
             ]}
           />

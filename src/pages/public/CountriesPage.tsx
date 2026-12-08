@@ -42,35 +42,35 @@ function CountryCard({
   return (
     <Link
       to={paths.country(launch.slug)}
-      className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/25 hover:shadow-lift motion-reduce:hover:translate-y-0"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift motion-reduce:hover:translate-y-0"
     >
       <DestinationArt
         slug={launch.slug}
         iso2={launch.iso2}
         name={launch.name}
-        sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+        sizes="(min-width: 1280px) 18vw, (min-width: 640px) 32vw, 50vw"
         priority={priority}
-        className="aspect-[16/9]"
+        className="aspect-[2/1]"
       />
-      <div className="flex flex-1 flex-col gap-3 p-5">
-        <h3 className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-ink">
-          <Flag iso2={launch.iso2} className="h-5" />
-          {launch.name}
+      <div className="flex flex-1 flex-col gap-1.5 p-3">
+        <h3 className="flex min-w-0 items-center gap-1.5 text-sm font-semibold text-ink">
+          <Flag iso2={launch.iso2} className="h-3.5 shrink-0" />
+          <span className="truncate">{launch.name}</span>
         </h3>
         {country && (
-          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-secondary">
-            <li className="inline-flex items-center gap-1.5">
+          <ul className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-ink-secondary">
+            <li className="inline-flex min-w-0 items-center gap-1">
               <Languages className="size-3.5 shrink-0" aria-hidden="true" />
               {languageSummary(country.officialLanguages)}
             </li>
-            <li className="inline-flex items-center gap-1.5">
+            <li className="inline-flex items-center gap-1">
               <Banknote className="size-3.5 shrink-0" aria-hidden="true" />
               {country.currencyCode}
             </li>
           </ul>
         )}
         {counts.length > 0 && (
-          <p className="mt-auto text-sm font-medium text-ink">{counts.join(' · ')}</p>
+          <p className="mt-auto pt-1 text-xs font-medium text-ink">{counts.join(' · ')}</p>
         )}
       </div>
     </Link>
@@ -143,7 +143,7 @@ export default function CountriesPage() {
                 Universities in {region}
               </Link>
             </div>
-            <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
               {countries.map((launch, i) => (
                 <li key={launch.slug}>
                   <CountryCard

@@ -79,6 +79,17 @@ function Swirl({ className }: { className?: string }) {
  */
 const PHOTO_BOX = 'absolute top-[-3.5vw] left-[45%] aspect-[1672/941] w-[59%]'
 
+/*
+ * Phones and tablets: the photograph fills the top of the page behind the
+ * floating header, zoomed so the student fills the frame, with her hair rising
+ * just over the header between the logo and the icons. Same image aspect, so
+ * the head cut-out lines up with the photo exactly as on desktop.
+ */
+const MOBILE_BOX =
+  'absolute top-[-17vw] left-[-6vw] aspect-[1672/941] w-[230vw] sm:top-[-7vw] sm:left-0 sm:w-[120vw]'
+/** How much of the photo shows on phones and tablets. */
+const MOBILE_PHOTO_HEIGHT = 'h-[116vw] sm:h-[62vw]'
+
 export function Hero() {
   // The head overlay sits above the floating header only at the top of the
   // page; once the page scrolls it fades out so it never slides over the nav.
@@ -93,9 +104,9 @@ export function Hero() {
       {/* Background, photograph and traced decorations (own stacking context) */}
       <div aria-hidden="true" className="absolute inset-0 isolate overflow-hidden bg-hero-gradient">
         <div className="absolute -top-24 -left-24 size-96 rounded-full bg-lavender blur-3xl" />
-        <div className={`${PHOTO_BOX} hidden lg:block`}>
-          <div className="absolute inset-0 hero-photo-mask">
-            {wide && (
+        {wide ? (
+          <div className={PHOTO_BOX}>
+            <div className="absolute inset-0 hero-photo-mask">
               <ResponsiveImage
                 group="hero"
                 name="hero"
@@ -104,74 +115,82 @@ export function Hero() {
                 priority
                 className="block size-full"
               />
-            )}
+            </div>
+            <FlightComposition className="absolute top-[32%] left-[-1.2%] w-[22.1%]" />
+            <Swirl className="absolute top-[31%] left-[51.5%] w-[19.5%]" />
           </div>
-          <FlightComposition className="absolute top-[32%] left-[-1.2%] w-[22.1%]" />
-          <Swirl className="absolute top-[31%] left-[51.5%] w-[19.5%]" />
-        </div>
+        ) : (
+          <div
+            className={cn(
+              'absolute inset-x-0 top-0 overflow-hidden rounded-b-[2rem] bg-primary-deep',
+              MOBILE_PHOTO_HEIGHT,
+            )}
+          >
+            <div className={MOBILE_BOX}>
+              <ResponsiveImage
+                group="hero"
+                name="hero"
+                alt=""
+                sizes="(min-width: 640px) 120vw, 230vw"
+                priority
+                className="block size-full"
+              />
+            </div>
+            {/* Softens the busy lower part of the photo where the heading sits. */}
+            <div className="absolute inset-x-0 bottom-0 h-[58%] [mask-image:linear-gradient(to_top,#000_55%,transparent)] backdrop-blur-[6px]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#190a4f]/90 via-[#190a4f]/35 via-45% to-transparent to-70%" />
+          </div>
+        )}
       </div>
-      <span className="sr-only hidden lg:inline">{PHOTO_ALT}</span>
+      <span className="sr-only">{PHOTO_ALT}</span>
 
       {/* Head and hair cut out of the same photo, layered over the navigation bar.
           Pixel-aligned with the photograph underneath (same box, same mask). */}
       <div
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute inset-0 z-[45] hidden overflow-hidden transition-opacity duration-300 lg:block',
+          'pointer-events-none absolute inset-0 z-[45] overflow-hidden transition-opacity duration-300',
           scrolled && 'opacity-0',
         )}
       >
-        <div className={PHOTO_BOX}>
-          {wide && (
-            <ResponsiveImage
-              group="hero"
-              name="hero-head"
-              alt=""
-              sizes="59vw"
-              priority
-              className="block w-full hero-photo-mask"
-              imgClassName="h-auto"
-            />
-          )}
+        <div className={wide ? PHOTO_BOX : MOBILE_BOX}>
+          <ResponsiveImage
+            group="hero"
+            name="hero-head"
+            alt=""
+            sizes={wide ? '59vw' : '(min-width: 640px) 120vw, 230vw'}
+            priority
+            className={cn('block w-full', wide && 'hero-photo-mask')}
+            imgClassName="h-auto"
+          />
         </div>
       </div>
 
-      <Container className="relative pt-4 pb-8 sm:pt-8 lg:pt-2 lg:pb-[4rem]">
-        {/* Phones and tablets: the photograph opens the page, above the heading. */}
-        <div className="relative mb-7 animate-fade-in-up lg:hidden">
-          <div className="aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-lavender shadow-lift ring-1 ring-white sm:aspect-[16/9]">
-            {!wide && (
-              <ResponsiveImage
-                group="hero"
-                name="hero"
-                alt={PHOTO_ALT}
-                sizes="(min-width: 640px) 90vw, 100vw"
-                priority
-                className="block size-full"
-                imgClassName="object-[30%_35%]"
-              />
-            )}
-          </div>
-          <FlightComposition className="absolute -bottom-8 -left-1 w-20 sm:w-24" />
-        </div>
-        <div className="flex max-w-[36rem] animate-fade-in-up flex-col items-start">
-          <span className="inline-flex items-center gap-2 rounded-full bg-lavender px-3.5 py-1.5 text-[0.8125rem] font-semibold text-primary">
+      <Container className="relative pb-8 lg:pt-2 lg:pb-[4rem]">
+        {/* On phones and tablets the heading sits on the lower part of the photo. */}
+        <div
+          className={cn(
+            'flex max-w-[36rem] animate-fade-in-up flex-col items-start justify-end pb-7',
+            'min-h-[calc(116vw-var(--header-space))] sm:min-h-[calc(62vw-var(--header-space))] lg:min-h-0 lg:justify-start lg:pb-0',
+          )}
+        >
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/30 backdrop-blur-md lg:bg-lavender lg:px-3.5 lg:py-1.5 lg:text-[0.8125rem] lg:text-primary lg:ring-0">
             <GraduationCap className="size-4" aria-hidden="true" />
             Find your ideal university
           </span>
 
-          <h1 className="mt-4 text-[2.85rem] leading-[0.95] font-extrabold tracking-[-0.045em] text-ink sm:text-[3.75rem] xl:text-[4.5rem]">
+          <h1 className="mt-3 text-[2.6rem] leading-[0.95] font-extrabold tracking-[-0.045em] text-white [text-shadow:0_2px_24px_rgb(20_8_70/0.35)] sm:text-[3.5rem] lg:mt-4 lg:text-[3.75rem] lg:text-ink lg:[text-shadow:none] xl:text-[4.5rem]">
             Find where <br />
-            you <span className="text-brand-gradient pr-1">belong.</span>
+            you <span className="pr-1 text-[#d8ccff] lg:text-brand-gradient">belong.</span>
           </h1>
 
-          <p className="mt-4 max-w-[29rem] text-[1.0625rem] leading-snug text-ink sm:text-[1.25rem]">
+          <p className="mt-3 max-w-[29rem] text-base leading-snug text-white/90 sm:text-lg lg:mt-4 lg:text-[1.25rem] lg:text-ink">
             Discover the best universities, compare options, and plan your academic journey,
             worldwide.
           </p>
         </div>
 
-        <HeroSearch className="relative z-10 mt-6 w-full animate-fade-in-up [animation-delay:120ms] lg:mt-5 lg:max-w-[49.5rem]" />
+        <HeroSearch className="relative z-10 mt-5 w-full animate-fade-in-up [animation-delay:120ms] lg:mt-5 lg:max-w-[49.5rem]" />
       </Container>
     </section>
   )

@@ -91,7 +91,7 @@ function mapUniversitySummary(r: Row): UniversitySummary {
     slug: String(r.slug),
     name: String(r.name),
     shortName: str(r.short_name),
-    institutionType: r.institution_type as InstitutionType,
+    institutionType: r.institution_type as InstitutionType | null,
     logoUrl: str(r.logo_url),
     coverImageUrl: str(r.cover_image_url),
     country: {
@@ -373,7 +373,7 @@ export async function getUniversity(slug: string): Promise<UniversityDetail | nu
     slug: String(r.slug),
     name: String(r.name),
     shortName: str(r.short_name),
-    institutionType: r.institution_type as InstitutionType,
+    institutionType: r.institution_type as InstitutionType | null,
     websiteUrl: str(r.website_url),
     logoUrl: str(r.logo_url),
     coverImageUrl: str(r.cover_image_url),
@@ -462,7 +462,7 @@ export async function getProgramme(slug: string): Promise<ProgrammeDetail | null
       slug: String(uni.slug),
       name: String(uni.name),
       websiteUrl: str(uni.website_url),
-      institutionType: uni.institution_type as InstitutionType,
+      institutionType: uni.institution_type as InstitutionType | null,
       country: {
         slug: String(uniCountry?.slug),
         name: String(uniCountry?.name),

@@ -56,7 +56,7 @@ export interface UniversitySummary {
   slug: string
   name: string
   shortName: string | null
-  institutionType: InstitutionType
+  institutionType: InstitutionType | null
   logoUrl: string | null
   coverImageUrl: string | null
   country: CountryRef
@@ -152,7 +152,7 @@ export interface UniversityDetail {
   slug: string
   name: string
   shortName: string | null
-  institutionType: InstitutionType
+  institutionType: InstitutionType | null
   websiteUrl: string | null
   logoUrl: string | null
   coverImageUrl: string | null
@@ -238,7 +238,7 @@ export interface ProgrammeDetail {
     slug: string
     name: string
     websiteUrl: string | null
-    institutionType: InstitutionType
+    institutionType: InstitutionType | null
     country: CountryRef
     cityName: string | null
   }

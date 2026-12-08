@@ -1,11 +1,10 @@
-import { ArrowRight, HandCoins, MapPin } from 'lucide-react'
+import { HandCoins } from 'lucide-react'
 import { Link } from 'react-router'
 import { CompareButton } from '@/components/comparison/CompareButton'
 import { SaveButton } from '@/components/data/SaveButton'
-import { VerificationBadge } from '@/components/data/VerificationBadge'
+import { FreshnessNote } from '@/components/data/VerificationBadge'
 import { Flag } from '@/components/media/Flag'
-import { Badge } from '@/components/ui/badge'
-import { DEGREE_LEVELS, INSTITUTION_TYPE_LABEL, LAUNCH_COUNTRY_BY_SLUG } from '@/constants/catalog'
+import { DEGREE_LEVELS, institutionTypeLabel } from '@/constants/catalog'
 import { cn } from '@/lib/utils'
 import { paths } from '@/routes/paths'
 import type { UniversitySummary } from '@/types/catalog'
@@ -84,22 +83,6 @@ export function UniversityMark({
   )
 }
 
-/** A strip in the colours of the university's country, where there is no photo. */
-function CountryBand({ slug }: { slug: string }) {
-  const [a = '#5426D9', b = '#7046F5', c] = LAUNCH_COUNTRY_BY_SLUG.get(slug)?.colors ?? []
-  return (
-    <div
-      aria-hidden="true"
-      className="relative h-16 overflow-hidden bg-lavender-soft sm:h-20"
-      style={{
-        backgroundImage: `radial-gradient(80% 140% at 0% 0%, ${a}33 0%, transparent 60%), radial-gradient(70% 140% at 100% 100%, ${b}3d 0%, transparent 60%)${c ? `, radial-gradient(50% 120% at 100% 0%, ${c}2e 0%, transparent 70%)` : ''}`,
-      }}
-    >
-      <div className="absolute inset-0 bg-dot-grid opacity-60" />
-    </div>
-  )
-}
-
 export function UniversityCard({
   university,
   className,
@@ -109,101 +92,85 @@ export function UniversityCard({
 }) {
   const u = university
   const levels = DEGREE_LEVELS.filter((l) => u.degreeLevels.includes(l.code))
+    .map((l) => l.name)
+    .join(', ')
 
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white shadow-soft transition-[transform,box-shadow,border-color] duration-300 focus-within:border-primary/30 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift motion-reduce:hover:translate-y-0',
+        'group relative flex h-full flex-col gap-2.5 rounded-2xl border border-line bg-white p-3.5 shadow-soft transition-[box-shadow,border-color] duration-200 focus-within:border-primary/30 hover:border-primary/25 hover:shadow-lift',
         className,
       )}
     >
-      {u.coverImageUrl ? (
-        <UniversityCover
-          name={u.name}
-          coverImageUrl={u.coverImageUrl}
-          logoUrl={null}
-          className="h-16 sm:h-20"
-        />
-      ) : (
-        <CountryBand slug={u.country.slug} />
-      )}
-      <div className="absolute top-3 right-3 z-10 flex gap-1.5">
-        <CompareButton kind="universities" slug={u.slug} name={u.name} className="size-9" />
-        <SaveButton kind="universities" id={u.id} itemName={u.name} className="size-9" />
-      </div>
-
-      <div className="flex flex-1 flex-col gap-3 px-4 pb-4 sm:px-5 sm:pb-5">
-        {/* The mark sits on the edge of the band, like a crest. */}
-        <UniversityMark
-          name={u.name}
-          logoUrl={u.logoUrl}
-          className="relative -mt-6 size-12 shadow-soft ring-4 ring-white"
-        />
-        <div className="min-w-0">
-          <h3 className="text-base leading-snug font-semibold tracking-tight text-ink sm:text-[1.0625rem]">
+      <div className="flex items-start gap-2.5">
+        <UniversityMark name={u.name} logoUrl={u.logoUrl} className="size-10 rounded-lg p-1" />
+        <div className="min-w-0 flex-1">
+          <h3 className="text-sm leading-snug font-semibold text-ink">
             <Link
               to={paths.university(u.slug)}
-              className="line-clamp-2 rounded-sm outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-[1.25rem] focus-visible:after:outline-2 focus-visible:after:outline-primary"
+              className="line-clamp-2 outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:outline-primary"
             >
               {u.name}
             </Link>
           </h3>
-          <p className="mt-1 flex min-w-0 items-center gap-1.5 text-sm text-ink-secondary">
-            <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+          <p className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-ink-secondary">
+            <Flag iso2={u.country.iso2} className="h-2.5 shrink-0" />
             <span className="truncate">
               {[u.cityName, u.country.name].filter(Boolean).join(', ')}
             </span>
-            <Flag iso2={u.country.iso2} className="h-3 shrink-0" />
           </p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant="neutral">{INSTITUTION_TYPE_LABEL[u.institutionType]}</Badge>
-          {levels.map((l) => (
-            <Badge key={l.code} variant="soft">
-              {l.name}
-            </Badge>
-          ))}
-          {u.hasScholarships && (
-            <Badge variant="brand">
-              <HandCoins aria-hidden="true" />
-              Scholarships
-            </Badge>
-          )}
-          <VerificationBadge verification={u.verification} />
+        <div className="relative z-10 -mt-1 -mr-1 flex shrink-0">
+          <CompareButton kind="universities" slug={u.slug} name={u.name} className="size-8" />
+          <SaveButton kind="universities" id={u.id} itemName={u.name} className="size-8" />
         </div>
+      </div>
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-3">
-          <dl className="grid min-w-0 grid-cols-2 gap-x-4 text-sm">
-            <div className="min-w-0">
-              <dt className="text-xs text-ink-secondary">Programmes</dt>
-              <dd className="mt-0.5 truncate font-semibold text-ink">
-                {u.programmeCount > 0 ? u.programmeCount : 'None yet'}
-              </dd>
-            </div>
-            <div className="min-w-0">
-              <dt className="truncate text-xs text-ink-secondary">Tuition from</dt>
-              <dd className="mt-0.5 truncate font-semibold text-ink">
-                {u.minAnnualTuitionEur === null ? (
-                  <span className="font-normal text-ink-secondary">Not listed</span>
-                ) : u.minAnnualTuitionEur === 0 ? (
-                  'No fee'
-                ) : (
-                  <>
-                    {formatMoney(u.minAnnualTuitionEur, 'EUR')}
-                    <span className="font-normal text-ink-secondary"> / yr</span>
-                  </>
-                )}
-              </dd>
-            </div>
-          </dl>
-          <span
-            aria-hidden="true"
-            className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-glow transition-transform group-hover:translate-x-0.5"
-          >
-            <ArrowRight className="size-4" />
+      <p className="flex min-w-0 items-center gap-1.5 text-xs text-ink-secondary">
+        <span className="truncate">
+          {[u.institutionType && institutionTypeLabel(u.institutionType), levels]
+            .filter(Boolean)
+            .join(' · ')}
+        </span>
+        {u.hasScholarships && (
+          <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-primary">
+            <HandCoins className="size-3.5" aria-hidden="true" />
+            Scholarships
           </span>
-        </div>
+        )}
+      </p>
+
+      <div className="mt-auto flex items-center gap-3 border-t border-line pt-2 text-xs">
+        <p className="flex min-w-0 flex-1 items-center gap-x-2.5 text-ink-secondary">
+          <span className="shrink-0">
+            {u.programmeCount > 0 ? (
+              <>
+                <span className="font-semibold text-ink">{u.programmeCount}</span>{' '}
+                {u.programmeCount === 1 ? 'programme' : 'programmes'}
+              </>
+            ) : (
+              'No programmes yet'
+            )}
+          </span>
+          <span className="min-w-0 truncate">
+            {u.minAnnualTuitionEur === null ? (
+              <>
+                Tuition <span>Not listed</span>
+              </>
+            ) : u.minAnnualTuitionEur === 0 ? (
+              'No tuition fee'
+            ) : (
+              <>
+                from{' '}
+                <span className="font-semibold text-ink">
+                  {formatMoney(u.minAnnualTuitionEur, 'EUR')}
+                </span>{' '}
+                / yr
+              </>
+            )}
+          </span>
+        </p>
+        <FreshnessNote verification={u.verification} />
       </div>
     </article>
   )

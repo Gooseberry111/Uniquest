@@ -37,7 +37,7 @@ import { ScholarshipCard } from '@/components/scholarships/ScholarshipCard'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/feedback'
 import { UniversityCover } from '@/components/universities/UniversityCard'
-import { INSTITUTION_TYPE_LABEL } from '@/constants/catalog'
+import { institutionTypeLabel } from '@/constants/catalog'
 import { parseProgrammeFilters, parseScholarshipFilters } from '@/features/discovery/filters'
 import {
   useCountry,
@@ -85,7 +85,7 @@ function Programmes({ university }: { university: UniversityDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((p) => (
             <li key={p.id}>
               <ProgrammeCard programme={p} />
@@ -142,7 +142,7 @@ function Scholarships({ university }: { university: UniversityDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />
@@ -219,9 +219,11 @@ export default function UniversityPage() {
             )}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="soft" size="md">
-                  {INSTITUTION_TYPE_LABEL[u.institutionType]} institution
-                </Badge>
+                {u.institutionType && (
+                  <Badge variant="soft" size="md">
+                    {institutionTypeLabel(u.institutionType)} institution
+                  </Badge>
+                )}
                 <VerificationBadge verification={u.verification} />
               </div>
               <h1 className="mt-3 text-[2rem] leading-[1.08] font-extrabold tracking-[-0.03em] text-ink sm:text-[2.75rem]">
@@ -276,7 +278,7 @@ export default function UniversityPage() {
           <FactGrid
             className="mb-6"
             facts={[
-              { label: 'Type', value: INSTITUTION_TYPE_LABEL[u.institutionType] },
+              { label: 'Type', value: institutionTypeLabel(u.institutionType) },
               { label: 'Location', value: location },
               { label: 'Founded', value: u.foundedYear ?? 'Not on record' },
               {

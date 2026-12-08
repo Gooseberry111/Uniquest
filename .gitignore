@@ -36,3 +36,7 @@ test-results
 # Supabase local state
 supabase/.branches
 supabase/.temp
+
+# Register downloads (large, refetched on demand)
+research/registers/.cache/
+__pycache__/

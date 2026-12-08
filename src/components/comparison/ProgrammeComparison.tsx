@@ -6,7 +6,7 @@ import { EligibilityBadge } from '@/components/matching/EligibilityBadge'
 import { Flag } from '@/components/media/Flag'
 import { DeadlineText } from '@/components/programmes/ProgrammeCard'
 import {
-  INSTITUTION_TYPE_LABEL,
+  institutionTypeLabel,
   LANGUAGE_TEST_LABEL,
   STUDENT_CATEGORY_LABEL,
 } from '@/constants/catalog'
@@ -112,7 +112,7 @@ export function ProgrammeComparison({
         },
         {
           label: 'University type',
-          cells: items.map((p) => INSTITUTION_TYPE_LABEL[p.university.institutionType]),
+          cells: items.map((p) => institutionTypeLabel(p.university.institutionType)),
         },
       ],
     },

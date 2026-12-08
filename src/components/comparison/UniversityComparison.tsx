@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { RateNotes } from '@/components/calculator/CostResults'
 import { VerificationBadge } from '@/components/data/VerificationBadge'
 import { Flag } from '@/components/media/Flag'
-import { DEGREE_LEVELS, INSTITUTION_TYPE_LABEL } from '@/constants/catalog'
+import { DEGREE_LEVELS, institutionTypeLabel } from '@/constants/catalog'
 import { lowest, monthlyLiving } from '@/features/comparison/rows'
 import type { UniversityFacts } from '@/features/facts/types'
 import { convert, NO_RATES, rateBetween, type Rates } from '@/features/finances/currency'
@@ -35,7 +35,7 @@ export function UniversityComparison({
     {
       title: 'University',
       rows: [
-        { label: 'Type', cells: items.map((u) => INSTITUTION_TYPE_LABEL[u.institutionType]) },
+        { label: 'Type', cells: items.map((u) => institutionTypeLabel(u.institutionType)) },
         { label: 'Founded', cells: items.map((u) => u.foundedYear && String(u.foundedYear)) },
         {
           label: 'International students',

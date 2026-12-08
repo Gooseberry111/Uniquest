@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, Menu } from 'lucide-react'
+import { ArrowRight, Calculator, ChevronDown, ChevronRight, Menu, Scale } from 'lucide-react'
 import { DropdownMenu } from 'radix-ui'
 import { useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
@@ -69,23 +69,155 @@ function ExploreMenu() {
   )
 }
 
+/** The planning tools, shown under Explore in the phone menu. */
+const PLAN_NAV = [
+  {
+    label: 'Compare',
+    to: paths.compare,
+    icon: Scale,
+  },
+  {
+    label: 'Cost calculator',
+    to: paths.costCalculator,
+    icon: Calculator,
+  },
+] as const
+
+function MobileMenuLink({
+  item: { label, to, icon: Icon },
+}: {
+  item: { label: string; to: string; icon: typeof Scale }
+}) {
+  return (
+    <li>
+      <SheetClose asChild>
+        <NavLink
+          to={to}
+          className={({ isActive }) =>
+            cn(
+              'group flex items-center gap-3 rounded-xl px-2 py-1.5 transition-colors',
+              isActive ? 'bg-lavender-soft' : 'hover:bg-lavender-soft/70',
+            )
+          }
+        >
+          {({ isActive }) => (
+            <>
+              <span
+                className={cn(
+                  'inline-flex size-9 shrink-0 items-center justify-center rounded-xl transition-colors',
+                  isActive ? 'bg-primary text-white' : 'bg-lavender-soft text-primary',
+                )}
+              >
+                <Icon className="size-4" aria-hidden="true" />
+              </span>
+              <span
+                className={cn(
+                  'min-w-0 flex-1 truncate text-[0.9375rem] font-semibold',
+                  isActive ? 'text-primary' : 'text-ink',
+                )}
+              >
+                {label}
+              </span>
+              <ChevronRight
+                className="size-4 shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </>
+          )}
+        </NavLink>
+      </SheetClose>
+    </li>
+  )
+}
+
+function MobileMenu({ signedIn }: { signedIn: boolean }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Open menu" className="-ml-1.5 lg:hidden">
+          <Menu aria-hidden="true" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" title="Menu" hideTitle header={<Logo size={28} />}>
+        <nav aria-label="Mobile" className="flex flex-col gap-5 pt-2">
+          <div>
+            <p className="px-2.5 pb-1.5 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink-secondary uppercase">
+              Explore
+            </p>
+            <ul className="flex flex-col gap-1">
+              {EXPLORE_NAV.map((item) => (
+                <MobileMenuLink key={item.to} item={item} />
+              ))}
+            </ul>
+          </div>
+          <div className="border-t border-line pt-4">
+            <p className="px-2.5 pb-1.5 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink-secondary uppercase">
+              Plan
+            </p>
+            <ul className="flex flex-col gap-1">
+              {PLAN_NAV.map((item) => (
+                <MobileMenuLink key={item.to} item={item} />
+              ))}
+            </ul>
+          </div>
+        </nav>
+        <div className="mt-6 grid grid-cols-2 gap-2 border-t border-line pt-5">
+          {signedIn ? (
+            <SheetClose asChild>
+              <Button asChild className="col-span-2">
+                <Link to={paths.dashboard}>
+                  Your dashboard
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </SheetClose>
+          ) : (
+            <>
+              <SheetClose asChild>
+                <Button asChild variant="outline">
+                  <Link to={paths.login}>Log in</Link>
+                </Button>
+              </SheetClose>
+              <SheetClose asChild>
+                <Button asChild>
+                  <Link to={paths.register}>Get Started</Link>
+                </Button>
+              </SheetClose>
+            </>
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
 export function SiteHeader() {
-  const [mobileOpen, setMobileOpen] = useState(false)
   const signedIn = useAuth().status === 'signed_in'
   const scrolled = useScrolled()
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+      {/* The gap above the floating bar: blurred once the page scrolls, so the
+          content passing underneath never shows through sharply. */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          'absolute inset-x-0 top-0 h-3 bg-white/30 backdrop-blur-[6px] transition-opacity duration-300 sm:h-4',
+          scrolled ? 'opacity-100' : 'opacity-0',
+        )}
+      />
       <div
         className={cn(
-          'pointer-events-auto mx-auto flex h-16 w-full max-w-[1432px] items-center gap-4 rounded-2xl border px-3 pl-4 transition-[background-color,box-shadow,border-color] duration-300 sm:h-[4.25rem] sm:px-4 sm:pl-6 lg:gap-8',
+          'pointer-events-auto relative mx-auto flex h-14 w-full max-w-[1432px] items-center gap-2 rounded-2xl border px-2.5 transition-[background-color,box-shadow,border-color] duration-300 sm:h-16 sm:px-4 sm:pl-5 lg:gap-8',
           scrolled
             ? 'border-line/80 bg-white/85 shadow-lift backdrop-blur-xl'
             : 'border-white/70 bg-white/80 shadow-soft backdrop-blur-lg',
         )}
       >
+        <MobileMenu signedIn={signedIn} />
         <Link to={paths.home} className="shrink-0 rounded-xl" aria-label="Uniquest home">
-          <Logo size={34} />
+          <Logo size={30} />
         </Link>
 
         {/* Desktop navigation */}
@@ -137,89 +269,10 @@ export function SiteHeader() {
           )}
         </div>
 
-        {/* Mobile navigation */}
+        {/* Phones: language and account on the right, the menu on the left. */}
         <div className="ml-auto flex items-center gap-1 lg:hidden">
           <LanguageMenu compact />
           {signedIn && <AccountMenu />}
-          <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Open menu">
-                <Menu aria-hidden="true" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent title="Menu" hideTitle header={<Logo size={30} />}>
-              <nav aria-label="Mobile" className="mt-3">
-                <p className="px-1 pb-2 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink-secondary uppercase">
-                  Explore
-                </p>
-                <ul className="flex flex-col gap-1">
-                  {EXPLORE_NAV.map(({ label, to, icon: Icon }) => (
-                    <li key={to}>
-                      <SheetClose asChild>
-                        <NavLink
-                          to={to}
-                          className={({ isActive }) =>
-                            cn(
-                              'flex h-12 items-center gap-3 rounded-xl px-3 text-base font-medium transition-colors',
-                              isActive
-                                ? 'bg-lavender-soft text-primary'
-                                : 'text-ink hover:bg-lavender-soft',
-                            )
-                          }
-                        >
-                          <span className="inline-flex size-8 items-center justify-center rounded-lg bg-lavender text-primary">
-                            <Icon className="size-4" aria-hidden="true" />
-                          </span>
-                          {label}
-                        </NavLink>
-                      </SheetClose>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 px-1 pb-2 text-[0.6875rem] font-semibold tracking-[0.08em] text-ink-secondary uppercase">
-                  Plan
-                </p>
-                <ul className="flex flex-col gap-1">
-                  {PRIMARY_NAV.filter((i) => i.to !== paths.scholarships).map((item) => (
-                    <li key={item.to}>
-                      <SheetClose asChild>
-                        <NavLink
-                          to={item.to}
-                          className={({ isActive }) =>
-                            cn(
-                              'flex h-12 items-center rounded-xl px-3 text-base font-medium transition-colors',
-                              isActive
-                                ? 'bg-lavender-soft text-primary'
-                                : 'text-ink hover:bg-lavender-soft',
-                            )
-                          }
-                        >
-                          {item.label}
-                        </NavLink>
-                      </SheetClose>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              {!signedIn && (
-                <div className="mt-6 flex flex-col gap-3 border-t border-line pt-6">
-                  <SheetClose asChild>
-                    <Button asChild size="lg">
-                      <Link to={paths.register}>
-                        Get Started
-                        <ArrowRight aria-hidden="true" />
-                      </Link>
-                    </Button>
-                  </SheetClose>
-                  <SheetClose asChild>
-                    <Button asChild variant="outline" size="lg">
-                      <Link to={paths.login}>Log in</Link>
-                    </Button>
-                  </SheetClose>
-                </div>
-              )}
-            </SheetContent>
-          </Sheet>
         </div>
       </div>
     </header>

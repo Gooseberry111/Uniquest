@@ -324,6 +324,11 @@ export const INSTITUTION_TYPE_LABEL: Record<InstitutionType, string> = {
   private: 'Private',
 }
 
+/** Public or private, or a plain note when the official register does not say. */
+export function institutionTypeLabel(type: InstitutionType | null): string {
+  return type ? INSTITUTION_TYPE_LABEL[type] : 'Type not on record'
+}
+
 export const STUDENT_CATEGORY_LABEL: Record<StudentCategory, string> = {
   international: 'International',
   eu_eea: 'EU / EEA',

@@ -67,6 +67,7 @@
   --animate-fade-in-up: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.2s ease-out both;
   --animate-slide-in-right: slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-slide-in-left: slide-in-left 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-slide-in-bottom: slide-in-bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-progress: progress 1.1s ease-in-out infinite;
   --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -95,6 +96,14 @@
   @keyframes slide-in-right {
     from {
       transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
     }
     to {
       transform: translateX(0);
@@ -202,11 +211,23 @@
 @layer base {
   :root {
     /* Space reserved under the floating header. */
-    --header-space: 5.25rem;
+    --header-space: 4.75rem;
   }
   @media (width >= 40rem) {
     :root {
-      --header-space: 6rem;
+      --header-space: 5.5rem;
+    }
+  }
+
+  /* The whole site is drawn a step smaller than the browser default, so
+     pages feel calm and dense rather than oversized. Everything is in rem,
+     so this one value scales type, spacing and cards together. */
+  html {
+    font-size: 93.75%;
+  }
+  @media (width >= 64rem) {
+    html {
+      font-size: 87.5%;
     }
   }
 

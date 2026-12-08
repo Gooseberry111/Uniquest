@@ -35,7 +35,7 @@ export interface UniversityFacts {
   id: string
   slug: string
   name: string
-  institutionType: InstitutionType
+  institutionType: InstitutionType | null
   websiteUrl: string | null
   logoUrl: string | null
   coverImageUrl: string | null

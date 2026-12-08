@@ -73,7 +73,7 @@ export interface Candidate {
   teachingLanguages: string[]
   subjectId: string | null
   subjectName: string | null
-  university: { slug: string; name: string; institutionType: InstitutionType }
+  university: { slug: string; name: string; institutionType: InstitutionType | null }
   cityName: string | null
   country: CountryRef & { id: string; region: string }
   tuition: CandidateFee[]

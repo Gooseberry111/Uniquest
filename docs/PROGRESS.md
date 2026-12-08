@@ -17,6 +17,36 @@ complete only when it is implemented **and** verified.
 
 ---
 
+## Universities from official registers (2026-12-08, in progress)
+
+- **Why:** the hand-checked catalogue (92 universities, 59 programmes) was far too small. Countries keep
+  official registers of the institutions they recognise, and those can be loaded in bulk.
+- **Decided with the owner:** register records are published straight away, each with its register
+  entry as the source and the read date as the check date. Hand-checked records keep priority.
+- **Pipeline:** `research/registers/` (see its README). One module per country, `build.py` writes the
+  reviewed JSON and `supabase/data/registers/<country>.sql`.
+- **Migration** `20261210090000_register_imports.sql`: institution type may be empty (shown as "Type not
+  on record"), `register_ref` on universities and programmes, and `import_register_university` and
+  `finish_register_import`, which only the database owner can run.
+- **Loaded so far:** United States 2,649 (College Scorecard), Australia 183 (CRICOS), England 170 (OfS
+  Register).
+- **Next:** the other 28 countries, plus Scotland, Wales and Northern Ireland. Then programmes: the US
+  fields of study, CRICOS courses with their fees, Discover Uni and DUO.
+
+### Going live
+
+1. Run `supabase/migrations/20261210090000_register_imports.sql` in the SQL Editor.
+2. Then each file in `supabase/data/registers/` (us, au, uk), one run per file.
+
+## Look and feel: public site (2026-12-08)
+
+- **Smaller overall.** The root size is 15px on phones and 14px from 1024px up (src/index.css). Everything is in rem, so type, spacing and cards scale together.
+- **Compact cards.** The scholarship, university and programme cards share one layout: a title, a meta line, and a footer line with the verification state. That state comes from the new `FreshnessNote`, so outdated records still say "Verification due". Country and destination cards are shorter, and the grids use tighter gaps.
+- **Header.** The bar is lower (56px, 64px from 640px up). Every menu button, on the public site, the dashboard and the admin area, sits on the left, and its menu slides in from the left. The public menu has one clean row per destination. Once the page scrolls, a lightly blurred strip covers the gap above the floating bar.
+- **Home on phones and tablets.** The photo fills the top of the page, and the head overlaps the nav as it does on desktop. The heading sits on the photo over a soft blur and a dark gradient, so it reads clearly.
+- **Footer.** One block only. The copyright, the privacy link and the "always confirm with the institution" notice moved into the first column.
+- **Languages.** English only for now (`LANGUAGES` in src/constants/site.ts). More languages would need an i18n layer and a translation of every interface string. Catalogue records stay as each institution publishes them.
+
 ## Phase 9: Production readiness (2026-12-08)
 
 ### Delivered

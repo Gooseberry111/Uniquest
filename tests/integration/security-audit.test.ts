@@ -50,6 +50,7 @@ const GUEST_FUNCTIONS = [
   'remind_days_are_valid(smallint[])',
   'student_category_for(text,text)',
   'test_score_is_valid(language_test,numeric)',
+  'url_host(text)',
   'whole_number_between(jsonb,numeric,numeric)',
   // About the caller: a guest gets "no".
   'has_permission(text)',

@@ -108,7 +108,7 @@ function Universities({ country }: { country: CountryDetail }) {
       {isPending ? (
         <Skeleton className="h-48 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((u) => (
             <li key={u.id}>
               <UniversityCard university={u} />
@@ -141,7 +141,7 @@ function Programmes({ country }: { country: CountryDetail }) {
       {isPending ? (
         <Skeleton className="h-48 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((p) => (
             <li key={p.id}>
               <ProgrammeCard programme={p} />
@@ -243,7 +243,7 @@ function Scholarships({ country }: { country: CountryDetail }) {
       {isPending ? (
         <Skeleton className="h-40 rounded-2xl" />
       ) : data?.items.length ? (
-        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((s) => (
             <li key={s.id}>
               <ScholarshipCard scholarship={s} />

@@ -34,11 +34,11 @@ export function PopularDestinations() {
         </div>
       </Container>
       <Container className="max-sm:px-0">
-        <ul className="mt-6 scroll-rail flex gap-4 overflow-x-auto px-4 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5 lg:gap-5">
+        <ul className="mt-6 scroll-rail flex gap-3 overflow-x-auto px-4 pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5 lg:gap-3">
           {FEATURED_DESTINATION_SLUGS.map((slug) => {
             const country = LAUNCH_COUNTRY_BY_SLUG.get(slug)!
             return (
-              <li key={slug} className="w-[72%] shrink-0 sm:w-auto">
+              <li key={slug} className="w-[46%] shrink-0 sm:w-auto">
                 <DestinationCard
                   slug={slug}
                   iso2={country.iso2}

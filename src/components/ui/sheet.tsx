@@ -5,14 +5,15 @@ import { cn } from '@/lib/utils'
 
 /**
  * Accessible slide-over panel (focus-trapped, Esc to close, scroll-locked).
- * `side="right"` for the mobile menu, `side="bottom"` for mobile filter
- * bottom sheets.
+ * `side="left"` for every menu (all menu buttons sit on the left), `side="right"` for
+ * side panels, `side="bottom"` for mobile filter bottom sheets.
  */
 export const Sheet = Dialog.Root
 export const SheetTrigger = Dialog.Trigger
 export const SheetClose = Dialog.Close
 
 const sideClasses = {
+  left: 'inset-y-0 left-0 h-dvh w-[min(20rem,86vw)] rounded-r-[1.75rem] border-r data-[state=open]:animate-slide-in-left',
   right:
     'inset-y-0 right-0 h-dvh w-[min(22rem,88vw)] border-l data-[state=open]:animate-slide-in-right',
   bottom:
