@@ -31,10 +31,20 @@ Downloads are kept in `.cache/` (not committed). Delete a file there to download
 
 ## Registers
 
-| Country                        | Register                                        | Included                                                        | Licence                 |
-| ------------------------------ | ----------------------------------------------- | --------------------------------------------------------------- | ----------------------- |
-| United States (`us`)           | College Scorecard, U.S. Department of Education | Operating institutions that award a bachelor's degree or higher | Public domain           |
-| Australia (`au`)               | CRICOS, Department of Education                 | Providers with a current course at bachelor's level or higher   | CC BY 2.5 AU            |
-| United Kingdom, England (`uk`) | The OfS Register, Office for Students           | Providers with degree awarding powers or the university title   | Open Government Licence |
+| Country                        | Register                                        | Included                                                            | Licence                 |
+| ------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------- | ----------------------- |
+| United States (`us`)           | College Scorecard, U.S. Department of Education | Operating institutions that award a bachelor's degree or higher     | Public domain           |
+| Australia (`au`)               | CRICOS, Department of Education                 | Providers with a current course at bachelor's level or higher       | CC BY 2.5 AU            |
+| United Kingdom, England (`uk`) | The OfS Register, Office for Students           | Providers with degree awarding powers or the university title       | Open Government Licence |
+| France (`fr`)                  | Paysage, Ministère de l'Enseignement supérieur  | The ministry's list of main higher education institutions           | Licence Ouverte 2.0     |
+| Netherlands (`nl`)             | Open onderwijsdata, DUO                         | Government funded universities and universities of applied sciences | CC BY 4.0               |
+| Norway (`no`)                  | DBH, HK-dir                                     | Current universities and university colleges, state and private     | NLOD 2.0                |
+| Poland (`pl`)                  | POL-on (RAD-on), Ministry of Science            | Operating public, non-public and church universities                | Open data, free reuse   |
+| Spain (`es`)                   | RUCT, Ministry of Science and Universities      | Every university in the register, public and private                | Public register         |
+| Finland (`fi`)                 | Opintopolku, Opetushallitus                     | Universities and universities of applied sciences                   | CC BY 4.0               |
+
+A register entry that is the same institution as a record collected by hand, under another name
+and web address, goes in its module's `SAME_AS` (entry: the hand record's web address). The import
+then recognises the hand record and leaves it alone.
 
 Countries not listed yet still show only the universities collected by hand.

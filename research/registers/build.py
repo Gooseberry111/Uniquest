@@ -49,9 +49,24 @@ def check(records):
         assert r['founded'] is None or 800 <= r['founded'] <= 2100, r
 
 
+def same_as(m, records):
+    """Register entries that are a record collected by hand, under another name and web address.
+
+    A module's SAME_AS maps a register entry to the web address of the hand record. That
+    address is used for the entry, so the import recognises the hand record and leaves it alone.
+    """
+    known = getattr(m, 'SAME_AS', {})
+    refs = {r['ref'] for r in records}
+    assert set(known) <= refs, f'SAME_AS entries not in the register: {set(known) - refs}'
+    for r in records:
+        if r['ref'] in known:
+            r['website'] = known[r['ref']]
+    return records
+
+
 def main(code, checked):
     m = importlib.import_module(code)
-    records = with_slugs(m.fetch())
+    records = with_slugs(same_as(m, m.fetch()))
     check(records)
 
     data_dir = os.path.join(HERE, 'data')

@@ -30,13 +30,21 @@ complete only when it is implemented **and** verified.
   `finish_register_import`, which only the database owner can run.
 - **Loaded so far:** United States 2,649 (College Scorecard), Australia 183 (CRICOS), England 170 (OfS
   Register).
-- **Next:** the other 28 countries, plus Scotland, Wales and Northern Ireland. Then programmes: the US
+- **Built, to run:** France 245 (MESR, Paysage), Netherlands 54 (DUO), Norway 48 (DBH), Poland 344
+  (POL-on), Spain 99 (RUCT), Finland 37 (Opintopolku).
+- **Same institution, two addresses:** a register entry that is also a hand record, under another name
+  and web address, is listed in its module's `SAME_AS`, so the import leaves the hand record alone and
+  adds no copy. Checked against the live hand records of each country before building.
+- **Not reachable yet:** Italy (the MUR USTAT portal refuses connections), Germany (Hochschulkompass is
+  down for maintenance). Sweden, Denmark and Portugal publish no open list yet found.
+- **Next:** the remaining countries, plus Scotland, Wales and Northern Ireland. Then programmes: the US
   fields of study, CRICOS courses with their fees, Discover Uni and DUO.
 
 ### Going live
 
-1. Run `supabase/migrations/20261210090000_register_imports.sql` in the SQL Editor.
-2. Then each file in `supabase/data/registers/` (us, au, uk), one run per file.
+1. Run `supabase/migrations/20261210090000_register_imports.sql` in the SQL Editor (done).
+2. Then each file in `supabase/data/registers/`, one run per file (us, au, uk done; fr, nl, no, pl, es,
+   fi to run).
 
 ## Look and feel: public site (2026-12-08)
 
