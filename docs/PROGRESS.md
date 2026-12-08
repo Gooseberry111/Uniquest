@@ -3,17 +3,160 @@
 This is the record of completed phases, remaining work and known issues. A phase is marked
 complete only when it is implemented **and** verified.
 
-| Phase | Name                              | Status                                                          |
-| ----- | --------------------------------- | --------------------------------------------------------------- |
-| 1     | Project foundation                | ✅ Complete                                                     |
-| 2     | Public website                    | ✅ Complete                                                     |
-| 3     | Database & data management        | ✅ Complete                                                     |
-| 4     | Authentication & student profiles | ✅ Complete                                                     |
-| 5     | Intelligent matching              | ✅ Complete (the assistant is optional and needs an OpenAI key) |
-| 6     | Financial tools & comparison      | ✅ Complete                                                     |
-| 7     | Student workspace                 | ✅ Complete                                                     |
-| 8     | Production administration         | ⏳ Not started                                                  |
-| 9     | Production readiness              | ⏳ Not started                                                  |
+| Phase | Name                              | Status                                                           |
+| ----- | --------------------------------- | ---------------------------------------------------------------- |
+| 1     | Project foundation                | ✅ Complete                                                      |
+| 2     | Public website                    | ✅ Complete                                                      |
+| 3     | Database & data management        | ✅ Complete                                                      |
+| 4     | Authentication & student profiles | ✅ Complete                                                      |
+| 5     | Intelligent matching              | ✅ Complete (the assistant is optional and needs an OpenAI key)  |
+| 6     | Financial tools & comparison      | ✅ Complete                                                      |
+| 7     | Student workspace                 | ✅ Complete                                                      |
+| 8     | Production administration         | ✅ Complete (its migration still has to be run live)             |
+| 9     | Production readiness              | ✅ Complete (its migration and the Vercel setup are still to do) |
+
+---
+
+## Phase 9: Production readiness (2026-12-08)
+
+### Delivered
+
+- **Security review**, kept as a test that runs every time (`security-audit.test.ts`, 13 tests). It
+  checks the whole database the migrations build, so a new table or function without protection fails
+  the build:
+  - every table has Row Level Security and every view runs with the reader's rights;
+  - every function that runs with the owner's rights pins its search path, and each is on a reviewed
+    list;
+  - guests can run only 29 listed functions (catalogue search, published facts, checks about
+    themselves, error reports and the emailed unsubscribe link) and can write to nothing;
+  - guests read only the public catalogue tables; every table holding a person's data is tied to that
+    person in each of its read rules;
+  - in practice: a guest's insert, update and delete on every table is refused, a guest sees no row of
+    any private table, a student can't change or delete anything in the catalogue, and a student sees
+    none of another student's rows in any table.
+  - One gap found and closed: the read-only `programme_annual_tuition` view still carried write
+    privileges for the API roles. They could not be used (the view can't be written through), but they
+    are now removed. No other problem was found. `npm audit` reports no known vulnerabilities.
+- **Security headers** (`vercel.json`): a strict Content Security Policy (scripts only from the site,
+  data only to the site and Supabase, no framing), HSTS for two years, Cross-Origin-Opener-Policy and a
+  wider Permissions-Policy. A browser test loads the site under this exact policy and fails if anything
+  is blocked. That test found one: the form library probed `new Function` at start-up. It now runs in
+  its no-eval mode, and lint forbids importing it any other way. `robots.txt` keeps search engines out of
+  accounts and administration.
+- **Error monitoring, without a third party.** Unexpected errors on the live site go to the database,
+  grouped so one fault is one row, with emails, tokens and query strings removed first and no account
+  attached. Capped per visit, per hour and in total. Administrators read them in **Admin, Errors**
+  (`/admin/errors`), mark them fixed, and a fixed fault reopens if it comes back. After a new release,
+  a tab still running the old version loads the new one instead of showing an error.
+- **Accessibility:** every page (17 public, 9 student, 13 administration) passes the automated WCAG 2.2
+  AA checks (axe) on desktop and mobile, as a browser test. Fixed on the way: names of the language
+  menu, the dashboard logo link and the comparison picker now start with their visible text (so voice
+  control works); the home page figures and a scholarship detail list had invalid list structure;
+  wide tables on phones can be scrolled from the keyboard; heading levels on phones and two empty
+  states; two side panels with the same landmark name.
+- **Responsive:** a browser test opens every public page and the main student and administration pages
+  at 320, 375, 414, 768, 1024, 1280 and 1536 pixels wide and fails if any scrolls sideways. Fixed: the
+  section links on the home and countries pages, the sort menu on the search pages, long subject
+  badges on programme cards, and the recent activity list in the admin overview.
+- **Performance:** each visitor now downloads only the hero photographs for their screen (before, every
+  visitor downloaded both the phone and the desktop versions); the browser connects to Supabase while the
+  page is loading; the database client starts loading before the first page is drawn, which brings the
+  first data more than a second sooner on a slow phone. Measurements are in
+  [OPERATIONS.md](OPERATIONS.md#33-speed).
+- **Deployment:** GitHub Actions run every check and the browser tests on every push and pull request
+  (`.github/workflows/ci.yml`). A nightly, encrypted database backup (`backup.yml`) starts once two
+  secrets are added.
+- **Operations guide** ([OPERATIONS.md](OPERATIONS.md)): going live on Vercel, security and what to do
+  if a key leaks, where to look when something breaks, backups and how to restore them, and a short
+  incident table.
+- **Tests:** 28 new unit and database tests (security audit, error reports, the reporter) and 12 new
+  browser tests (`production.spec.ts`). In total 407 unit and integration tests and 78 browser tests (4 more are skipped by design).
+
+### Going live
+
+1. Run `supabase/migrations/20261208090000_production_admin.sql` (Phase 8, not live yet) and then
+   `supabase/migrations/20261209090000_production_readiness.sql` in the Supabase SQL Editor, in that
+   order.
+2. Follow [OPERATIONS.md](OPERATIONS.md), section 1: connect the repository to Vercel, set the three
+   `VITE_` variables, and add the production address to Supabase's URL Configuration.
+3. Add the two backup secrets (OPERATIONS.md, 4.2) and run the backup once by hand.
+4. After the first deploy, open Admin, Errors. It should say there are no open errors.
+
+### Known limits
+
+- **Speed on slow phones:** on an emulated mid-range phone on slow 4G the home page shows its photo
+  after about 3.3 seconds, above Google's 2.5 second target; other pages are 2.3 to 2.8 seconds. Most of
+  the time goes on running about 205 kB of compressed JavaScript before the first page appears. Drawing
+  the first page before the app runs (prerendering) or a smaller first download would fix it, and is the
+  next performance step.
+- **Automated accessibility checks find about half of real problems.** A test with a screen reader
+  (VoiceOver on iPhone, NVDA on Windows) by a person is still worth doing before launch.
+- **Error reports come from browsers only.** Edge Function and database errors are in the Supabase logs,
+  not in Admin, Errors.
+- **Backups need setting up** (two secrets) and keep 30 days. They are not a replacement for the Pro
+  plan's managed backups once there are real students.
+- **Search engines** see an app that draws itself with JavaScript. Google reads it, some others may not.
+  A sitemap of the catalogue would need a build step that reads the live database.
+
+---
+
+## Phase 8: Production administration (2026-12-07)
+
+### Delivered
+
+- **Users** (`/admin/users`, administrators): every account with its name, email, join date, last login and
+  whether the email is confirmed. Search by name or email, filter by access level, 25 a page.
+  - **One access level per person:** Student, Editor, Reviewer or Administrator, chosen from a list and
+    confirmed first. Administrators can't change their own access, and the last administrator can't be
+    removed, so nobody locks the platform out by mistake.
+- **Staff** (`/admin/staff`, administrators): what each editor, reviewer and administrator did in the last
+  7, 30, 90 or 365 days (changes, records added, sent for review, reviewed) and when they were last
+  active.
+  - **Activity log:** every change to records, fees, intakes, living costs, sources, settings and access,
+    newest first, by person and by area, with a link to the record. The stored values themselves are
+    never shown. The daily exchange rate refresh is left out unless chosen.
+- **Data quality** (`/admin/reports`, all staff): 21 live checks, most urgent first. Overdue verification,
+  closed scholarships, programmes with no deadline ahead, likely duplicates (same name in the same
+  country, university and degree, or provider), records without an official source, programmes without
+  fees, intakes, an English requirement or an official page, universities without a website or
+  description, countries without living costs, and drafts untouched for 30 days. Each opens to the
+  records with a link to fix them. Also **coverage by country**, and the whole report as CSV.
+- **Settings** (`/admin/settings`, administrators): match score weights (with a running total), how long a
+  verification stays current, the assistant switch and its limits, and reminder emails (sender, site
+  address, and whether the Resend key and the daily schedule are in place). The database checks every
+  value, whoever saves it, and explains what is wrong. Settings can't be deleted, and who may read them
+  can't be changed from the site.
+- **Living costs** (`/admin/living-costs`, administrators): add, change and delete monthly figures per
+  country or city, each with its official source and the day it was checked. One figure per place,
+  category and year.
+- **CSV import** (`/admin/import`, all staff): universities, programmes or scholarships from a
+  spreadsheet, using the labels of the editing form and names instead of ids. Every row is checked before
+  anything is saved (unknown countries, ambiguous names, bad links, numbers out of range, missing
+  source), duplicates on the site or in the file are left out, and the rest become **drafts** that go
+  through review like any other record. Up to 500 rows a file.
+- **CSV export:** every list (universities, programmes, scholarships) downloads as a file that opens in
+  Excel with accents intact and can be edited and imported again. Cells that a spreadsheet could run as
+  a formula are written as plain text.
+- The admin menu shows each person only what their role can use. The placeholder pages are gone.
+- The home page on phones and tablets now opens with the photograph, above the heading.
+- **Tests:** 17 new database tests (`production-admin.test.ts`), 13 unit tests for CSV
+  (`admin-csv.test.ts`) and 10 new browser tests (`admin-platform.spec.ts`, desktop and mobile).
+  In total 379 unit and integration tests and 68 browser tests (2 more are skipped by design).
+
+### Going live
+
+1. Run `supabase/migrations/20261208090000_production_admin.sql` in the Supabase SQL Editor.
+2. Log in as an administrator and open `/admin/reports`, `/admin/users` and `/admin/settings`.
+
+### Known limits
+
+- Accounts can't be suspended or deleted from the admin area. A person deletes their own account in
+  their settings; otherwise use Supabase Authentication.
+- Imports cover a record's main details. Fees, intakes, requirements, nationalities and campuses are added
+  on each record afterwards.
+- Duplicates are found by name. Two records with different spellings of the same name aren't caught.
+- Whether the Resend key and daily schedule exist is only shown if the project lets the database check;
+  otherwise the page says it can't be checked.
 
 ---
 
@@ -212,7 +355,7 @@ complete only when it is implemented **and** verified.
 ### Known limits
 
 - Where no fee or living cost is on record, the calculator works with the student's own figures.
-- Living costs have no editing screen until Phase 8.
+- Living costs are edited at `/admin/living-costs` (since Phase 8).
 - Rates come through frankfurter.dev, a free public service. If it ever stops, the last rates stay in use
   and the pages warn once they are more than two weeks old.
 - Tuition is assumed to stay the same each year. Yearly increases aren't predicted.
@@ -285,15 +428,14 @@ complete only when it is implemented **and** verified.
 
 - **The assistant hasn't talked to the real OpenAI yet,** because that needs your key. Try a few messages
   after switching it on. The model is `gpt-6-luna`. The optional secret `OPENAI_MODEL` changes it.
-- **Living costs have no editing screen yet,** so total budgets can't be compared until figures are added
-  (Phase 8, or with SQL).
+- **Living costs** are edited at `/admin/living-costs` since Phase 8.
 - Only English is checked. For programmes taught in other languages, the result says the language
   requirement isn't known.
 - Nationality decides which fee applies. Universities may also look at where a student lives.
 - At most 200 programmes are compared at a time, closest subjects and countries first. The page says
   when there are more.
-- Changing the weights needs SQL until the settings screen arrives in Phase 8. The database refuses
-  weights that don't add up to 100.
+- Weights are changed at `/admin/settings` since Phase 8. The database refuses weights that don't add
+  up to 100.
 
 ---
 
@@ -401,8 +543,8 @@ complete only when it is implemented **and** verified.
   the 92 imported universities, because no person submitted them.
 - A verified programme appears publicly only while its university is also verified.
 - Departments exist in the database but have no editing screen yet.
-- User and editor management screens, CSV import and export, duplicate detection, reports and settings
-  screens arrive in Phase 8. Until then, roles are granted with SQL as above.
+- Since Phase 8, access is given at `/admin/users`, and CSV import and export, duplicate detection,
+  reports and settings have their own screens.
 - The API stand-in covers the HTTP features the app uses. It is not the real Supabase API, so do a
   quick pass through the admin area on the live project after applying the migrations.
 
@@ -499,12 +641,12 @@ the verified dataset.
 
 ### Open items carried forward
 
-| Item                                                                           | Owner | Needed by |
-| ------------------------------------------------------------------------------ | ----- | --------- |
-| Destination photos for the 31 countries (`assets-src/destinations/<slug>.jpg`) | You   | Any time  |
-| Connect the repo to Vercel and set the `VITE_*` variables there                | You   | Phase 9   |
-| Legal privacy policy and terms of use (GDPR), before opening to real students  | You   | Launch    |
-| A custom email provider (SMTP) in Supabase, before opening to real students    | You   | Launch    |
+| Item                                                                            | Owner | Needed by |
+| ------------------------------------------------------------------------------- | ----- | --------- |
+| Destination photos for the 31 countries (`assets-src/destinations/<slug>.jpg`)  | You   | Any time  |
+| Connect the repo to Vercel and set the `VITE_*` variables there (OPERATIONS.md) | You   | Launch    |
+| Legal privacy policy and terms of use (GDPR), before opening to real students   | You   | Launch    |
+| A custom email provider (SMTP) in Supabase, before opening to real students     | You   | Launch    |
 
 ### Known issues and decisions
 
@@ -530,8 +672,9 @@ the verified dataset.
   desktop only, because on mobile the photo sits below the search.
 - **Save and Compare buttons** send guests to log in or to the compare page (Phase 6). They are real
   links, not dead buttons. Save is hidden for signed-in students until saving exists (Phase 7).
-- **Bundle:** the initial JS is about 189 kB gzipped (React, the router, TanStack Query, Radix and
-  the app shell). Further splitting is planned for Phase 9.
+- **Bundle:** the initial JS is about 205 kB gzipped (React, the router, TanStack Query, Radix and
+  the app shell). Splitting it further was measured in Phase 9 and didn't pay off; see Phase 9, Known
+  limits.
 - **Muted text colour `#89859F`** stays restricted to placeholders, icons and decorative text,
   because it is below AA contrast for small text.
 - **Windows and Vitest:** `npm test` runs through `scripts/vitest.mjs`, which normalises the drive

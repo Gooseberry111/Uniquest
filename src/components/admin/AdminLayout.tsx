@@ -1,13 +1,16 @@
 import {
   BarChart3,
   BookOpen,
+  Bug,
   Building2,
   FileCheck2,
   HandCoins,
   LayoutDashboard,
   Settings,
+  Upload,
   UserCog,
   Users,
+  Wallet,
 } from 'lucide-react'
 import { Outlet } from 'react-router'
 import { WorkspaceShell } from '@/components/layout/WorkspaceShell'
@@ -20,6 +23,7 @@ const ROLE_LABEL = { admin: 'Admin', reviewer: 'Reviewer', editor: 'Editor' } as
 export function AdminLayout() {
   const { roles } = useAuth()
   const { data: queue } = useVerificationQueue()
+  const admin = hasRole(roles, 'admin')
   const topRole = (['admin', 'reviewer', 'editor'] as const).find((r) => hasRole(roles, r))
 
   return (
@@ -42,15 +46,22 @@ export function AdminLayout() {
               icon: FileCheck2,
               count: hasRole(roles, 'reviewer') ? queue?.length : undefined,
             },
+            ...(admin ? [{ label: 'Living costs', to: paths.adminLivingCosts, icon: Wallet }] : []),
+            { label: 'Import', to: paths.adminImport, icon: Upload },
           ],
         },
         {
           title: 'Platform',
           items: [
-            { label: 'Users', to: paths.adminUsers, icon: Users, later: true },
-            { label: 'Editors', to: paths.adminEditors, icon: UserCog, later: true },
-            { label: 'Reports', to: paths.adminReports, icon: BarChart3, later: true },
-            { label: 'Settings', to: paths.adminSettings, icon: Settings, later: true },
+            { label: 'Data quality', to: paths.adminReports, icon: BarChart3 },
+            ...(admin
+              ? [
+                  { label: 'Users', to: paths.adminUsers, icon: Users },
+                  { label: 'Staff', to: paths.adminStaff, icon: UserCog },
+                  { label: 'Errors', to: paths.adminErrors, icon: Bug },
+                  { label: 'Settings', to: paths.adminSettings, icon: Settings },
+                ]
+              : []),
           ],
         },
       ]}

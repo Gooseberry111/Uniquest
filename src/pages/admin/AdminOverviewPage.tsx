@@ -198,7 +198,7 @@ export default function AdminOverviewPage() {
               <ul className="mt-4 divide-y divide-line">
                 {data.recent.map((r, i) => (
                   <li key={i} className="flex flex-wrap items-center justify-between gap-2 py-3">
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       {r.action === 'DELETE' ? (
                         <p className="truncate text-sm font-semibold text-ink">
                           {r.label ?? 'Deleted record'}
@@ -206,7 +206,7 @@ export default function AdminOverviewPage() {
                       ) : (
                         <Link
                           to={`${ENTITY_PATH[r.table_name]}/${r.record_key}`}
-                          className="truncate text-sm font-semibold text-ink hover:text-primary"
+                          className="block truncate text-sm font-semibold text-ink hover:text-primary"
                         >
                           {r.label ?? 'Untitled'}
                         </Link>

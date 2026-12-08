@@ -31,24 +31,25 @@ export function StatsBand() {
         <div className="flex flex-col gap-6 rounded-[1.5rem] border border-white bg-gradient-to-r from-lavender-soft via-[#efe9ff] to-lavender-soft px-6 py-6 shadow-soft sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-7">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 sm:flex sm:flex-wrap sm:items-center sm:gap-0">
             {stats.map(({ icon: Icon, value, label }, i) => (
+              // A group holds only its term and value, so the icon sits inside the term.
               <div
                 key={label}
-                className="flex items-center gap-3.5 sm:px-8 sm:first:pl-0 sm:[&+&]:border-l sm:[&+&]:border-primary/15"
+                className="relative flex min-h-9 flex-col-reverse justify-center pl-[2.875rem] sm:pl-[3.125rem] sm:[&+&]:ml-16 sm:[&+&]:before:absolute sm:[&+&]:before:inset-y-0 sm:[&+&]:before:-left-8 sm:[&+&]:before:w-px sm:[&+&]:before:bg-primary/15"
               >
-                <Icon
-                  className="size-8 shrink-0 text-primary-deep sm:size-9"
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                />
-                <div className="flex flex-col-reverse">
-                  <dt className="text-[0.8125rem] text-ink-secondary">{label}</dt>
-                  <dd
-                    className="text-xl font-bold tracking-tight text-ink sm:text-2xl"
-                    data-index={i}
-                  >
-                    {formatNumber(value)}
-                  </dd>
-                </div>
+                <dt className="text-[0.8125rem] text-ink-secondary">
+                  <Icon
+                    className="absolute top-1/2 left-0 size-8 -translate-y-1/2 text-primary-deep sm:size-9"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  {label}
+                </dt>
+                <dd
+                  className="text-xl font-bold tracking-tight text-ink sm:text-2xl"
+                  data-index={i}
+                >
+                  {formatNumber(value)}
+                </dd>
               </div>
             ))}
           </dl>

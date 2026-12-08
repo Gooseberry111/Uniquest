@@ -433,6 +433,8 @@ export class FakeSupabase {
 
   private filters(params: URLSearchParams, values: unknown[]): string {
     const condition = (column: string, expression: string): string => {
+      // PostgREST negates any filter with a "not." prefix, as in resolved_at=not.is.null.
+      if (expression.startsWith('not.')) return `not (${condition(column, expression.slice(4))})`
       const dot = expression.indexOf('.')
       const op = expression.slice(0, dot)
       const raw = expression.slice(dot + 1)

@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 import { parseMoney } from '@/features/student/schemas'
 import type { DegreeLevelCode, StudentCategory } from '@/types/catalog'
 import type { FinancialPlan } from '@/services/finances'

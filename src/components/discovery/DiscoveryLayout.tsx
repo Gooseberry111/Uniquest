@@ -193,7 +193,7 @@ export function DiscoveryLayout(props: DiscoveryLayoutProps) {
                 </>
               )}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
               <Sheet
                 open={sheetOpen}
                 onOpenChange={(open) => {
@@ -232,7 +232,7 @@ export function DiscoveryLayout(props: DiscoveryLayoutProps) {
                 </SheetContent>
               </Sheet>
 
-              <div className="relative flex items-center">
+              <div className="relative flex min-w-0 flex-1 items-center sm:flex-none">
                 <label htmlFor={sortId} className="sr-only">
                   Sort by
                 </label>
@@ -250,7 +250,7 @@ export function DiscoveryLayout(props: DiscoveryLayoutProps) {
                       }),
                     )
                   }
-                  className="h-11 cursor-pointer appearance-none rounded-xl border border-line bg-white pr-4 pl-9 text-sm font-medium text-ink hover:border-primary/30 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/12 focus-visible:outline-none"
+                  className="h-11 w-full min-w-0 cursor-pointer appearance-none truncate rounded-xl border border-line bg-white pr-4 pl-9 text-sm font-medium text-ink hover:border-primary/30 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/12 focus-visible:outline-none"
                 >
                   {sortOptions.map((o) => (
                     <option key={o.value} value={o.value}>
@@ -303,6 +303,8 @@ export function DiscoveryLayout(props: DiscoveryLayoutProps) {
             )}
             aria-busy={refreshing || undefined}
           >
+            {/* The filters' heading is hidden on phones; this keeps the outline in order. */}
+            <h2 className="sr-only">Results</h2>
             {children}
           </div>
 

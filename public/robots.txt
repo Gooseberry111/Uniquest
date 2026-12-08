@@ -1,0 +1,9 @@
+# Uniquest: the catalogue is public, accounts and administration are not.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /welcome
+Disallow: /auth/
+Disallow: /reset-password
+Disallow: /unsubscribe

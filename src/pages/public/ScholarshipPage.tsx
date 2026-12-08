@@ -294,10 +294,10 @@ export default function ScholarshipPage() {
                   </dd>
                 )}
               </div>
-              {s.deadlineNotes && (
-                <p className="text-xs leading-relaxed text-ink-secondary">{s.deadlineNotes}</p>
-              )}
             </dl>
+            {s.deadlineNotes && (
+              <p className="mt-3 text-xs leading-relaxed text-ink-secondary">{s.deadlineNotes}</p>
+            )}
             {s.university && (
               <Link
                 to={paths.university(s.university.slug)}

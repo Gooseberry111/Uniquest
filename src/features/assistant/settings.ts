@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 import type { References } from '@/features/matching/criteria'
 import type { MatchCriteria } from '@/features/matching/types'
 import {

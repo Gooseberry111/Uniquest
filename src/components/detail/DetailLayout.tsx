@@ -285,7 +285,13 @@ export function DetailSkeleton() {
 /** Small table wrapper that scrolls horizontally on narrow screens. */
 export function DataTable({ children, caption }: { children: ReactNode; caption: string }) {
   return (
-    <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+    // Focusable, so keyboard users can scroll it on a phone.
+    <div
+      role="region"
+      aria-label={caption}
+      tabIndex={0}
+      className="-mx-5 overflow-x-auto rounded-lg px-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:mx-0 sm:px-0"
+    >
       <table className="w-full min-w-[36rem] border-separate border-spacing-0 text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         {children}

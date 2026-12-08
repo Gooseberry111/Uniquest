@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 import { toCriteria } from './criteria'
 import { DRAFT_KEY } from './draft'
 import type { MatchCriteria } from './types'

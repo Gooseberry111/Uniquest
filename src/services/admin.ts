@@ -527,3 +527,6 @@ export async function createSource(values: {
     sourceType: String(data.source_type),
   }
 }
+
+/** For the other staff services: the same error handling and admin header. */
+export { run as adminRequest }

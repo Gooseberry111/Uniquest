@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 
 /** Same rules as supabase/config.toml: at least 8 characters, mixed case and a digit. */
 export const PASSWORD_RULES = [

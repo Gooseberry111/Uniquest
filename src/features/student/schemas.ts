@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@/lib/zod'
 import { LANGUAGE_TEST_LABEL } from '@/constants/catalog'
 import type { LanguageTest } from '@/types/catalog'
 import { GRADING_SCALES, QUALIFICATIONS, TEST_RANGES, UK_CLASSES } from './grades'

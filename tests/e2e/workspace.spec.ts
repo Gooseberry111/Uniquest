@@ -222,7 +222,7 @@ test('reminders arrive, can be managed, and emails can be stopped', async ({ pag
       values ('${YAW.id}', 'MA History', 'University of Somewhere', current_date + 7, now() - interval '40 days');
     insert into public.deadlines (user_id, kind, title, due_on, created_at)
       values ('${YAW.id}', 'english_test', 'IELTS in Accra', current_date + 20, now() - interval '40 days');
-    update public.platform_settings set value = '{"enabled": true, "from": "x", "site_url": "https://example.org"}'
+    update public.platform_settings set value = '{"enabled": true, "from": "Uniquest <hello@example.org>", "site_url": "https://example.org"}'
       where key = 'notification_emails';`)
   await open(page, YAW, '/dashboard/notifications')
   const list = page

@@ -1,6 +1,7 @@
 import { GraduationCap } from 'lucide-react'
 import { Container } from '@/components/layout/Container'
 import { ResponsiveImage } from '@/components/media/ResponsiveImage'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { useScrolled } from '@/hooks/useScrolled'
 import { cn } from '@/lib/utils'
 import { HeroSearch } from './HeroSearch'
@@ -82,6 +83,8 @@ export function Hero() {
   // The head overlay sits above the floating header only at the top of the
   // page; once the page scrolls it fades out so it never slides over the nav.
   const scrolled = useScrolled(4)
+  // One layout's photos only: a photo hidden with CSS would still be downloaded.
+  const wide = useMediaQuery('(min-width: 64rem)')
 
   return (
     // No stacking context here on purpose: the head overlay below must be
@@ -92,20 +95,22 @@ export function Hero() {
         <div className="absolute -top-24 -left-24 size-96 rounded-full bg-lavender blur-3xl" />
         <div className={`${PHOTO_BOX} hidden lg:block`}>
           <div className="absolute inset-0 hero-photo-mask">
-            <ResponsiveImage
-              group="hero"
-              name="hero"
-              alt=""
-              sizes="59vw"
-              priority
-              className="block size-full"
-            />
+            {wide && (
+              <ResponsiveImage
+                group="hero"
+                name="hero"
+                alt=""
+                sizes="59vw"
+                priority
+                className="block size-full"
+              />
+            )}
           </div>
           <FlightComposition className="absolute top-[32%] left-[-1.2%] w-[22.1%]" />
           <Swirl className="absolute top-[31%] left-[51.5%] w-[19.5%]" />
         </div>
       </div>
-      <span className="sr-only">{PHOTO_ALT}</span>
+      <span className="sr-only hidden lg:inline">{PHOTO_ALT}</span>
 
       {/* Head and hair cut out of the same photo, layered over the navigation bar.
           Pixel-aligned with the photograph underneath (same box, same mask). */}
@@ -117,19 +122,38 @@ export function Hero() {
         )}
       >
         <div className={PHOTO_BOX}>
-          <ResponsiveImage
-            group="hero"
-            name="hero-head"
-            alt=""
-            sizes="59vw"
-            priority
-            className="block w-full hero-photo-mask"
-            imgClassName="h-auto"
-          />
+          {wide && (
+            <ResponsiveImage
+              group="hero"
+              name="hero-head"
+              alt=""
+              sizes="59vw"
+              priority
+              className="block w-full hero-photo-mask"
+              imgClassName="h-auto"
+            />
+          )}
         </div>
       </div>
 
       <Container className="relative pt-4 pb-8 sm:pt-8 lg:pt-2 lg:pb-[4rem]">
+        {/* Phones and tablets: the photograph opens the page, above the heading. */}
+        <div className="relative mb-7 animate-fade-in-up lg:hidden">
+          <div className="aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-lavender shadow-lift ring-1 ring-white sm:aspect-[16/9]">
+            {!wide && (
+              <ResponsiveImage
+                group="hero"
+                name="hero"
+                alt={PHOTO_ALT}
+                sizes="(min-width: 640px) 90vw, 100vw"
+                priority
+                className="block size-full"
+                imgClassName="object-[30%_35%]"
+              />
+            )}
+          </div>
+          <FlightComposition className="absolute -bottom-8 -left-1 w-20 sm:w-24" />
+        </div>
         <div className="flex max-w-[36rem] animate-fade-in-up flex-col items-start">
           <span className="inline-flex items-center gap-2 rounded-full bg-lavender px-3.5 py-1.5 text-[0.8125rem] font-semibold text-primary">
             <GraduationCap className="size-4" aria-hidden="true" />
@@ -148,21 +172,6 @@ export function Hero() {
         </div>
 
         <HeroSearch className="relative z-10 mt-6 w-full animate-fade-in-up [animation-delay:120ms] lg:mt-5 lg:max-w-[49.5rem]" />
-
-        {/* Mobile and tablet photograph, below the search */}
-        <div className="relative mt-10 lg:hidden">
-          <div className="overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white">
-            <ResponsiveImage
-              group="hero"
-              name="hero"
-              alt={PHOTO_ALT}
-              sizes="(min-width: 640px) 90vw, 100vw"
-              className="block aspect-[4/3] sm:aspect-[16/9]"
-              imgClassName="object-[30%_35%]"
-            />
-          </div>
-          <FlightComposition className="absolute -top-10 -left-2 w-24 sm:w-28" />
-        </div>
       </Container>
     </section>
   )

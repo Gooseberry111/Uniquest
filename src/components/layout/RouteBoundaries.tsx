@@ -1,5 +1,7 @@
 import { RotateCcw } from 'lucide-react'
+import { useEffect } from 'react'
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
+import { reportError } from '@/lib/monitoring'
 import { Button } from '@/components/ui/button'
 import { ErrorState, Spinner } from '@/components/ui/feedback'
 import NotFoundPage from '@/pages/NotFoundPage'
@@ -10,8 +12,16 @@ import { Container } from './Container'
  * Catches errors thrown while rendering or loading a route.
  * Shown inside the layout so navigation remains usable.
  */
+/** Sends a page's error to monitoring once. Missing pages aren't faults. */
+function useReportRouteError(error: unknown) {
+  useEffect(() => {
+    if (!isRouteErrorResponse(error)) reportError(error)
+  }, [error])
+}
+
 export function RouteErrorBoundary() {
   const error = useRouteError()
+  useReportRouteError(error)
 
   if (isRouteErrorResponse(error) && error.status === 404) {
     return <NotFoundPage />
@@ -45,6 +55,7 @@ export function RouteErrorBoundary() {
 
 /** Last-resort boundary for errors in the layout itself (no header/footer available). */
 export function RootErrorBoundary() {
+  useReportRouteError(useRouteError())
   return (
     <div className="flex min-h-dvh items-center justify-center p-6">
       <ErrorState

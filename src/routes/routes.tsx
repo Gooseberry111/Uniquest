@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react'
 import type { RouteObject } from 'react-router'
+import { isStaleBuildError, reloadForNewVersion } from '@/lib/monitoring'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import {
   RootErrorBoundary,
@@ -10,26 +11,21 @@ import NotFoundPage from '@/pages/NotFoundPage'
 import HomePage from '@/pages/public/HomePage'
 import { paths } from './paths'
 
-/** Lazy-load a page module's default export as the route component. */
+/**
+ * Lazy-load a page module's default export as the route component. If a new
+ * release replaced the page's file while the tab was open, load the new release.
+ */
 function lazyPage(load: () => Promise<{ default: ComponentType }>) {
-  return async () => ({ Component: (await load()).default })
+  return async () => {
+    try {
+      return { Component: (await load()).default }
+    } catch (error) {
+      if (isStaleBuildError(error) && reloadForNewVersion())
+        return new Promise<never>(() => undefined)
+      throw error
+    }
+  }
 }
-
-/** Admin areas that arrive in Phase 8. */
-const ADMIN_LATER = [
-  { path: 'users', title: 'Users', description: 'Manage user accounts and roles.' },
-  { path: 'editors', title: 'Editors', description: 'Manage editors and reviewers.' },
-  {
-    path: 'reports',
-    title: 'Data quality reports',
-    description: 'Outdated records, missing fields and verification coverage.',
-  },
-  {
-    path: 'settings',
-    title: 'Platform settings',
-    description: 'Matching weights and platform configuration.',
-  },
-]
 
 const devOnlyRoutes: RouteObject[] = import.meta.env.DEV
   ? [{ path: paths.designSystem, lazy: lazyPage(() => import('@/pages/dev/DesignSystemPage')) }]
@@ -196,15 +192,13 @@ export const routes: RouteObject[] = [
             path: 'verification',
             lazy: lazyPage(() => import('@/pages/admin/VerificationQueuePage')),
           },
-          ...ADMIN_LATER.map((page): RouteObject => ({
-            path: page.path,
-            lazy: async () => {
-              const { AdminComingSoonPage } = await import('@/pages/admin/AdminComingSoonPage')
-              return {
-                element: <AdminComingSoonPage title={page.title} description={page.description} />,
-              }
-            },
-          })),
+          { path: 'users', lazy: lazyPage(() => import('@/pages/admin/UsersPage')) },
+          { path: 'staff', lazy: lazyPage(() => import('@/pages/admin/StaffPage')) },
+          { path: 'reports', lazy: lazyPage(() => import('@/pages/admin/ReportsPage')) },
+          { path: 'settings', lazy: lazyPage(() => import('@/pages/admin/SettingsPage')) },
+          { path: 'errors', lazy: lazyPage(() => import('@/pages/admin/ErrorsPage')) },
+          { path: 'living-costs', lazy: lazyPage(() => import('@/pages/admin/LivingCostsPage')) },
+          { path: 'import', lazy: lazyPage(() => import('@/pages/admin/ImportPage')) },
           { path: '*', Component: NotFoundPage },
         ],
       },

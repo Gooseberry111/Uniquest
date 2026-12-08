@@ -50,9 +50,12 @@ export const paths = {
   adminScholarships: '/admin/scholarships',
   adminVerification: '/admin/verification',
   adminUsers: '/admin/users',
-  adminEditors: '/admin/editors',
+  adminStaff: '/admin/staff',
   adminReports: '/admin/reports',
   adminSettings: '/admin/settings',
+  adminLivingCosts: '/admin/living-costs',
+  adminImport: '/admin/import',
+  adminErrors: '/admin/errors',
 
   // Development only
   designSystem: '/_design',

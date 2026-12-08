@@ -162,10 +162,10 @@ describe('records behind the rules', () => {
       ])
     const ok = { academic: 40, financial: 20, programme: 20, country: 10, other: 10 }
     await set(ok)
-    await expect(set({ ...ok, academic: 41 })).rejects.toThrow(/matching_weights_add_up/)
-    await expect(set({ ...ok, academic: '40' })).rejects.toThrow(/matching_weights_add_up/)
-    await expect(set({ ...ok, academic: -10, financial: 70 })).rejects.toThrow(/add_up/)
-    await expect(set({ academic: 100 })).rejects.toThrow(/matching_weights_add_up/)
+    await expect(set({ ...ok, academic: 41 })).rejects.toThrow(/add up to 100/)
+    await expect(set({ ...ok, academic: '40' })).rejects.toThrow(/add up to 100/)
+    await expect(set({ ...ok, academic: -10, financial: 70 })).rejects.toThrow(/add up to 100/)
+    await expect(set({ academic: 100 })).rejects.toThrow(/add up to 100/)
   })
 })
 

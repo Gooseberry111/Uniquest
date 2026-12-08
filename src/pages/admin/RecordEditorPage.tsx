@@ -175,7 +175,7 @@ export function RecordEditorPage({ entity }: { entity: EntityKey }) {
         </div>
 
         {row && (
-          <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
+          <aside aria-label="Review and history" className="flex flex-col gap-6 lg:sticky lg:top-6">
             <WorkflowPanel entity={entity} id={String(row.id)} row={row} unsavedChanges={dirty} />
             <HistoryPanel entity={entity} id={String(row.id)} />
           </aside>

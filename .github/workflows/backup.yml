@@ -1,0 +1,70 @@
+# Daily backup of the live database, because the Supabase Free plan keeps none.
+#
+# It does nothing until two repository secrets exist (Settings, Secrets and
+# variables, Actions):
+#   SUPABASE_DB_URL     the session pooler connection string, with the database password
+#   BACKUP_PASSPHRASE   a long random passphrase; keep a copy somewhere safe
+#
+# Each backup is encrypted before it leaves the runner, so nobody who can see this
+# repository's Actions can read it. It is kept for 30 days. See docs/OPERATIONS.md
+# for how to download, decrypt and restore one.
+name: Database backup
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check that backups are set up
+        id: ready
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "Backups are not set up yet: add SUPABASE_DB_URL and BACKUP_PASSPHRASE." >> "$GITHUB_STEP_SUMMARY"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: supabase/setup-cli@v1
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          version: latest
+
+      - name: Dump roles, schema and data
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          mkdir backup
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/data.sql --use-copy --data-only \
+            -x "storage.buckets_vectors" -x "storage.vector_indexes"
+          ls -l backup
+
+      - name: Encrypt
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          name="uniquest-$(date -u +%Y-%m-%d)"
+          tar -czf "$name.tar.gz" backup
+          gpg --batch --yes --symmetric --cipher-algo AES256 \
+            --passphrase-fd 0 -o "$name.tar.gz.gpg" "$name.tar.gz" <<< "$BACKUP_PASSPHRASE"
+          rm -rf backup "$name.tar.gz"
+          echo "NAME=$name" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v5
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}.tar.gz.gpg
+          retention-days: 30
+          if-no-files-found: error

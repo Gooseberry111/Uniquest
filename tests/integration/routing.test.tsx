@@ -47,9 +47,12 @@ const PROTECTED_ROUTES = [
   '/admin/scholarships',
   '/admin/verification',
   '/admin/users',
-  '/admin/editors',
+  '/admin/staff',
   '/admin/reports',
   '/admin/settings',
+  '/admin/living-costs',
+  '/admin/import',
+  '/admin/errors',
 ]
 
 describe('routing', () => {

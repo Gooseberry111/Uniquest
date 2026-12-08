@@ -24,7 +24,10 @@ export function LanguageMenu({
           'hover:bg-lavender-soft hover:text-primary data-[state=open]:bg-lavender-soft data-[state=open]:text-primary',
           className,
         )}
-        aria-label={`Language: ${current.label}`}
+        // Starts with what is shown, so voice control users can say it.
+        aria-label={
+          compact ? `Language: ${current.label}` : `${current.short}, language: ${current.label}`
+        }
       >
         <Globe className="size-[1.15rem]" aria-hidden="true" />
         {!compact && (

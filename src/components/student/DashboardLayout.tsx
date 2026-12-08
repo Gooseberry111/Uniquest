@@ -45,7 +45,7 @@ export function DashboardLayout() {
     <WorkspaceShell
       navLabel="Dashboard"
       menuLabel="Dashboard menu"
-      home={{ to: paths.dashboard, label: 'Your dashboard' }}
+      home={{ to: paths.dashboard, label: 'Uniquest dashboard' }}
       accountDetail={email === name ? undefined : email}
       groups={groups(unread)}
       headerAction={

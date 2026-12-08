@@ -129,7 +129,7 @@ export default function CountriesPage() {
             aria-labelledby={`${regionSlug(region)}-heading`}
             className="scroll-mt-32"
           >
-            <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-line pb-3">
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-3">
               <h2
                 id={`${regionSlug(region)}-heading`}
                 className="text-section-sm font-bold text-ink"

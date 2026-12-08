@@ -14,7 +14,7 @@ export function PopularDestinations() {
   return (
     <section aria-labelledby="destinations-heading" className="pt-14 sm:pt-20">
       <Container>
-        <div className="flex items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
           <h2
             id="destinations-heading"
             className="text-section-sm font-bold text-ink sm:text-section"

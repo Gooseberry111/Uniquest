@@ -49,9 +49,15 @@ export function ProgrammeCard({
       )}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge variant="brand">{p.degreeLevel.name}</Badge>
-          {p.subjectName && <Badge variant="neutral">{p.subjectName}</Badge>}
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+          <Badge variant="brand" className="max-w-full">
+            <span className="truncate">{p.degreeLevel.name}</span>
+          </Badge>
+          {p.subjectName && (
+            <Badge variant="neutral" className="max-w-full">
+              <span className="truncate">{p.subjectName}</span>
+            </Badge>
+          )}
         </div>
         <div className="relative z-10 -mt-1 -mr-1 flex shrink-0 gap-1.5">
           <CompareButton kind="programmes" slug={p.slug} name={p.title} className="size-9" />

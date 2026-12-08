@@ -98,7 +98,6 @@ export function AddToComparison({
               <li key={o.slug}>
                 <button
                   type="button"
-                  aria-label={`${title ? 'Choose' : 'Add'} ${o.name}`}
                   onClick={() => {
                     onAdd({ slug: o.slug, name: o.name })
                     setText('')
@@ -106,7 +105,10 @@ export function AddToComparison({
                   className="group flex h-full w-full items-center gap-3 rounded-xl border border-line px-4 py-3 text-left transition-colors hover:border-primary/40 hover:bg-lavender-soft"
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-ink">{o.name}</span>
+                    <span className="block truncate text-sm font-semibold text-ink">
+                      <span className="sr-only">{title ? 'Choose' : 'Add'} </span>
+                      {o.name}
+                    </span>
                     <span className="block truncate text-xs text-ink-secondary">{o.detail}</span>
                   </span>
                   <Plus className="size-4 shrink-0 text-primary" aria-hidden="true" />

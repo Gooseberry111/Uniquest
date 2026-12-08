@@ -1,6 +1,7 @@
-import { Plus, Search, SearchX } from 'lucide-react'
+import { Plus, Search, SearchX, Upload } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { ExportButton } from '@/components/admin/ExportButton'
 import { StatusBadge } from '@/components/admin/StatusBadge'
 import { DataErrorState } from '@/components/discovery/ResultStates'
 import { Button } from '@/components/ui/button'
@@ -13,6 +14,7 @@ import { STATUS_LABEL } from '@/features/admin/workflow'
 import { hasRole, useAuth } from '@/features/authentication/auth-context'
 import { cn } from '@/lib/utils'
 import { ADMIN_PAGE_SIZE } from '@/services/admin'
+import { paths } from '@/routes/paths'
 import type { VerificationStatus } from '@/types/catalog'
 import { formatDate } from '@/utils/format'
 
@@ -78,12 +80,21 @@ export function RecordListPage({ entity }: { entity: EntityKey }) {
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-ink">{title}</h1>
         </div>
         {hasRole(roles, 'editor') && (
-          <Button asChild>
-            <Link to="new">
-              <Plus aria-hidden="true" />
-              New {config.singular}
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <ExportButton entity={entity} />
+            <Button asChild variant="outline">
+              <Link to={`${paths.adminImport}?kind=${entity}`}>
+                <Upload aria-hidden="true" />
+                Import
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link to="new">
+                <Plus aria-hidden="true" />
+                New {config.singular}
+              </Link>
+            </Button>
+          </div>
         )}
       </header>
 
@@ -134,6 +145,7 @@ export function RecordListPage({ entity }: { entity: EntityKey }) {
       ) : data.items.length === 0 ? (
         <EmptyState
           icon={SearchX}
+          titleAs="h2"
           title={q || status !== 'all' ? `No ${config.plural} match` : `No ${config.plural} yet`}
           description={
             q || status !== 'all'

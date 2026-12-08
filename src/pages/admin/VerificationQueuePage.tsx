@@ -155,6 +155,7 @@ export default function VerificationQueuePage() {
           {items.length === 0 ? (
             <EmptyState
               icon={FileCheck2}
+              titleAs="h2"
               title="Nothing waiting for review"
               description="New submissions will appear here."
             />
