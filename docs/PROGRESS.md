@@ -29,22 +29,32 @@ complete only when it is implemented **and** verified.
   on record"), `register_ref` on universities and programmes, and `import_register_university` and
   `finish_register_import`, which only the database owner can run.
 - **Loaded so far:** United States 2,649 (College Scorecard), Australia 183 (CRICOS), England 170 (OfS
-  Register).
-- **Built, to run:** France 245 (MESR, Paysage), Netherlands 54 (DUO), Norway 48 (DBH), Poland 344
-  (POL-on), Spain 99 (RUCT), Finland 37 (Opintopolku).
+  Register), France 242, Netherlands 51, Norway 45, Poland 341, Spain 96, Finland 34 (each plus the 3
+  hand records kept). 3,894 universities live on 2026-12-10.
+- **Built, to run:** New Zealand 27 (Ministry of Education directory), South Korea 229 (KCUE standard
+  data, English names), Japan 217 (Study in Japan, JASSO).
+- **Aim, from the owner (2026-12-10):** universities open to international students. Japan therefore uses
+  JASSO's Study in Japan list (schools with a degree programme open to international students, in
+  English) instead of MEXT's school codes, which are in Japanese only.
 - **Same institution, two addresses:** a register entry that is also a hand record, under another name
   and web address, is listed in its module's `SAME_AS`, so the import leaves the hand record alone and
   adds no copy. Checked against the live hand records of each country before building.
-- **Not reachable yet:** Italy (the MUR USTAT portal refuses connections), Germany (Hochschulkompass is
-  down for maintenance). Sweden, Denmark and Portugal publish no open list yet found.
+- **Not reachable yet:** Italy (MUR sites time out or refuse this connection), Germany (Hochschulkompass
+  down for maintenance; the Destatis key list only has abbreviated names), China (Campus China and the
+  CSC portal sit behind a bot check), Scotland, Wales and Northern Ireland (HESA's provider list sits
+  behind a bot check). Ireland's government list was last updated in 2022, so it is not used. Sweden,
+  Denmark and Portugal publish no open list yet found.
+- **Suggested:** keep only US and English institutions that may enrol students on a visa (the SEVP
+  certified school list, the Home Office register of student sponsors). Both match by name and town
+  only, so this needs a careful review before anything is archived.
 - **Next:** the remaining countries, plus Scotland, Wales and Northern Ireland. Then programmes: the US
   fields of study, CRICOS courses with their fees, Discover Uni and DUO.
 
 ### Going live
 
 1. Run `supabase/migrations/20261210090000_register_imports.sql` in the SQL Editor (done).
-2. Then each file in `supabase/data/registers/`, one run per file (us, au, uk done; fr, nl, no, pl, es,
-   fi to run).
+2. Then each file in `supabase/data/registers/`, one run per file (us, au, uk, fr, nl, no, pl, es, fi
+   done; nz, kr, jp to run).
 
 ## Look and feel: public site (2026-12-08)
 

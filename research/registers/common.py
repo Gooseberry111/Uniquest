@@ -10,14 +10,14 @@ CACHE = os.path.join(HERE, '.cache')
 USER_AGENT = 'Mozilla/5.0 (compatible; UniquestRegisterImport/1.0)'
 
 
-def download(url, name, json_body=None):
+def download(url, name, json_body=None, headers=None):
     """Download a register file once and keep it in .cache (not committed).
 
     With json_body, the register is asked with a JSON POST (for query APIs)."""
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, name)
     if not os.path.exists(path):
-        headers = {'User-Agent': USER_AGENT}
+        headers = {'User-Agent': USER_AGENT, **(headers or {})}
         data = None
         if json_body is not None:
             headers['Content-Type'] = 'application/json'
